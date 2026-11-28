@@ -14,7 +14,9 @@
     "optimize:assets": "node scripts/optimize-assets.mjs",
     "test": "npm run build && node --test tests/rendered-html.test.mjs && npm run test:trial",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "test:trial": "node --experimental-strip-types --test tests/trial-gateway.test.ts"
+    "test:trial": "node --experimental-strip-types --test tests/trial-gateway.test.ts",
+    "build:pages": "npm run build && node scripts/package-pages.mjs",
+    "deploy:pages": "cd deployment && wrangler pages deploy --project-name linkd-website --branch main"
   },
   "dependencies": {
     "next": "16.2.6",
@@ -29,6 +31,7 @@
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.0.2",
     "@vitejs/plugin-rsc": "0.5.26",
+    "esbuild": "0.27.3",
     "eslint": "9.39.4",
     "eslint-config-next": "16.2.6",
     "react-server-dom-webpack": "19.2.6",
@@ -37,7 +40,7 @@
     "typescript": "5.9.3",
     "vinext": "0.0.50",
     "vite": "8.0.13",
-    "wrangler": "4.92.0"
+    "wrangler": "4.169.0"
   },
   "type": "module"
 }
