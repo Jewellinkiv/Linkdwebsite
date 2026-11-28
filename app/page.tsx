@@ -130,7 +130,7 @@ const demoSignals = [
 const faqItems = [
   {
     question: "How does the free trial work?",
-    answer: "Create a demo account and explore Linkd for three days without a credit card. When the trial ends, choose a paid subscription to continue. You are not charged automatically.",
+    answer: "Create your account and add a card securely through Stripe before accessing Linkd. Your three free days begin after checkout. Your subscription then renews monthly at your confirmed per-location rate unless you cancel in Manage billing.",
   },
   {
     question: "What does Linkd cost?",
@@ -375,7 +375,7 @@ export default function Home() {
           </p>
           <div className="experience-actions"><Link className="button button-primary" href="/start">Join the beta · 3 days free</Link><Link className="button button-secondary" href="/#early-access">Book a demo walkthrough</Link></div>
           <Link className="experience-tour-link" href="/suite-demo">Explore Linkd with sample data →</Link>
-          <small>No credit card required. We can guide you through bringing your data into Linkd.</small>
+          <small>Credit card required. We can guide you through bringing your data into Linkd.</small>
         </div>
         <div className="guided-demo-band-console" aria-label="Available guided product tours">
           <header>
@@ -473,11 +473,11 @@ export default function Home() {
         <div className="section-copy">
           <p className="eyebrow">Simple pricing for jewelry stores</p>
           <h2 id="pricing-title">Try Linkd in your store’s rhythm.</h2>
-          <p>Start with a three-day demo account. Explore your counter, customer, service, and inventory workflows, then choose to continue for <OfferPrice /> per month per location.</p>
+          <p>Start with a three-day demo account. Explore your counter, customer, service, and inventory workflows, then continue automatically for <OfferPrice /> per month per location.</p>
           <div className="trial-steps">
-            <p><strong>Create your demo account</strong><span>Choose your locations. No credit card required.</span></p>
+            <p><strong>Create your demo account</strong><span>Choose your locations and add a card securely through Stripe.</span></p>
             <p><strong>Explore for three days</strong><span>Get to know the workflows your jewelry team uses every day.</span></p>
-            <p><strong>Choose to continue</strong><span>Subscribe securely through Stripe. No automatic charge when your trial ends.</span></p>
+            <p><strong>Continue automatically</strong><span>Your subscription starts automatically after three days. Cancel anytime in Manage billing.</span></p>
           </div>
           <Link className="trial-text-link" href="/#early-access">Prefer a personal walkthrough? Book a demo</Link>
         </div>

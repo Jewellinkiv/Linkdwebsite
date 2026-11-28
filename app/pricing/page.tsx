@@ -14,11 +14,11 @@ export default function PricingPage() {
       <div className="trial-copy">
         <p className="eyebrow">Built specifically for jewelry stores</p>
         <h1>One store or many. One clear price.</h1>
-        <p>Explore Linkd with a three-day demo account. No credit card required. When your trial ends, choose a subscription to keep going.</p>
+        <p>Explore Linkd with a three-day demo account. Credit card required. After three free days, your subscription starts automatically unless you cancel.</p>
         <div className="trial-steps">
           <p><strong>Your jewelry workflows, together</strong><span>Customers, sales, repairs, inventory, balances, and reporting.</span></p>
           <p><strong>Pay for your locations</strong><span><OfferPrice /> per month per location. Use the calculator to see your monthly total.</span></p>
-          <p><strong>You choose when to subscribe</strong><span>Secure checkout through Stripe. No automatic charge at the end of the trial.</span></p>
+          <p><strong>A clear start to your subscription</strong><span>Add your card in Stripe. Billing begins after three free days unless you cancel.</span></p>
         </div>
         <p>JewelLink, CountRetail, and JewelHire are optional integrations with separate subscriptions. Payment processing and other connected services may have separate fees.</p>
       </div>

@@ -388,3 +388,13 @@ test("account pricing is authoritative and invalid or absent rates fail closed",
   for (const monthlyLocationCents of [undefined, null, 0, 1, "24900"])
     assert.throws(() => publicAccount({ ...account, monthlyLocationCents }));
 });
+
+
+test("pending card setup cannot expose a workspace or a running trial", () => {
+  const pending = publicAccount({ ...account, status: "card_required", trialEndsAt: null, workspaceUrl: "https://pos.linkd.com/login", checkoutAvailable: true });
+  assert.equal(pending.status, "card_required");
+  assert.equal(pending.workspaceUrl, null);
+  assert.equal(pending.trialEndsAt, null);
+  assert.equal(pending.checkoutAvailable, true);
+  assert.throws(() => publicAccount({ ...account, status: "trialing", trialEndsAt: null }));
+});

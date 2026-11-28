@@ -14,7 +14,7 @@ async function request(path = "/", init = {}, runtimeEnv = {}) {
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request(`http://localhost${path}`, init),
+    new Request(path.startsWith("https://") ? path : `http://localhost${path}`, init),
     {
       ASSETS: {
         fetch: async () => new Response("Not found", { status: 404 }),
@@ -1138,12 +1138,13 @@ test("trial pricing and signup preserve the main website brand and approved term
       assert.match(html, /What makes your store special/);
       assert.match(html, /Step 1 of 3/);
       assert.match(html, /Already use Linkd or JewelLink/);
-      assert.match(html, /Starting the trial does not authorize a charge/);
+      assert.match(html, /my card will be charged/);
+      assert.doesNotMatch(html, /No (credit )?card required|not authorize a charge/);
     }
     if (path === "/pricing") {
       assert.match(html, /\$249/);
       assert.doesNotMatch(html, /JewelLink LLC/);
-      assert.match(html, /No automatic charge/);
+      assert.match(html, /Card required|Credit card required/);
     }
   }
 });
@@ -1157,4 +1158,11 @@ test("unconfigured local trial signup never claims an account was created", asyn
   assert.equal(response.status, 503);
   assert.equal(response.headers.get("set-cookie"), null);
   assert.match((await response.json()).message, /signup is being prepared/);
+});
+
+
+test("www preserves signup paths on the canonical billing-session host", async () => {
+  const response = await request("https://www.linkd.com/start?locations=2");
+  assert.equal(response.status, 308);
+  assert.equal(response.headers.get("location"), "https://linkd.com/start?locations=2");
 });

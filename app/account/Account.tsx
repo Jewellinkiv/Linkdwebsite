@@ -86,7 +86,7 @@ export default function Account() {
   const expired =
     account?.status === "expired" ||
     (account?.status === "trialing" &&
-      Date.parse(account.trialEndsAt) <= clock);
+      Date.parse(account.trialEndsAt!) <= clock);
   const canOpen =
     account &&
     !expired &&
@@ -135,14 +135,18 @@ export default function Account() {
                   ? "Your store is ready to continue."
                   : account.status === "trialing"
                     ? "Make yourself at home."
-                    : "Let’s get your subscription back on track."}
+                    : account.status === "card_required"
+                      ? "Add your card to start your free trial."
+                      : "Let’s get your subscription back on track."}
             </h2>
             <p>
               {expired
                 ? "Your free trial has ended. Choose a subscription to continue."
                 : account.status === "trialing"
-                  ? `Your trial ends ${new Date(account.trialEndsAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}.`
-                  : "Manage your Linkd subscription and store access here."}
+                  ? `Your trial ends ${new Date(account.trialEndsAt!).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}. Your subscription then renews at ${money(monthlyTotal(account.locations, account.monthlyLocationCents))}/month unless you cancel in Manage billing.`
+                  : account.status === "card_required"
+                    ? "Your store stays locked until Stripe confirms your card. Your three free days start after secure checkout."
+                    : "Manage your Linkd subscription and store access here."}
             </p>
             {canOpen && (
               <a className="button button-primary" href={account.workspaceUrl!}>
@@ -162,9 +166,9 @@ export default function Account() {
           </section>
           <section className="account-panel">
             <h2>
-              {account.status === "active"
+              {account.portalAvailable
                 ? "Manage your subscription"
-                : "Continue with Linkd"}
+                : account.status === "card_required" ? "Start your three-day free trial" : "Continue with Linkd"}
             </h2>
             <p>
               {money(account.monthlyLocationCents)} per month per location. Connected services and payment
@@ -191,8 +195,7 @@ export default function Account() {
                     I choose a recurring subscription at{" "}
                     {money(monthlyTotal(account.locations, account.monthlyLocationCents))}/month for{" "}
                     {account.locations}{" "}
-                    {account.locations === 1 ? "location" : "locations"}. I’ll review the billing start date and
-                    confirm payment in Stripe.
+                    {account.locations === 1 ? "location" : "locations"}. My card is required before access. My subscription starts after three free days unless I cancel in Manage billing. I’ll review and confirm these terms in Stripe.
                   </span>
                 </label>
                 <button

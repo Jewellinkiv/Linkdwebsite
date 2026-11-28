@@ -16,8 +16,8 @@ export type TrialAccount = {
   storeName: string;
   locations: number;
   monthlyLocationCents: number;
-  trialEndsAt: string;
-  status: "trialing" | "expired" | "active" | "past_due" | "canceled";
+  trialEndsAt: string | null;
+  status: "card_required" | "trialing" | "expired" | "active" | "past_due" | "canceled";
   workspaceUrl: string | null;
   checkoutAvailable: boolean;
   portalAvailable: boolean;
@@ -162,8 +162,11 @@ export function validateTrialBody(action: TrialAction, value: unknown, now = Dat
       acceptTrialTerms: true,
     };
   }
-  if (action === "signin")
-    return { email: email(body.email), password: password(body.password) };
+  if (action === "signin") {
+    if (body.verificationCode !== undefined && (typeof body.verificationCode !== "string" || !/^\d{6}$/.test(body.verificationCode)))
+      throw new TrialError(400, "Enter the six-digit authenticator code.");
+    return { email: email(body.email), password: password(body.password), ...(body.verificationCode ? { verificationCode: body.verificationCode } : {}) };
+  }
   if (action === "checkout") {
     if (body.acceptSubscription !== true)
       throw new TrialError(
@@ -225,9 +228,9 @@ export function publicAccount(value: unknown, env: TrialRuntime = process.env): 
     !storeName ||
     typeof data.locations !== "number" ||
     (typeof data.monthlyLocationCents !== "number" || ![24900, 49900].includes(data.monthlyLocationCents)) ||
-    typeof data.trialEndsAt !== "string" ||
-    !Number.isFinite(Date.parse(data.trialEndsAt)) ||
-    !["trialing", "expired", "active", "past_due", "canceled"].includes(
+    (data.trialEndsAt !== null && (typeof data.trialEndsAt !== "string" || !Number.isFinite(Date.parse(data.trialEndsAt as string)))) ||
+    (data.status !== "card_required" && data.trialEndsAt === null) ||
+    !["card_required", "trialing", "expired", "active", "past_due", "canceled"].includes(
       String(data.status),
     )
   )
@@ -244,7 +247,7 @@ export function publicAccount(value: unknown, env: TrialRuntime = process.env): 
     );
   }
   const status =
-    data.status === "trialing" && Date.parse(data.trialEndsAt) <= Date.now()
+    data.status === "trialing" && Date.parse(data.trialEndsAt as string) <= Date.now()
       ? "expired"
       : (data.status as TrialAccount["status"]);
   return {
@@ -252,14 +255,14 @@ export function publicAccount(value: unknown, env: TrialRuntime = process.env): 
     storeName,
     locations: data.locations,
     monthlyLocationCents: Number(data.monthlyLocationCents),
-    trialEndsAt: data.trialEndsAt,
+    trialEndsAt: data.trialEndsAt as string | null,
     status,
     workspaceUrl: ["trialing", "active"].includes(status)
       ? safeWorkspaceUrl(data.workspaceUrl, env)
       : null,
     checkoutAvailable:
       data.checkoutAvailable === true &&
-      ["trialing", "expired", "canceled"].includes(status),
+      ["card_required", "trialing", "expired", "canceled"].includes(status),
     portalAvailable: data.portalAvailable === true,
   };
 }
@@ -361,7 +364,7 @@ export async function trialRequest(
       : 503;
     const message =
       status === 401
-        ? "Your email or password is incorrect, or your session has expired."
+        ? "Check your email, password, and authenticator code if enabled, or sign in again if your session expired."
         : status === 409
           ? "An account may already exist for this email. Try signing in."
           : status === 429

@@ -15,7 +15,7 @@ export default function PricingCard() {
           {money(offer.monthlyLocationCents)}
           <span>/ month / location</span>
         </div>
-        <p>Start with 3 days free. Choose to subscribe when you’re ready.</p>
+        <p>Start with 3 days free. Your subscription begins automatically afterward unless you cancel.</p>
       </div>
       <ul className="included-list">
         <li>Jewelry POS & customer management</li>
@@ -66,7 +66,7 @@ export default function PricingCard() {
         Start your 3-day free trial
       </Link>
       <p className="pricing-fine">
-        No credit card required to try Linkd. Connected services and payment processing may have separate fees.
+        Credit card required. Cancel before your trial ends to avoid a charge. Connected services and payment processing may have separate fees.
       </p>
     </div>
   );

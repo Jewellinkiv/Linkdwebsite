@@ -117,3 +117,22 @@ mapping were not individually tested. No application deployment was needed.
 The shared banner counts down to January 9, 2027 at 00:00 Central (`2027-01-09T06:00:00Z`), so enrollment includes all of Friday, January 8. It links to the existing three-day no-card signup. The banner disappears and new signup pricing returns to $499 when enrollment closes; accounts enrolled during the beta retain their $249 rate in account display and checkout. No lifetime-price promise is presented. The backend returns `monthlyLocationCents` in every public account response; old backend responses without it fail closed rather than showing a guessed price. Both repositories must ship together.
 
 A separate $249 monthly **test-mode** Stripe price was created and configured in the backend's ignored local environment. The backend's own price/account verifier passed against Stripe. This does not enable live billing, prove a completed beta checkout, or deploy either checkout.
+
+## Production card requirement (November 28, 2026)
+
+The current signup terms supersede the earlier no-card model. A card is required
+before store access. New accounts remain `card_required` with a null trial end and
+no workspace link until Stripe confirms the card-backed subscription. Checkout
+starts three free days; monthly billing then begins automatically unless canceled.
+Signup and the account page disclose the location count, total rate, renewal and
+cancellation terms. The provider-hosted checkout confirms those terms again.
+
+The website canonicalizes www to https://linkd.com, preserving the path and query,
+so the HttpOnly session survives Stripe's return to /account. The production
+gateway targets https://pos.linkd.com/api/website-trial with a dedicated shared
+server secret. Runtime credentials belong in Cloudflare Pages secrets only.
+
+The API release is tracked in LinkdSuites/NextJsConversion PR #1963. It includes
+migration 1040 and enforces the same access boundary inside the POS. A successful
+browser return cannot activate access; signed webhooks reconcile current provider
+state. Existing Linkd and JewelLink users keep their established sign-in paths.

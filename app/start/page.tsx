@@ -6,7 +6,7 @@ import TrialForm from "../components/trial/TrialForm";
 export const metadata: Metadata = {
   title: "Start your 3-day free trial",
   description:
-    "Create your Linkd jewelry-store demo account. Three days free. Explore current per-location pricing. No credit card required.",
+    "Create your Linkd jewelry-store demo account. Three days free. Explore current per-location pricing. Credit card required.",
   alternates: { canonical: "/start" },
 };
 export default async function StartPage({
@@ -40,10 +40,10 @@ export default async function StartPage({
             <li>Customer history, wishlists, and ready pickups</li>
             <li>Repairs, custom work, and service management</li>
             <li>Jewelry inventory and store operations</li>
-            <li>Three days to explore. No card required.</li>
+            <li>Three days to explore. Card required before access.</li>
           </ul>
           <p className="trial-fine">
-            <OfferPrice /> per month per location if you choose to continue. Connected
+            <OfferPrice /> per month per location after three free days unless you cancel. Connected
             services may have separate fees.
           </p>
           <Link className="trial-text-link" href="/guided-demo">

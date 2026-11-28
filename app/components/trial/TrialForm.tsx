@@ -53,7 +53,7 @@ export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
         email: values.get("email"), password: values.get("password"), locations,
         onboarding: { specialty, ...(revenue ? { annualRevenue: revenue } : {}) },
         acceptTrialTerms: values.get("acceptTrialTerms") === "on", website: values.get("website"),
-      } : { email: values.get("email"), password: values.get("password") };
+      } : { email: values.get("email"), password: values.get("password"), verificationCode: values.get("verificationCode") || undefined };
       const response = await fetch(`/api/trial/${mode}`, {
         method: "POST", headers: { "content-type": "application/json", "idempotency-key": key.current },
         body: JSON.stringify(payload),
@@ -78,7 +78,7 @@ export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
         </li>)}
       </ol>
     </>}
-    <p className="trial-step-caption">{signup ? `Step ${step} of 3 · No credit card required` : "Trial & subscription account"}</p>
+    <p className="trial-step-caption">{signup ? `Step ${step} of 3 · Credit card required` : "Trial & subscription account"}</p>
     <h2 ref={title} tabIndex={-1}>{!signup ? "Welcome back" : step === 1 ? "What makes your store special?" : step === 2 ? "Tell us about your business" : "Let’s create your account"}</h2>
     {error && <div className="trial-error" role="alert">{error}{conflict && <> <Link href="/login">Choose your sign-in option</Link> to continue with your existing account.</>}</div>}
     {signup && <fieldset hidden={step !== 1} disabled={pending || step !== 1} className="trial-fields">
@@ -113,15 +113,16 @@ export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
           <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>{showPassword ? "Hide" : "Show"}</button>
         </span>
       </label>
+      {!signup && <label>Authenticator code <span className="trial-optional">If two-step verification is enabled</span><input name="verificationCode" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} placeholder="6-digit code" /></label>}
       {signup && <>
         <label className="trial-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-        <label className="trial-check"><input type="checkbox" name="acceptTrialTerms" required /><span>I understand this is a three-day demo trial. Continuing costs {money(offer.monthlyLocationCents)}/month per location. Starting the trial does not authorize a charge.</span></label>
+        <label className="trial-check"><input type="checkbox" name="acceptTrialTerms" required /><span>I agree to add a card before accessing Linkd. After three free days, my card will be charged {money(monthlyTotal(locations, offer.monthlyLocationCents))}/month for {locations} {locations === 1 ? "location" : "locations"} ({money(offer.monthlyLocationCents)}/month each), renewing monthly until I cancel. I can cancel in Manage billing before the trial ends to avoid a charge.</span></label>
       </>}
     </fieldset>
-    {signup && <div className="trial-total"><span>3 days free, then {locations} {locations === 1 ? "location" : "locations"}</span><strong>{money(monthlyTotal(locations, offer.monthlyLocationCents))}/month</strong><small>Only if you choose to subscribe.</small></div>}
+    {signup && <div className="trial-total"><span>3 days free, then {locations} {locations === 1 ? "location" : "locations"}</span><strong>{money(monthlyTotal(locations, offer.monthlyLocationCents))}/month</strong><small>Card required. Cancel before the trial ends to avoid a charge.</small></div>}
     <div className="trial-form-actions">
       {signup && step > 1 && <button className="trial-back" type="button" disabled={pending} onClick={() => goTo(step - 1)}>Back</button>}
-      <button className="button button-primary" type="submit" disabled={pending}>{pending ? signup ? "Preparing your account…" : "Signing in…" : !signup ? "Sign in" : step < 3 ? "Continue" : "Start my 3-day free trial"}</button>
+      <button className="button button-primary" type="submit" disabled={pending}>{pending ? signup ? "Preparing your account…" : "Signing in…" : !signup ? "Sign in" : step < 3 ? "Continue" : "Continue to card setup"}</button>
     </div>
     <p className="trial-fine">{signup ? <>Already started a trial? <Link href="/login">Pick up where you left off</Link>.</> : <>New to Linkd? <Link href="/start">Start your free trial</Link>. Need help? <a href="mailto:support@jewellink.com">Contact support</a>.</>}</p>
   </form>;
