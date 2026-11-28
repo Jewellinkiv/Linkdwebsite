@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { BETA_CLOSE, planAt, money } from "../lib/trial/plan";
 const OfferContext = createContext(0);
 export function OfferProvider({ initialNow, children }: { initialNow: number; children: ReactNode }) {
@@ -18,6 +19,6 @@ export function BetaBanner() {
   return <aside className="beta-banner" aria-label="Linkd beta offer">
     <div className="beta-message"><span className="beta-badge">EARLY ACCESS</span><strong>Join the beta · $249<span>/month/location</span></strong><span>Join by Friday, Jan 8, 2027 · 11:59 p.m. CT</span></div>
     <div className="beta-countdown" role="timer" aria-label="Time remaining to join the beta">{parts.map(([value, label]) => <span key={label}><b>{String(value).padStart(2, "0")}</b><small>{label}</small></span>)}</div>
-    <Link href="/start" className="beta-cta">Join the Beta <span aria-hidden="true">↗</span></Link>
+    <Link href="/start" className="beta-cta" aria-label="Join the beta"><span className="beta-cta-label">Join the Beta</span><Image className="beta-cta-icon" src="/favicon.png" alt="" width={28} height={28} unoptimized /></Link>
   </aside>;
 }

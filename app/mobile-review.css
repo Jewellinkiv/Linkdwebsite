@@ -1,0 +1,59 @@
+/* Mobile review: Jam 5803a47f, November 28. */
+.beta-cta-icon, .simple-header-actions .header-login { display: none; }
+.product-slide-stack { display: grid; max-width: 1400px; margin-inline: auto; }
+.linkd-home .main-product-slider .product-slide-stack .product-slide {
+  grid-area: 1 / 1; width: 100%; align-self: start; visibility: hidden; pointer-events: none; animation: none;
+}
+.linkd-home .main-product-slider .product-slide-stack .is-current { visibility: visible; pointer-events: auto; }
+/* All panels reserve their natural height, so tabs stay in place when the copy changes. */
+.linkd-home .dark-band { padding: 30px max(6vw, 24px); display: grid; grid-template-columns: 1.1fr 1fr; gap: 8px 36px; align-items: center; justify-items: start; text-align: left; }
+.linkd-home .dark-band .eyebrow { grid-column: 1; margin: 0; font-size: .75rem; }
+.linkd-home .dark-band h2 { grid-column: 1; margin: 0; max-width: 28ch; font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.2; }
+.linkd-home .dark-band-chips { grid-column: 2; grid-row: 1 / span 2; justify-content: flex-start; gap: 8px 18px; margin: 0; }
+.linkd-home .dark-band-chips span { border: 0; border-radius: 0; padding: 4px 0; background: transparent; font-size: .875rem; }
+@media (max-width: 900px) {
+  .simple-header-actions .header-signup { display: none; }
+  .simple-header-actions .header-login { display: inline-flex; }
+  .linkd-home .main-product-slider .product-slide { gap: 16px; align-content: start; }
+  .main-product-slider .product-slide-copy { display: contents; }
+  .linkd-home .main-product-slider .product-slide .eyebrow { order: 1; margin: 0; }
+  .linkd-home .main-product-slider .product-slide :is(h1,h2) { order: 2; margin: 0; min-height: 3.18em; }
+  .main-product-slider .product-slide-visual { order: 3; }
+  .main-product-slider .product-slide-actions { order: 4; }
+  .main-product-slider .product-slide-trial { order: 5; margin: 0; }
+  .main-product-slider .product-slide-description { order: 6; margin: 8px 0 0; }
+  .main-product-slider .product-slide-highlights { order: 7; margin: 0; }
+  .linkd-home .main-product-slider .product-slide-visual > p { margin-top: 8px; }
+  .linkd-home .dark-band { grid-template-columns: 1fr; padding-block: 26px; gap: 12px; }
+  .linkd-home .dark-band .eyebrow { display: none; }
+  .linkd-home .dark-band h2 { grid-row: 1; max-width: none; }
+  .linkd-home .dark-band-chips { grid-column: 1; grid-row: 2; }
+}
+@media (max-width: 600px) {
+  .beta-banner { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 10px 54px; min-height: 94px; background: linear-gradient(115deg,#10223e,#203c66); }
+  .beta-message { align-items: center; text-align: center; gap: 3px; }
+  .beta-message strong { font-size: .875rem; line-height: 1.3; }
+  .beta-message strong span { display: inline; margin-left: 3px; font-size: .6875rem; white-space: nowrap; }
+  .beta-message > span:last-child { font-size: .625rem; line-height: 1.4; }
+  .beta-countdown { gap: 10px; justify-content: center; }
+  .beta-countdown b { font-size: .75rem; }
+  .beta-countdown small { font-size: .5625rem; }
+  .beta-cta { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 36px; min-height: 44px; padding: 4px; align-items: center; justify-content: center; background: #fff; border: 1px solid #d3e1f5; border-radius: 10px; }
+  .beta-cta-label { display: none; }
+  .beta-cta-icon { display: block; width: 28px; height: 28px; }
+  .premier-page:has(.beta-banner) .main-product-slider { padding-top: 218px; }
+  .linkd-home .main-product-slider .product-slide :is(h1,h2) { font-size: clamp(2rem,8vw,2.4rem); max-width: none; }
+  .main-product-slider .product-slide-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .main-product-slider .product-slide-actions .button { width: 100%; font-size: .875rem; padding: 12px 10px; min-height: 48px; }
+  .simple-nav { gap: 12px; }
+  .simple-nav a { font-size: .8125rem; }
+  .premier-page :is(#platform,#crm,#product,#migration,#pricing,#early-access) { scroll-margin-top: 210px; }
+}
+.integration-brands { list-style: none; display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 24px 16px; padding: 28px 0; margin: 24px 0; border-block: 1px solid #ccd9eb; }
+.integration-brands li { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 9px; text-align: center; min-width: 0; color: #254779; }
+.integration-brands img { display: block; object-fit: contain; width: min(120px,100%); height: 44px; }
+.integration-brands svg { display: block; width: 44px; height: 44px; }
+.integration-brands span { font-size: .875rem; font-weight: 650; color: #273c5d; line-height: 1.4; }
+.integration-brands small { color: #6a7890; font-size: .75rem; margin-top: -6px; }
+@media(max-width:900px) { .integration-brands { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px 12px; } }
+@media(max-width:380px) { .integration-brands { grid-template-columns: repeat(3,minmax(0,1fr)); } }

@@ -61,12 +61,12 @@ export default function ProductSlider({ slides, variant = "product" }: { slides:
     const hash = `#${prefix}-${slides[next].id}`;
     if (window.location.hash !== hash) window.history.pushState(null, "", hash);
     revealTab(next);
-    // Bottom controls should reveal the selected screen, even on a short viewport.
-    requestAnimationFrame(() => {
-      const target = document.querySelector(variant === "crm" ? ".crm-gallery-window" : ".main-product-slider");
+    // Keep the existing CRM reveal behavior; product tabs preserve scroll position.
+    if (variant === "crm") requestAnimationFrame(() => {
+      const target = document.querySelector(".crm-gallery-window");
       const headerHeight = document.querySelector(".site-masthead")?.getBoundingClientRect().height ?? 0;
       if (target && target.getBoundingClientRect().top < headerHeight) {
-        window.scrollTo({ top: variant === "crm" ? window.scrollY + target.getBoundingClientRect().top - headerHeight - 12 : 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+        window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - headerHeight - 12, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       }
     });
     if (focusTab) tabRefs.current[next]?.focus({ preventScroll: true });
@@ -109,8 +109,9 @@ export default function ProductSlider({ slides, variant = "product" }: { slides:
 
   return (
     <section className="product-slider main-product-slider" id="top" aria-label="Explore Linkd products" aria-roledescription="carousel">
+      <div className="product-slide-stack">
       {slides.map((item, index) => (
-        <div key={item.id} className="product-slide" id={`${prefix}-panel-${item.id}`} role="tabpanel" aria-labelledby={`${prefix}-${item.id}`} hidden={active !== index} tabIndex={0}
+        <div key={item.id} className={`product-slide ${active === index ? "is-current" : ""}`} id={`${prefix}-panel-${item.id}`} role="tabpanel" aria-labelledby={`${prefix}-${item.id}`} aria-hidden={active !== index} inert={active !== index} tabIndex={active === index ? 0 : -1}
           onPointerDown={(event) => { if (event.pointerType === "touch") touchStart.current = { x: event.clientX, y: event.clientY }; }}
           onPointerUp={onSwipeEnd} onPointerCancel={() => { touchStart.current = null; }}>
           <div className="product-slide-copy">
@@ -127,6 +128,7 @@ export default function ProductSlider({ slides, variant = "product" }: { slides:
           </div>
         </div>
       ))}
+      </div>
       <div className="carousel-dock"><button className="carousel-step" type="button" onClick={() => select(active - 1)} aria-label="Previous feature">Previous</button>{tabs}<button className="carousel-step" type="button" onClick={() => select(active + 1)} aria-label="Next feature">Next</button></div>
       <p className="sr-only" aria-live="polite">{active + 1} of {slides.length}: {slide.label}</p>
     </section>

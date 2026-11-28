@@ -1,0 +1,22 @@
+{
+  "retrieved": "2026-11-28",
+  "sources": {
+    "stripe": "https://images.stripeassets.com/fzn2n1nzq965/1hgcBNd12BfT9VLgbId7By/01d91920114b124fb4cf6d448f9f06eb/favicon.svg",
+    "dejavoo": "https://dejavoo.io/wp-content/uploads/2024/09/cropped-Icons-web-192x192.png",
+    "quickbooks": "https://quickbooks.intuit.com/cas/dam/IMAGE/A7mjJ5rpg/apple-touch-icon-196x196.png",
+    "jewellink": "https://jewellink.com/assets/brand/logo-main.png",
+    "countretail": "https://countretail.com/assets/brand/countretail-logo-icon.png",
+    "shopify": "https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/c97c60ca19c64a8b5378d9f9e971f7bd.png",
+    "avalara": "https://www.avalara.com/etc.clientlibs/avalara/clientlibs/clientlib-ava-26-site/resources/favicons/favicon.svg",
+    "cardpointe": "https://support.cardpointe.com/content/dam/firstdata/card-connect/en/images/cardpointe-white-rgb.svg",
+    "sage": "https://cdn.jsdelivr.net/npm/simple-icons@v15/icons/sage.svg",
+    "jewelhire": "https://jewelhire.com/ (inline brand-mark SVG)",
+    "rapnet": "https://logo.rapaport.com/rapnet_favicon_active.svg"
+  },
+  "notes": {
+    "cardpointe": "Official white wordmark rendered in the blue used by its support site.",
+    "sage": "Simple Icons brand vector, green treatment.",
+    "tractech": "Original generic RFID function icon, not a recreated company logo. Official brand spelling verified at https://tractechsystems.com/about.",
+    "openApi": "Original code integration symbol."
+  }
+}

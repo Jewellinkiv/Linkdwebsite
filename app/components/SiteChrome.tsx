@@ -8,8 +8,8 @@ import type { MouseEvent as ReactMouseEvent, ReactNode } from "react";
 type SiteHeaderProps = { current?: string; demoHref?: string };
 const primaryLinks = [
   { href: "/#feature-jewelry-pos", label: "Explore Linkd", key: "platform" },
-  { href: "/#migration", label: "Switch to Linkd", key: "migration" },
   { href: "/#pricing", label: "Pricing", key: "pricing" },
+  { href: "/#migration", label: "Switch to Linkd", key: "migration" },
 ] as const;
 
 function scrollCurrentPageHash(event: ReactMouseEvent<HTMLAnchorElement>, href: string, pathname: string) {
@@ -37,7 +37,7 @@ export function SiteHeader({ current, demoHref = "/suite-demo" }: SiteHeaderProp
       {primaryLinks.map((item) => <Link key={item.key} href={item.href} aria-current={current === item.key ? "location" : undefined} onClick={(event) => scrollCurrentPageHash(event, item.href, pathname)}>{item.label}</Link>)}
       <Link href={demoHref}>Guided demo</Link>
     </nav>
-    <div className="simple-header-actions"><Link className="button button-primary" href="/start">{offer.beta ? "Join the Beta" : "Start free trial"}</Link></div>
+    <div className="simple-header-actions"><Link className="button button-primary header-signup" href="/start">{offer.beta ? "Join the Beta" : "Start free trial"}</Link><Link className="button button-primary header-login" href="/login">Log in</Link></div>
   </header></div>;
 }
 

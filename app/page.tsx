@@ -2,6 +2,7 @@ import { OfferPrice } from "./components/BetaOffer";
 import DeviceFrame from "./components/DeviceFrame";
 import ProductSlider from "./components/ProductSlider";
 import ProductFilm from "./components/ProductFilm";
+import IntegrationBrands from "./components/IntegrationBrands";
 import { productSlides } from "./productSlides";
 import { CustomerJourney } from "./components/CustomerJourney";
 import PricingCard from "./components/PricingCard";
@@ -103,22 +104,6 @@ const seoPathCards = [
     title: "Transfers, roles, and reporting",
     copy: "Connect locations with cleaner inventory movement, employee controls, and owner reporting.",
   },
-];
-
-const integrationCloud = [
-  "CardPointe",
-  "Stripe",
-  "Dejavoo",
-  "Sage",
-  "QuickBooks",
-  "JewelLink CRM",
-  "CountRetail AI",
-  "JewelHire",
-  "TrackTech RFID",
-  "Shopify",
-  "RapNet planning",
-  "Avalara",
-  "Open API",
 ];
 
 const demoSignals = [
@@ -421,27 +406,27 @@ export default function Home() {
           </article>
         </div>
         <p className="integration-subscriptions">JewelLink, CountRetail, and JewelHire are optional integrations with separate subscriptions.</p>
-        <div className="integration-cloud integration-strip" aria-label="Integration areas">
-          {integrationCloud.map((integration) => {
-            const brandClass = integration.startsWith("JewelLink")
-              ? "chip-jewel"
-              : integration.startsWith("CountRetail")
-                ? "chip-count"
-                : integration.startsWith("JewelHire")
-                  ? "chip-hire"
-                : undefined;
-            return (
-              <span key={integration} className={brandClass}>
-                {integration}
-              </span>
-            );
-          })}
-        </div>
+        <IntegrationBrands />
         <div className="section-actions">
           <Link className="button button-secondary" href="/#ecosystem">
             Explore the JewelLink System
           </Link>
         </div>
+      </section>
+
+      <section className="section-light trial-pricing-section" id="pricing" aria-labelledby="pricing-title">
+        <div className="section-copy">
+          <p className="eyebrow">Simple pricing for jewelry stores</p>
+          <h2 id="pricing-title">Try Linkd in your store’s rhythm.</h2>
+          <p>Start with a three-day demo account. Explore your counter, customer, service, and inventory workflows, then continue automatically for <OfferPrice /> per month per location.</p>
+          <div className="trial-steps">
+            <p><strong>Create your demo account</strong><span>Choose your locations and add a card securely through Stripe.</span></p>
+            <p><strong>Explore for three days</strong><span>Get to know the workflows your jewelry team uses every day.</span></p>
+            <p><strong>Continue automatically</strong><span>Your subscription starts automatically after three days. Cancel anytime in Manage billing.</span></p>
+          </div>
+          <Link className="trial-text-link" href="/#early-access">Prefer a personal walkthrough? Book a demo</Link>
+        </div>
+        <PricingCard />
       </section>
 
       <section className="section-white migration-section" id="migration" aria-labelledby="migration-title">
@@ -470,21 +455,6 @@ export default function Home() {
             <span key={chip}>{chip}</span>
           ))}
         </div>
-      </section>
-
-      <section className="section-light trial-pricing-section" id="pricing" aria-labelledby="pricing-title">
-        <div className="section-copy">
-          <p className="eyebrow">Simple pricing for jewelry stores</p>
-          <h2 id="pricing-title">Try Linkd in your store’s rhythm.</h2>
-          <p>Start with a three-day demo account. Explore your counter, customer, service, and inventory workflows, then continue automatically for <OfferPrice /> per month per location.</p>
-          <div className="trial-steps">
-            <p><strong>Create your demo account</strong><span>Choose your locations and add a card securely through Stripe.</span></p>
-            <p><strong>Explore for three days</strong><span>Get to know the workflows your jewelry team uses every day.</span></p>
-            <p><strong>Continue automatically</strong><span>Your subscription starts automatically after three days. Cancel anytime in Manage billing.</span></p>
-          </div>
-          <Link className="trial-text-link" href="/#early-access">Prefer a personal walkthrough? Book a demo</Link>
-        </div>
-        <PricingCard />
       </section>
 
       <section className="section-white faq-section">
