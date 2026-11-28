@@ -124,7 +124,6 @@ export default function ProductSlider({ slides, variant = "product" }: { slides:
           </div>
           <div className="product-slide-visual">
             {screen(item)}
-            <p>Linkd · {item.label}<span>Illustrative demo screen</span></p>
           </div>
         </div>
       ))}

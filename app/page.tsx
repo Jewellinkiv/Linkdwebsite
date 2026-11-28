@@ -4,6 +4,7 @@ import ProductSlider from "./components/ProductSlider";
 import ProductFilm from "./components/ProductFilm";
 import IntegrationBrands from "./components/IntegrationBrands";
 import { productSlides } from "./productSlides";
+import { crmSlides } from "./crmSlides";
 import { CustomerJourney } from "./components/CustomerJourney";
 import PricingCard from "./components/PricingCard";
 import InquiryForm from "./components/InquiryForm";
@@ -28,6 +29,7 @@ const productScenes: WorkflowScene[] = [
   {label:"Counter workspace",title:"Every sale starts with the whole relationship.",copy:"Bring customer history, wishlists, services, and balances to the counter. Keep the sale connected to everything that happens next.",preview:"pos"},
   {label:"Clienteling",title:"Make the next visit feel personal.",copy:"See customer KPIs, past purchases, bridal preferences, and timepiece wishlists together. Give every associate the context to follow through.",preview:"crm"},
   {label:"Conversations & notifications",title:"Keep the customer in the conversation.",copy:"Share ideas, confirm appointments, and follow up on services from a shared inbox. Keep messages and next steps connected to the customer.",preview:"inbox"},
+  ...crmSlides.filter(slide => ["web-chat", "opportunities", "bridal", "timepieces"].includes(slide.id)).map(slide => ({label:slide.label,title:slide.title,copy:slide.description,image:slide.image,width:slide.width,height:slide.height,device:slide.device})),
   {label:"Google reviews",title:"Carry a great experience beyond the store.",copy:"Review customer feedback across locations and respond with context. Bring reputation and follow-up into the same connected workflow.",image:"/assets/demo-ui/01-google-reviews.webp",width:1640,height:2524,device:"ipad"},
   {label:"Inventory control",title:"Every piece. Every detail. One clear view.",copy:"Open an item to see its photo, price, stock, and location. Follow its history from receiving to the showcase, with vendor details and notes close at hand.",preview:"inventory"},
   {label:"Analytics & reporting",title:"Turn the day’s activity into a clearer view.",copy:"Bring sales, inventory, service, and customer reporting together. Give managers the context to plan the next day and follow the store’s performance.",image:"/assets/screenshots/linkd-reporting.webp"},
@@ -106,12 +108,7 @@ const seoPathCards = [
   },
 ];
 
-const demoSignals = [
-  "Your current processor",
-  "Your daily workflows",
-  "Your data migration",
-  "Your ecosystem roadmap",
-];
+
 
 const faqItems = [
   {
@@ -474,19 +471,6 @@ export default function Home() {
 
       <section className="early-access-section" id="early-access">
         <div className="release-panel">
-          <div className="release-copy">
-            <p className="eyebrow">Book a demo</p>
-            <h2>See Linkd run a real day at the counter.</h2>
-            <p>
-              Show us your processor, your workflows, and the system you are
-              leaving. We will map the Linkd path from counter to close.
-            </p>
-            <div className="release-signals">
-              {demoSignals.map((signal) => (
-                <span key={signal}>{signal}</span>
-              ))}
-            </div>
-          </div>
           <InquiryForm />
         </div>
       </section>

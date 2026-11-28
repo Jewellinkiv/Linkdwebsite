@@ -86,7 +86,7 @@ test("server-renders the Linkd landing page", async () => {
   assert.match(html, /QuickBooks/i);
   assert.match(html, /Sage/i);
   assert.match(html, /Open API/i);
-  assert.match(html, /See Linkd run a real day at the counter/i);
+  assert.match(html, /Start with the essentials/i);
   assert.match(html, /A guided move from your current system/i);
   assert.match(html, /Timing and scope depend on the source system and data/i);
   assert.match(html, /How is Linkd different from JewelLink/i);
@@ -970,24 +970,25 @@ test("serves lighter web visuals for mobile and SEO pages", async () => {
   }
 });
 
-test("product and CRM explorers expose independent accessible slide controls", async () => {
+test("product and consolidated workflow explorers preserve accessible feature coverage", async () => {
   const html = await (await render()).text();
   const top = html.slice(html.indexOf('id="top"'), html.indexOf('id="platform"'));
-  const crm = html.slice(html.indexOf('id="crm"'), html.indexOf('id="product"'));
+  const crm = html.slice(html.indexOf('id="product"'), html.indexOf('id="services"'));
   assert.match(html, /aria-label="Primary navigation"/);
   assert.doesNotMatch(html, /premier-nav-dropdown|premier-mobile-menu/);
   assert.equal((top.match(/role="tab" /g) ?? []).length, 4);
-  assert.equal((crm.match(/role="tab" /g) ?? []).length, 7);
+  assert.doesNotMatch(html, /A closer look at your CRM/);
+  assert.equal((crm.match(/aria-roledescription="slide"/g) ?? []).length, 10);
   assert.equal((top.match(/aria-selected="true"/g) ?? []).length, 1);
-  assert.equal((crm.match(/aria-selected="true"/g) ?? []).length, 1);
+  assert.equal((crm.match(/aria-current="true"/g) ?? []).length, 1);
   for (const slug of ["jewelry-pos", "crm", "inventory", "repairs"]) {
     assert.match(top, new RegExp(`id="feature-${slug}"[^>]*aria-controls="feature-panel-${slug}"`));
   }
-  for (const slug of ["customers", "web-chat", "conversations", "opportunities", "bridal", "timepieces", "reviews"]) {
-    assert.match(crm, new RegExp(`id="crm-${slug}"[^>]*aria-controls="crm-panel-${slug}"`));
+  for (const feature of ["Clienteling", "Web chat", "Conversations &amp; notifications", "Opportunities", "Bridal", "Timepieces", "Google reviews"]) {
+    assert.ok(crm.includes(`aria-label="Show ${feature}"`), feature);
   }
   assert.match(top, /aria-label="Next feature"/);
-  assert.match(crm, /aria-label="Next CRM feature"/);
+  assert.match(crm, /aria-label="Next connected workflow"/);
   assert.match(top, /device-frame device-mac/);
   assert.match(crm, /device-frame device-ipad/);
   assert.match(crm, /Scrollable iPad product preview/);

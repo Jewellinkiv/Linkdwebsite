@@ -3,6 +3,7 @@ import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useOffer } from "../BetaOffer";
 import { monthlyTotal, money } from "../../lib/trial/plan";
+import { signupAndCheckout, SignupCheckoutError } from "../../lib/trial/signupCheckout";
 
 const specialties = [
   ["fine-jewelry", "Fine jewelry", "Everyday favorites to exceptional pieces"],
@@ -30,6 +31,8 @@ export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [conflict, setConflict] = useState(false);
+  const [accountCreated, setAccountCreated] = useState(false);
+  const checkoutKey = useRef<string | null>(null);
   const key = useRef<string | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const signup = mode === "signup";
@@ -40,7 +43,7 @@ export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (pending) return;
+    if (pending || accountCreated) return;
     if (signup && step < 3) { goTo(step + 1); return; }
     const values = new FormData(event.currentTarget);
     key.current ??= crypto.randomUUID();
@@ -54,6 +57,12 @@ export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
         onboarding: { specialty, ...(revenue ? { annualRevenue: revenue } : {}) },
         acceptTrialTerms: values.get("acceptTrialTerms") === "on", website: values.get("website"),
       } : { email: values.get("email"), password: values.get("password"), verificationCode: values.get("verificationCode") || undefined };
+      if (signup) {
+        checkoutKey.current ??= crypto.randomUUID();
+        const destination = await signupAndCheckout(payload, { signup: key.current, checkout: checkoutKey.current });
+        window.location.assign(destination);
+        return;
+      }
       const response = await fetch(`/api/trial/${mode}`, {
         method: "POST", headers: { "content-type": "application/json", "idempotency-key": key.current },
         body: JSON.stringify(payload),
@@ -66,12 +75,17 @@ export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
       }
       window.location.assign("/account");
     } catch (err) {
+      if (err instanceof SignupCheckoutError) {
+        setAccountCreated(err.accountCreated);
+        setConflict(err.status === 409);
+        if (!err.accountCreated && [400, 401, 409].includes(err.status ?? 0)) key.current = null;
+      }
       setError(err instanceof Error ? err.message : "We couldn’t connect. Please try again.");
     } finally { setPending(false); }
   }
   return <form className="trial-form" onSubmit={submit} aria-busy={pending}>
     {signup && <>
-      <p className="trial-existing">Already use Linkd or JewelLink? <Link href="/login">Sign in</Link></p>
+      <p className="trial-existing">Already use Linkd or JewelLink? <a href="https://pos.linkd.com/">Sign in</a></p>
       <ol className="trial-progress" aria-label="Signup progress">
         {["Your store", "Your business", "Your account"].map((label, i) => <li key={label} aria-current={step === i + 1 ? "step" : undefined} className={step >= i + 1 ? "is-reached" : ""}>
           <span>{i + 1}</span>{label}
@@ -80,7 +94,7 @@ export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
     </>}
     <p className="trial-step-caption">{signup ? `Step ${step} of 3 · Credit card required` : "Trial & subscription account"}</p>
     <h2 ref={title} tabIndex={-1}>{!signup ? "Welcome back" : step === 1 ? "What makes your store special?" : step === 2 ? "Tell us about your business" : "Let’s create your account"}</h2>
-    {error && <div className="trial-error" role="alert">{error}{conflict && <> <Link href="/login">Choose your sign-in option</Link> to continue with your existing account.</>}</div>}
+    {error && <div className="trial-error" role="alert">{error}{accountCreated && <> <Link href="/account">Continue from your account</Link>.</>}{conflict && <> <Link href="/login">Choose your sign-in option</Link> to continue with your existing account.</>}</div>}
     {signup && <fieldset hidden={step !== 1} disabled={pending || step !== 1} className="trial-fields">
       <legend className="trial-question">Choose the best fit for your jewelry business.</legend>
       <div className="trial-choice-grid">{specialties.map(([value, label, detail]) => <label className={`trial-choice ${specialty === value ? "is-selected" : ""}`} key={value}>
@@ -102,7 +116,7 @@ export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
       </label>
       <p className="trial-fine">Every location gets the same Linkd features. Revenue does not change your price.</p>
     </fieldset>}
-    <fieldset hidden={signup && step !== 3} disabled={pending || (signup && step !== 3)} className="trial-fields">
+    <fieldset hidden={signup && step !== 3} disabled={pending || accountCreated || (signup && step !== 3)} className="trial-fields">
       {signup && <>
         <label>Your name<input name="name" autoComplete="name" required maxLength={120} placeholder="Alex Morgan" /></label>
         <label>Jewelry store name<input name="storeName" autoComplete="organization" required maxLength={160} placeholder="Your jewelry store" /></label>
@@ -121,8 +135,8 @@ export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
     </fieldset>
     {signup && <div className="trial-total"><span>3 days free, then {locations} {locations === 1 ? "location" : "locations"}</span><strong>{money(monthlyTotal(locations, offer.monthlyLocationCents))}/month</strong><small>Card required. Cancel before the trial ends to avoid a charge.</small></div>}
     <div className="trial-form-actions">
-      {signup && step > 1 && <button className="trial-back" type="button" disabled={pending} onClick={() => goTo(step - 1)}>Back</button>}
-      <button className="button button-primary" type="submit" disabled={pending}>{pending ? signup ? "Preparing your account…" : "Signing in…" : !signup ? "Sign in" : step < 3 ? "Continue" : "Continue to card setup"}</button>
+      {signup && step > 1 && !accountCreated && <button className="trial-back" type="button" disabled={pending} onClick={() => goTo(step - 1)}>Back</button>}
+      {!accountCreated && <button className="button button-primary" type="submit" disabled={pending}>{pending ? signup ? "Opening secure checkout…" : "Signing in…" : !signup ? "Sign in" : step < 3 ? "Continue" : "Continue to secure checkout"}</button>}
     </div>
     <p className="trial-fine">{signup ? <>Already started a trial? <Link href="/login">Pick up where you left off</Link>.</> : <>New to Linkd? <Link href="/start">Start your free trial</Link>. Need help? <a href="mailto:support@jewellink.com">Contact support</a>.</>}</p>
   </form>;

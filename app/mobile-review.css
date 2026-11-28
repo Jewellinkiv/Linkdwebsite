@@ -1,5 +1,8 @@
 /* Mobile review: Jam 5803a47f, November 28. */
 .beta-cta-icon, .simple-header-actions .header-login { display: none; }
+.beta-banner { text-decoration: none; color: #fff; }
+.beta-banner:focus-visible { outline: 3px solid #78baff; outline-offset: -3px; }
+.linkd-home .early-access-section .release-panel { display: block; max-width: 720px; margin-inline: auto; }
 .product-slide-stack { display: grid; max-width: 1400px; margin-inline: auto; }
 .linkd-home .main-product-slider .product-slide-stack .product-slide {
   grid-area: 1 / 1; width: 100%; align-self: start; visibility: hidden; pointer-events: none; animation: none;
@@ -23,6 +26,18 @@
   .main-product-slider .product-slide-trial { order: 5; margin: 0; }
   .main-product-slider .product-slide-description { order: 6; margin: 8px 0 0; }
   .main-product-slider .product-slide-highlights { order: 7; margin: 0; }
+  .linkd-home .main-product-slider { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .main-product-slider .product-slide-stack,
+  .linkd-home .main-product-slider .product-slide-stack .product-slide { display: contents; }
+  .main-product-slider .product-slide > *, .main-product-slider .product-slide-copy > * { grid-column: 1; }
+  .main-product-slider .product-slide .eyebrow { grid-row: 1; }
+  .main-product-slider .product-slide :is(h1,h2) { grid-row: 2; }
+  .main-product-slider .product-slide-visual { grid-row: 3; }
+  .main-product-slider .carousel-dock { grid-column: 1; grid-row: 4; margin: 0; width: 100%; }
+  .main-product-slider .product-slide-actions { grid-row: 5; }
+  .main-product-slider .product-slide-trial { grid-row: 6; }
+  .main-product-slider .product-slide-description { grid-row: 7; }
+  .main-product-slider .product-slide-highlights { grid-row: 8; }
   .linkd-home .main-product-slider .product-slide-visual > p { margin-top: 8px; }
   .linkd-home .dark-band { grid-template-columns: 1fr; padding-block: 26px; gap: 12px; }
   .linkd-home .dark-band .eyebrow { display: none; }
