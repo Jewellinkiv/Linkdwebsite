@@ -1,327 +1,47 @@
 "use client";
-
+import { BetaBanner, useOffer } from "./BetaOffer";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MouseEvent as ReactMouseEvent, useEffect, useRef, useState } from "react";
+import type { MouseEvent as ReactMouseEvent, ReactNode } from "react";
 
-type SiteHeaderProps = {
-  current?: string;
-  demoHref?: string;
-};
-
+type SiteHeaderProps = { current?: string; demoHref?: string };
 const primaryLinks = [
-  {
-    href: "/ecosystem",
-    label: "JewelLink System",
-    key: "ecosystem",
-    children: [
-      { href: "/ecosystem", label: "JewelLink System overview" },
-      { href: "/suite-demo", label: "All guided product tours" },
-      { href: "https://www.jewellink.com/", label: "JewelLink", external: true },
-      { href: "https://www.countretail.com/", label: "CountRetail", external: true },
-      { href: "https://jewelhire.com/", label: "JewelHire", external: true },
-    ],
-  },
-  {
-    href: "/integrations",
-    label: "Integrations",
-    key: "integrations",
-    children: [
-      { href: "/integrations", label: "Integration overview" },
-      { href: "/accounting", label: "Accounting connections" },
-      { href: "/security", label: "Security & controls" },
-      { href: "/#migration", label: "Migration services" },
-    ],
-  },
+  { href: "/#feature-jewelry-pos", label: "Explore Linkd", key: "platform" },
   { href: "/#migration", label: "Switch to Linkd", key: "migration" },
+  { href: "/#pricing", label: "Pricing", key: "pricing" },
 ] as const;
 
-function usesNativeNavigation(href: string) {
-  return href.startsWith("http");
-}
-
-function matchesCurrentPath(href: string, pathname: string) {
-  return !usesNativeNavigation(href) && !href.includes("#") && href === pathname;
-}
-
-function scrollCurrentPageHash(
-  event: ReactMouseEvent<HTMLAnchorElement>,
-  href: string,
-  pathname: string,
-) {
-  if (pathname !== "/" || !href.startsWith("/#")) return;
+function scrollCurrentPageHash(event: ReactMouseEvent<HTMLAnchorElement>, href: string, pathname: string) {
+  if (pathname !== "/" || !href.startsWith("/#") || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const target = document.getElementById(href.slice(2));
   if (!target) return;
   event.preventDefault();
-  window.history.pushState({}, "", href);
-  target.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (window.location.hash !== href.slice(1)) window.history.pushState(null, "", href);
+  window.dispatchEvent(new Event("hashchange"));
+  const anchor = href.startsWith("/#feature-") ? document.getElementById("top") : target;
+  anchor?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
 }
 
-export function SiteHeader({ current, demoHref = "#early-access" }: SiteHeaderProps) {
+export function FeatureLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
   const pathname = usePathname();
-  const mobileMenuRef = useRef<HTMLDetailsElement>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState<{ key: string; pathname: string } | null>(null);
-  const openMenuKey = openMenu?.pathname === pathname ? openMenu.key : null;
-  const closeMobileMenu = () => {
-    mobileMenuRef.current?.removeAttribute("open");
-    setMobileMenuOpen(false);
-  };
-
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-
-    const scrollPosition = window.scrollY;
-    const previous = {
-      bodyOverflow: document.body.style.overflow,
-      bodyPosition: document.body.style.position,
-      bodyTop: document.body.style.top,
-      bodyWidth: document.body.style.width,
-      htmlOverflow: document.documentElement.style.overflow,
-    };
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    document.body.style.position = "fixed";
-    document.body.style.top = `-${scrollPosition}px`;
-    document.body.style.width = "100%";
-
-    return () => {
-      document.documentElement.style.overflow = previous.htmlOverflow;
-      document.body.style.overflow = previous.bodyOverflow;
-      document.body.style.position = previous.bodyPosition;
-      document.body.style.top = previous.bodyTop;
-      document.body.style.width = previous.bodyWidth;
-      window.scrollTo(0, scrollPosition);
-    };
-  }, [mobileMenuOpen]);
-
-  return (
-    <header className="site-header premier-header">
-      <Link className="brand-lockup" href="/" aria-label="Linkd home">
-        <span className="brand-logo-crop">
-          <Image
-            src="/assets/brand/linkd-logo-main.webp"
-            alt="Linkd"
-            width={1200}
-            height={721}
-            loading="eager"
-            sizes="(max-width: 540px) 112px, 132px"
-            unoptimized
-          />
-        </span>
-      </Link>
-
-      <nav className="premier-nav" aria-label="Primary navigation">
-        {primaryLinks.map((item) => {
-          const children = "children" in item ? item.children : undefined;
-
-          return (
-            <div
-              className={`premier-nav-group ${openMenuKey === item.key ? "is-open" : ""}`}
-              key={item.key}
-              onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null);
-              }}
-              onFocus={() => children && setOpenMenu({ key: item.key, pathname })}
-              onMouseEnter={() => children && setOpenMenu({ key: item.key, pathname })}
-              onMouseLeave={() => children && setOpenMenu(null)}
-            >
-              <span className="premier-nav-trigger">
-                {usesNativeNavigation(item.href) ? (
-                  <a
-                    aria-current={current === item.key ? "page" : undefined}
-                    href={item.href}
-                    onClick={(event) => {
-                      scrollCurrentPageHash(event, item.href, pathname);
-                      event.currentTarget.blur();
-                      setOpenMenu(null);
-                    }}
-                  >
-                    {item.label}
-                  </a>
-                ) : (
-                  <Link
-                    aria-current={current === item.key ? "page" : undefined}
-                    href={item.href}
-                    onClick={(event) => {
-                      scrollCurrentPageHash(event, item.href, pathname);
-                      event.currentTarget.blur();
-                      setOpenMenu(null);
-                    }}
-                  >
-                    {item.label}
-                  </Link>
-                )}
-                {children ? (
-                  <button
-                    aria-expanded={openMenuKey === item.key}
-                    aria-label={`Open ${item.label} menu`}
-                    onClick={() => setOpenMenu((value) =>
-                      value?.key === item.key && value.pathname === pathname
-                        ? null
-                        : { key: item.key, pathname }
-                    )}
-                    type="button"
-                  >
-                    <span aria-hidden="true">⌄</span>
-                  </button>
-                ) : null}
-              </span>
-              {children ? (
-                <div className="premier-nav-dropdown">
-                  <span>{item.label}</span>
-                  {children.map((child) => {
-                    const active = matchesCurrentPath(child.href, pathname);
-                    return usesNativeNavigation(child.href) ? (
-                      <a
-                        href={child.href}
-                        key={child.href}
-                        onClick={(event) => {
-                          scrollCurrentPageHash(event, child.href, pathname);
-                          event.currentTarget.blur();
-                          setOpenMenu(null);
-                        }}
-                        rel={child.href.startsWith("http") ? "noreferrer" : undefined}
-                        target={child.href.startsWith("http") ? "_blank" : undefined}
-                      >
-                        {child.label}
-                        {child.href.startsWith("http") ? <span aria-hidden="true">↗</span> : null}
-                      </a>
-                    ) : (
-                      <Link
-                        aria-current={active ? "page" : undefined}
-                        href={child.href}
-                        key={child.href}
-                        onClick={(event) => {
-                          scrollCurrentPageHash(event, child.href, pathname);
-                          event.currentTarget.blur();
-                          setOpenMenu(null);
-                        }}
-                      >
-                        {child.label}{active ? <span aria-hidden="true">✓</span> : null}
-                      </Link>
-                    );
-                  })}
-                </div>
-              ) : null}
-            </div>
-          );
-        })}
-      </nav>
-
-      <div className="premier-header-actions">
-        <Link className="button button-primary" href={demoHref}>
-          Book a Demo
-        </Link>
-      </div>
-
-      <details
-        className="premier-mobile-menu"
-        onToggle={(event) => {
-          if (event.target === event.currentTarget) {
-            setMobileMenuOpen(event.currentTarget.open);
-          }
-        }}
-        ref={mobileMenuRef}
-      >
-        <summary aria-label="Open site navigation">
-          <span>Menu</span>
-          <i aria-hidden="true" />
-        </summary>
-        <div className="premier-mobile-panel">
-          <nav className="premier-mobile-sections" aria-label="Mobile primary navigation">
-            {primaryLinks.map((item) => {
-              const children = "children" in item ? item.children : undefined;
-
-              if (!children) {
-                return usesNativeNavigation(item.href) ? (
-                  <a
-                    aria-current={current === item.key ? "page" : undefined}
-                    href={item.href}
-                    key={item.key}
-                    onClick={(event) => {
-                      scrollCurrentPageHash(event, item.href, pathname);
-                      closeMobileMenu();
-                    }}
-                  >
-                    {item.label}
-                  </a>
-                ) : (
-                  <Link
-                    aria-current={current === item.key ? "page" : undefined}
-                    href={item.href}
-                    key={item.key}
-                    onClick={(event) => {
-                      scrollCurrentPageHash(event, item.href, pathname);
-                      closeMobileMenu();
-                    }}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              }
-
-              const childIsActive = children.some((child) =>
-                matchesCurrentPath(child.href, pathname)
-              );
-
-              return (
-                <details className="premier-mobile-group" open={childIsActive || undefined} key={item.key}>
-                  <summary>
-                    <span>{item.label}</span>
-                    <i aria-hidden="true">⌄</i>
-                  </summary>
-                  <div>
-                    {children.map((child) => {
-                      const active = matchesCurrentPath(child.href, pathname);
-                      return usesNativeNavigation(child.href) ? (
-                        <a
-                          href={child.href}
-                          key={child.href}
-                          onClick={(event) => {
-                            scrollCurrentPageHash(event, child.href, pathname);
-                            closeMobileMenu();
-                          }}
-                          rel={child.href.startsWith("http") ? "noreferrer" : undefined}
-                          target={child.href.startsWith("http") ? "_blank" : undefined}
-                        >
-                          {child.label}
-                          {child.href.startsWith("http") ? <span aria-hidden="true">↗</span> : null}
-                        </a>
-                      ) : (
-                        <Link
-                          aria-current={active ? "page" : undefined}
-                          href={child.href}
-                          key={child.href}
-                          onClick={(event) => {
-                            scrollCurrentPageHash(event, child.href, pathname);
-                            closeMobileMenu();
-                          }}
-                        >
-                          {child.label}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </details>
-              );
-            })}
-          </nav>
-          <div className="premier-mobile-quicklinks">
-            <span>Quick links</span>
-            <Link href="/suite-demo" onClick={closeMobileMenu}>Guided Tours</Link>
-          </div>
-          <Link className="button button-primary" href={demoHref} onClick={closeMobileMenu}>
-            Book a Demo
-          </Link>
-        </div>
-      </details>
-    </header>
-  );
+  return <Link href={href} className={className} onClick={(event) => scrollCurrentPageHash(event, href, pathname)}>{children}</Link>;
 }
 
-export function SiteFooter({ demoHref = "#early-access" }: { demoHref?: string } = {}) {
+export function SiteHeader({ current, demoHref = "/suite-demo" }: SiteHeaderProps) {
+  const pathname = usePathname();
+  const offer = useOffer();
+  return <div className="site-masthead"><BetaBanner /><header className="site-header premier-header simple-header">
+    <Link className="brand-lockup" href="/" aria-label="Linkd home"><span className="brand-logo-crop"><Image src="/assets/brand/linkd-logo-main.webp" alt="Linkd" width={1200} height={721} loading="eager" sizes="(max-width: 540px) 112px, 132px" unoptimized /></span></Link>
+    <nav className="simple-nav" aria-label="Primary navigation">
+      {primaryLinks.map((item) => <Link key={item.key} href={item.href} aria-current={current === item.key ? "location" : undefined} onClick={(event) => scrollCurrentPageHash(event, item.href, pathname)}>{item.label}</Link>)}
+      <Link href={demoHref}>Guided demo</Link>
+    </nav>
+    <div className="simple-header-actions"><Link className="button button-primary" href="/start">{offer.beta ? "Join the Beta" : "Start free trial"}</Link></div>
+  </header></div>;
+}
+
+export function SiteFooter({ demoHref = "/#early-access" }: { demoHref?: string } = {}) {
   const pathname = usePathname();
 
   return (
@@ -338,17 +58,20 @@ export function SiteFooter({ demoHref = "#early-access" }: { demoHref?: string }
       <div className="footer-columns">
         <nav aria-label="Platform">
           <strong>Platform</strong>
-          <Link href="/payments">Payments</Link>
-          <Link href="/accounting">Receivables</Link>
-          <Link href="/repairs">Services</Link>
-          <Link href="/inventory">Inventory</Link>
-          <Link href="/multi-store">Multi-Store</Link>
+          <FeatureLink href="/#feature-jewelry-pos">Payments</FeatureLink>
+          <FeatureLink href="/#feature-jewelry-pos">Receivables</FeatureLink>
+          <FeatureLink href="/#feature-repairs">Services</FeatureLink>
+          <FeatureLink href="/#feature-inventory">Inventory</FeatureLink>
+          <FeatureLink href="/#feature-inventory">Multi-Store</FeatureLink>
         </nav>
         <nav aria-label="Explore">
           <strong>Explore</strong>
-          <Link href="/jewelry-pos">POS + ERP</Link>
-          <Link href="/integrations">Integrations</Link>
-          <Link href="/security">Security</Link>
+          <FeatureLink href="/#feature-jewelry-pos">POS + ERP</FeatureLink>
+          <FeatureLink href="/#ecosystem">Integrations</FeatureLink>
+          <Link href="/#pricing">Pricing</Link>
+          <Link href="/start">Start free trial</Link>
+          <Link href="/login">Sign in</Link>
+          <FeatureLink href="/#feature-jewelry-pos">Security</FeatureLink>
           <Link
             href="/#migration"
             onClick={(event) => scrollCurrentPageHash(event, "/#migration", pathname)}
@@ -364,7 +87,7 @@ export function SiteFooter({ demoHref = "#early-access" }: { demoHref?: string }
         </nav>
         <nav aria-label="JewelLink System">
           <strong>JewelLink System</strong>
-          <Link href="/ecosystem">JewelLink System</Link>
+          <Link href="/#ecosystem">JewelLink System</Link>
           <Link href="/suite-demo">Guided Tours</Link>
           <a href="https://www.jewellink.com/" target="_blank" rel="noreferrer">JewelLink</a>
           <a href="https://www.countretail.com/" target="_blank" rel="noreferrer">CountRetail</a>

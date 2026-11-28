@@ -1,0 +1,128 @@
+"use client";
+import { useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useOffer } from "../BetaOffer";
+import { monthlyTotal, money } from "../../lib/trial/plan";
+
+const specialties = [
+  ["fine-jewelry", "Fine jewelry", "Everyday favorites to exceptional pieces"],
+  ["bridal", "Bridal & engagement", "Rings, milestones, and celebrations"],
+  ["watches", "Watches", "Timepieces and watch services"],
+  ["estate", "Estate & vintage", "Pre-owned jewelry and one-of-a-kind finds"],
+  ["custom-repair", "Custom & repairs", "Design, restoration, and service work"],
+  ["mixed", "A little of everything", "A full-service jewelry store"],
+];
+const revenues = [
+  ["not-yet", "Not open yet"], ["under-500k", "Under $500,000"],
+  ["500k-1m", "$500,000–$1 million"], ["1m-2m", "$1–2 million"],
+  ["2m-5m", "$2–5 million"], ["over-5m", "$5 million+"],
+];
+
+export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
+  mode?: "signup" | "signin"; initialLocations?: number;
+}) {
+  const offer = useOffer();
+  const [step, setStep] = useState(1);
+  const [specialty, setSpecialty] = useState("");
+  const [revenue, setRevenue] = useState("");
+  const [locations, setLocations] = useState(initialLocations);
+  const [pending, setPending] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [conflict, setConflict] = useState(false);
+  const key = useRef<string | null>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  const signup = mode === "signup";
+  function goTo(next: number) {
+    setStep(next);
+    setError("");
+    requestAnimationFrame(() => title.current?.focus());
+  }
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+    if (signup && step < 3) { goTo(step + 1); return; }
+    const values = new FormData(event.currentTarget);
+    key.current ??= crypto.randomUUID();
+    setPending(true);
+    setError("");
+    setConflict(false);
+    try {
+      const payload = signup ? {
+        name: values.get("name"), storeName: values.get("storeName"),
+        email: values.get("email"), password: values.get("password"), locations,
+        onboarding: { specialty, ...(revenue ? { annualRevenue: revenue } : {}) },
+        acceptTrialTerms: values.get("acceptTrialTerms") === "on", website: values.get("website"),
+      } : { email: values.get("email"), password: values.get("password") };
+      const response = await fetch(`/api/trial/${mode}`, {
+        method: "POST", headers: { "content-type": "application/json", "idempotency-key": key.current },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        if ([400, 401, 409].includes(response.status)) key.current = null;
+        setConflict(response.status === 409);
+        throw new Error(result.message || "Please try again.");
+      }
+      window.location.assign("/account");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "We couldn’t connect. Please try again.");
+    } finally { setPending(false); }
+  }
+  return <form className="trial-form" onSubmit={submit} aria-busy={pending}>
+    {signup && <>
+      <p className="trial-existing">Already use Linkd or JewelLink? <Link href="/login">Sign in</Link></p>
+      <ol className="trial-progress" aria-label="Signup progress">
+        {["Your store", "Your business", "Your account"].map((label, i) => <li key={label} aria-current={step === i + 1 ? "step" : undefined} className={step >= i + 1 ? "is-reached" : ""}>
+          <span>{i + 1}</span>{label}
+        </li>)}
+      </ol>
+    </>}
+    <p className="trial-step-caption">{signup ? `Step ${step} of 3 · No credit card required` : "Trial & subscription account"}</p>
+    <h2 ref={title} tabIndex={-1}>{!signup ? "Welcome back" : step === 1 ? "What makes your store special?" : step === 2 ? "Tell us about your business" : "Let’s create your account"}</h2>
+    {error && <div className="trial-error" role="alert">{error}{conflict && <> <Link href="/login">Choose your sign-in option</Link> to continue with your existing account.</>}</div>}
+    {signup && <fieldset hidden={step !== 1} disabled={pending || step !== 1} className="trial-fields">
+      <legend className="trial-question">Choose the best fit for your jewelry business.</legend>
+      <div className="trial-choice-grid">{specialties.map(([value, label, detail]) => <label className={`trial-choice ${specialty === value ? "is-selected" : ""}`} key={value}>
+        <input type="radio" name="specialty" value={value} checked={specialty === value} onChange={() => setSpecialty(value)} required />
+        <span><strong>{label}</strong><small>{detail}</small></span>
+      </label>)}</div>
+    </fieldset>}
+    {signup && <fieldset hidden={step !== 2} disabled={pending || step !== 2} className="trial-fields">
+      <label>How many locations do you have?
+        <select aria-label="Number of locations" value={locations} onChange={e => setLocations(Number(e.target.value))}>
+          {Array.from({ length: 100 }, (_, i) => <option value={i + 1} key={i}>{i + 1} {i === 0 ? "location" : "locations"}</option>)}
+        </select>
+      </label>
+      <label>Annual business revenue <span className="trial-optional">Optional · USD across all locations</span>
+        <select value={revenue} onChange={e => setRevenue(e.target.value)}>
+          <option value="">Prefer not to say</option>
+          {revenues.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select>
+      </label>
+      <p className="trial-fine">Every location gets the same Linkd features. Revenue does not change your price.</p>
+    </fieldset>}
+    <fieldset hidden={signup && step !== 3} disabled={pending || (signup && step !== 3)} className="trial-fields">
+      {signup && <>
+        <label>Your name<input name="name" autoComplete="name" required maxLength={120} placeholder="Alex Morgan" /></label>
+        <label>Jewelry store name<input name="storeName" autoComplete="organization" required maxLength={160} placeholder="Your jewelry store" /></label>
+      </>}
+      <label>Work email<input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@yourstore.com" /></label>
+      <label>Password
+        <span className="trial-password"><input name="password" type={showPassword ? "text" : "password"} autoComplete={signup ? "new-password" : "current-password"} required minLength={12} maxLength={128} placeholder={signup ? "At least 12 characters" : "Your password"} />
+          <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>{showPassword ? "Hide" : "Show"}</button>
+        </span>
+      </label>
+      {signup && <>
+        <label className="trial-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+        <label className="trial-check"><input type="checkbox" name="acceptTrialTerms" required /><span>I understand this is a three-day demo trial. Continuing costs {money(offer.monthlyLocationCents)}/month per location. Starting the trial does not authorize a charge.</span></label>
+      </>}
+    </fieldset>
+    {signup && <div className="trial-total"><span>3 days free, then {locations} {locations === 1 ? "location" : "locations"}</span><strong>{money(monthlyTotal(locations, offer.monthlyLocationCents))}/month</strong><small>Only if you choose to subscribe.</small></div>}
+    <div className="trial-form-actions">
+      {signup && step > 1 && <button className="trial-back" type="button" disabled={pending} onClick={() => goTo(step - 1)}>Back</button>}
+      <button className="button button-primary" type="submit" disabled={pending}>{pending ? signup ? "Preparing your account…" : "Signing in…" : !signup ? "Sign in" : step < 3 ? "Continue" : "Start my 3-day free trial"}</button>
+    </div>
+    <p className="trial-fine">{signup ? <>Already started a trial? <Link href="/login">Pick up where you left off</Link>.</> : <>New to Linkd? <Link href="/start">Start your free trial</Link>. Need help? <a href="mailto:support@jewellink.com">Contact support</a>.</>}</p>
+  </form>;
+}

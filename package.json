@@ -12,8 +12,9 @@
     "generate:og": "node scripts/generate-og.mjs",
     "generate:marketing-frames": "node scripts/generate-marketing-frames.mjs",
     "optimize:assets": "node scripts/optimize-assets.mjs",
-    "test": "npm run build && node --test tests/rendered-html.test.mjs",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
+    "test": "npm run build && node --test tests/rendered-html.test.mjs && npm run test:trial",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "test:trial": "node --experimental-strip-types --test tests/trial-gateway.test.ts"
   },
   "dependencies": {
     "next": "16.2.6",

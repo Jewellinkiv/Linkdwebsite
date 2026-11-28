@@ -33,19 +33,19 @@
       "name": "Jewelry POS",
       "short_name": "POS",
       "description": "Checkout, repairs, layaway, house accounts, and tender controls.",
-      "url": "/jewelry-pos"
+      "url": "/#feature-jewelry-pos"
     },
     {
       "name": "Inventory",
       "short_name": "Inventory",
       "description": "Serialized item control, transfers, aging, and RFID-ready events.",
-      "url": "/inventory"
+      "url": "/#feature-inventory"
     },
     {
       "name": "Integrations",
       "short_name": "Integrations",
       "description": "JewelLink, CountRetail, accounting, e-commerce, RFID, and APIs.",
-      "url": "/integrations"
+      "url": "/#ecosystem"
     }
   ]
 }

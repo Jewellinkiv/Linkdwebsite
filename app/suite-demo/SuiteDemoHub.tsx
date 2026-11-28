@@ -1,4 +1,5 @@
 "use client";
+import DeviceFrame from "../components/DeviceFrame";
 
 import Image from "next/image";
 import { FormEvent, Fragment, KeyboardEvent, TouchEvent, useEffect, useRef, useState } from "react";
@@ -514,14 +515,14 @@ export default function SuiteDemoHub() {
               className={`${styles.tourCard} ${product.target === "linkd" ? styles.linkdTourCard : ""} ${styles[product.accent]} ${unlocked ? styles.tourCardUnlocked : ""}`}
             >
               <div className={styles.cardVisual}>
-                <Image
+                <DeviceFrame><Image
                   src={product.image}
                   alt={product.imageAlt}
                   width={product.width}
                   height={product.height}
                   sizes="(max-width: 760px) 92vw, 44vw"
                   unoptimized
-                />
+                /></DeviceFrame>
                 <span>{product.role}</span>
               </div>
               <div className={styles.cardBody}>

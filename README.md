@@ -7,8 +7,8 @@ is configured by `.openai/hosting.json`.
 ## What The Site Covers
 
 - Homepage explanation of Linkd, JewelLink, CountRetail, and JewelHire
-- Focused SEO pages for jewelry POS, repairs, inventory, accounting,
-  payments, multi-store operations, security, integrations, and ecosystem comparison
+- One homepage product explorer for jewelry POS, CRM, repairs, inventory, accounting,
+  payments, multi-store operations, security, and integrations
 - Product screenshots, optimized WebP assets, app icons, social preview image,
   sitemap, robots file, and `llms.txt`
 - Demo inquiry form backed by Postmark
@@ -54,16 +54,12 @@ security headers.
 
 Primary crawl routes:
 
-- `/`
-- `/jewelry-pos`
-- `/payments`
-- `/repairs`
-- `/inventory`
-- `/accounting`
-- `/multi-store`
-- `/security`
-- `/integrations`
-- `/ecosystem`
+- `/` — single-page product explorer with four manually controlled slides for POS, CRM, inventory, and repairs, followed by a separate seven-slide CRM explorer
+- `/pricing`
+- `/start`
+- `/suite-demo`
+
+Previous product URLs redirect to their corresponding `/#feature-...` slide or the relevant payments/ecosystem section. Product previews share Mac and iPad device frames; tall iPad screens scroll within the bezel. Feature tabs support keyboard navigation, browser Back, direct links, and touch swipes, with no autoplay. Navigation, footer links, structured data, app shortcuts, and the sitemap follow this consolidated experience.
 
 Supporting files:
 
@@ -82,3 +78,9 @@ production deployment, make sure:
 - Postmark runtime values are configured for the hosted environment;
 - the exact source state intended for deployment is committed and pushed; and
 - the production deployment is created from that saved source state.
+
+## Local trial website review
+
+The current design includes trial signup and a $249/month/location beta offer through Friday, January 8, 2027 (11:59 p.m. Central). Standard pricing is $499/month/location. `/pricing` calculates location totals and `/start` carries them into signup. Local POS provisioning and Stripe test subscriptions are connected in the isolated review environment; unconfigured signup fails closed. Signup uses three steps and routes existing Linkd/JewelLink users to their established sign-in. See [integration requirements](docs/website-trial-integration.md).
+
+Build with `npm run build`, then run `npm run start -- --port 4317`. Tests: `npm test`.

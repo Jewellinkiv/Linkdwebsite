@@ -51,7 +51,7 @@ export const seoLandingPages = {
       "Linkd keeps each payment with the sale, customer, deposit, layaway, or house account so your team can review what happened before it reaches the books.",
     image: "/assets/screenshots/linkd-pos-cart-demo-card-v2.webp",
     imageAlt: "Linkd checkout workspace with customer, jewelry items, services, and tender context",
-    proof: ["Checkout payments", "Deposits and balances", "Settlement review", "Accounting records"],
+    proof: ["CardPointe", "Stripe", "Dejavoo", "Settlement review"],
     tourEyebrow: "From tender to settlement",
     tourTitle: "Follow a payment from checkout to daily close.",
     visualProofs: [
@@ -100,7 +100,7 @@ export const seoLandingPages = {
     stackTitle: "How payment information moves through Linkd.",
     stackCopy:
       "A payment starts at checkout, stays tied to any open balance, and remains available for end-of-day review. Accounting setup is planned around the systems your store uses.",
-    stackItems: ["Linkd POS", "Receivables", "Sage", "QuickBooks", "Reporting", "Open API"],
+    stackItems: ["CardPointe", "Stripe", "Dejavoo", "Receivables", "Sage", "QuickBooks", "Reporting", "Open API"],
     connectionSteps: [
       {
         label: "Checkout",
@@ -449,10 +449,10 @@ export const seoLandingPages = {
     eyebrow: "Jewelry retail integrations",
     title: "Connect Linkd to the tools your store already uses.",
     description:
-      "Connect Linkd with payment, accounting, commerce, tax, RFID, CRM, and analytics tools. Exact availability and setup are confirmed during integration planning.",
+      "Connect CardPointe, Stripe, or Dejavoo for card payments, alongside accounting, commerce, tax, RFID, CRM, and analytics tools. Merchant accounts and compatible hardware are configured for your store.",
     image: "/assets/screenshots/linkd-integrations.webp",
     imageAlt: "Linkd integrations settings on a MacBook screen",
-    proof: ["Payment processing", "Sage", "QuickBooks", "Open API"],
+    proof: ["CardPointe", "Stripe", "Dejavoo", "Open API"],
     tourEyebrow: "Connection setup",
     tourTitle: "See what is connected and when it last synced.",
     visualProofs: [
@@ -488,8 +488,8 @@ export const seoLandingPages = {
       },
       {
         label: "Payments",
-        title: "Processing stays with the transaction",
-        copy: "Keep payment activity connected to the sale, customer balance, and daily review.",
+        title: "CardPointe, Stripe, and Dejavoo",
+        copy: "Choose a supported processor and keep payment activity connected to the sale, customer balance, and daily review. Processing fees are separate from your Linkd subscription.",
       },
       {
         label: "Back office",
@@ -501,7 +501,7 @@ export const seoLandingPages = {
     stackTitle: "Linkd runs the store. Connections move the right data.",
     stackCopy:
       "Each connection has a specific job. Its exact scope, direction, and setup depend on the provider and the way your store works.",
-    stackItems: ["Payment processing", "Sage", "QuickBooks", "JewelLink CRM", "CountRetail AI", "JewelHire", "TrackTech RFID", "Shopify", "Avalara", "Open API"],
+    stackItems: ["CardPointe", "Stripe", "Dejavoo", "Sage", "QuickBooks", "JewelLink CRM", "CountRetail AI", "JewelHire", "TrackTech RFID", "Shopify", "Avalara", "Open API"],
     connectionSteps: [
       {
         label: "Record",
@@ -529,6 +529,10 @@ export const seoLandingPages = {
         question: "Does Linkd replace JewelLink System products?",
         answer:
           "No. Linkd works on its own as the POS and store-management system. The other products add customer, analytics, or hiring tools.",
+      },
+      {
+        question: "Can we discuss a RapNet connection?",
+        answer: "Yes. Include RapNet in your demo request so we can confirm the diamond sourcing workflow, provider access, and integration scope for your store.",
       },
       {
         question: "Can Linkd connect to accounting and e-commerce?",

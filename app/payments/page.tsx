@@ -1,9 +1,5 @@
-import SeoLandingPage from "../components/SeoLandingPage";
-import { createSeoLandingMetadata, seoLandingPages } from "../seoLandingPages";
+import { redirect } from "next/navigation";
 
-const page = seoLandingPages.payments;
-export const metadata = createSeoLandingMetadata(page);
-
-export default function PaymentsPage() {
-  return <SeoLandingPage page={page} />;
+export default function ProductRedirect() {
+  redirect("/#feature-jewelry-pos");
 }

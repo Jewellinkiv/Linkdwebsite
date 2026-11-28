@@ -1,0 +1,139 @@
+/* Shared marketing finish. Product demos retain their native workspace styling. */
+:root {
+  --premier-ink: #10213e;
+  --premier-ink-soft: #3f506b;
+  --premier-blue: #285bb9;
+  --premier-blue-deep: #193f82;
+  --premier-paper: #edf2fa;
+  --premier-mist: #e0e9f6;
+  --premier-line: #c6d3e6;
+  --linkd-navy: #0e203d;
+  --linkd-sapphire: #204e91;
+  --linkd-gold: #edcfa1;
+  --linkd-shadow: 0 18px 44px #132e5614;
+}
+.linkd-home { --suite-ink: #10213e; --suite-ink-soft: #3f506b; --suite-blue: #285bb9; --suite-paper: #edf2fa; }
+.premier-page .eyebrow { font-size: .875rem; color: #285bb9; letter-spacing: .09em; }
+.premier-page .button { border-radius: 10px; font-size: .9rem; min-height: 48px; }
+.premier-page .button-primary { background: #234f9f; color: #fff; box-shadow: 0 10px 24px #102e6029; }
+.premier-page .button-primary:hover { background: #193c7e; box-shadow: 0 12px 28px #102e6038; }
+.premier-page .button-secondary { background: #fff; color: #1d427f; border-color: #b9cbe4; }
+.premier-page .button-secondary:hover { background: #edf2fa; border-color: #6d8bb8; }
+.premier-page :is(a,button,summary,input,select,textarea):focus-visible { outline: 3px solid #679ce9; outline-offset: 4px; }
+.premier-header { background: #ffffffed; border-bottom-color: #cbd7e8; box-shadow: 0 3px 18px #142e5010; }
+.premier-nav a, .premier-nav-trigger > button { color: #273c5d; font-size: .875rem; }
+.premier-nav-dropdown > span:first-child { color: #4f6281; font-size: .75rem; }
+.premier-nav-dropdown a { font-size: .875rem; }
+
+/* A common dark hero makes the product screenshots the focal point. */
+.premier-page .landing-hero, .premier-page .ecosystem-hero, .linkd-home .hero-section {
+  background: radial-gradient(ellipse at 96% 0, #28599c 0, transparent 60%), var(--linkd-navy);
+  color: #dfE9fa;
+  min-height: auto;
+}
+.linkd-home .hero-section { padding-top: 140px; padding-bottom: 76px; }
+.linkd-home .hero-section::after { background: #ffffff20; }
+.premier-page .landing-hero h1, .premier-page .ecosystem-hero h1, .linkd-home .hero-copy h1 { color: #fff; }
+.linkd-home .hero-copy h1 em { color: #accbff; }
+.premier-page .landing-hero .eyebrow, .premier-page .ecosystem-hero .eyebrow, .linkd-home .hero-copy .eyebrow { color: var(--linkd-gold); }
+.premier-page .landing-copy > p:not(.eyebrow), .premier-page .ecosystem-hero .section-copy > p:not(.eyebrow), .linkd-home .hero-copy .hero-subtitle, .linkd-home .trial-hero-note { color: #e0e9f8; }
+.premier-page :is(.landing-hero,.ecosystem-hero,.hero-section) .button-primary { background: #fff; color: #163767; box-shadow: 0 10px 30px #07152c33; }
+.premier-page :is(.landing-hero,.ecosystem-hero,.hero-section) .button-primary:hover { background: #e3edff; }
+.premier-page :is(.landing-hero,.ecosystem-hero,.hero-section) .button-secondary { background: #ffffff0d; color: #fff; border-color: #8199bd; }
+.premier-page :is(.landing-hero,.ecosystem-hero,.hero-section) .button-secondary:hover { background: #ffffff20; }
+.linkd-home .hero-metrics { border-color: #547095; }
+.linkd-home .hero-metrics div { border-color: #547095; }
+.linkd-home .hero-metrics dt { color: #fff; }
+.linkd-home .hero-metrics dd, .linkd-home .hero-scene-caption { color: #d5e2f5; }
+.linkd-home .hero-glow { display: none; }
+.linkd-home .hero-device-picture { border: 1px solid #7797c1; box-shadow: 0 30px 65px #00000040; }
+.premier-page .landing-proof span { color: #e3edff; border-color: #667fa3; background: #ffffff0a; font-size: .875rem; }
+.premier-page .landing-stage { background: #cbd9ee; padding: 20px; border: 1px solid #8aa6cc; border-radius: 18px; box-shadow: 0 28px 60px #00000030; }
+.premier-page .landing-stage img { border-radius: 10px; }
+.premier-page .ecosystem-hero-tile { background: #fff; box-shadow: 0 18px 36px #06132c33; }
+.premier-page .ecosystem-hero-role p { color: #40516a; }
+
+/* Consistent white content and blue-grey image surfaces. */
+.premier-page .section-light, .linkd-home .family-section { background: #e7eef9; }
+.premier-page .section-white { background: #fff; }
+.premier-page :is(.landing-proof-tile,.landing-outcomes article,.landing-connection-grid article,.related-workflow-card,.ecosystem-role-card,.handoff-grid article,.family-card) {
+  background: #fff; border: 1px solid #c6d3e6; border-radius: 18px; box-shadow: var(--linkd-shadow);
+}
+.premier-page :is(.landing-proof-tile,.landing-outcomes article,.landing-connection-grid article,.related-workflow-card,.handoff-grid article) p { color: #3f506b; font-size: 1rem; line-height: 1.65; }
+.premier-page :is(.landing-proof-tile,.landing-connection-grid article) > span, .premier-page .landing-proof-tile div > span { font-size: .875rem; }
+.premier-page .landing-proof-tile img, .premier-page .family-shot { background: #d6e2f3; border-bottom: 1px solid #bdcde3; }
+.linkd-home .showcase-card .scene-browser { background: linear-gradient(135deg,#dce6f5,#c3d4ed); border-color: #b7cae4; border-radius: 16px; box-shadow: var(--linkd-shadow); }
+.linkd-home .showcase-card > div:last-child > span { font-size: .875rem; }
+.linkd-home .showcase-card > div:last-child > p, .linkd-home .family-card p { font-size: 1rem; line-height: 1.65; }
+.premier-page .scene-link { font-size: .95rem; }
+.premier-page .scene-link i { display: none; }
+.premier-page .integration-cloud span { border-color: #b9cbe2; background: #fff; color: #2c4263; font-size: .875rem; }
+.premier-page .economics-proof { border-color: #becfe6; }
+.premier-page .economics-proof article { border-color: #becfe6; }
+.premier-page .economics-proof article > span { background: #173b71; color: #fff; }
+.premier-page .migration-steps { border-color: #c6d3e6; }
+.premier-page .migration-steps li { background: #f0f4fb; border-color: #c6d3e6; }
+.premier-page .migration-steps li > span { color: #285bb9; }
+.premier-page .related-workflow-card:hover { border-color: #6689bc; box-shadow: 0 20px 44px #16345d22; }
+
+/* Give outcomes and the guided-tour invitation the same navy treatment as CRM. */
+.premier-page .landing-outcomes-section, .premier-page .handoff-section, .linkd-home .guided-demo-band {
+  background: radial-gradient(ellipse at 100% 0, #204e91, transparent 65%), #0e203d;
+  color: #dce7f8;
+}
+.premier-page :is(.landing-outcomes-section,.handoff-section) .section-copy h2, .linkd-home .guided-demo-band h2 { color: #fff; }
+.premier-page :is(.landing-outcomes-section,.handoff-section) .section-copy .eyebrow, .linkd-home .guided-demo-band .eyebrow { color: #edcfa1; }
+.linkd-home .guided-demo-band-copy > p:not(.eyebrow), .linkd-home .guided-demo-band-copy > small { color: #dce7f8; }
+.linkd-home .guided-demo-band .button-primary { background: #fff; color: #173b71; }
+.linkd-home .guided-demo-band-console { background: #e4edf9; border-color: #8ca8ce; box-shadow: 0 20px 45px #00000029; }
+.linkd-home .guided-demo-band-console footer { color: #405573; }
+.linkd-home .guided-demo-band-console header span { font-size: .75rem; }
+.linkd-home .guided-demo-band-grid span { font-size: .9rem; color: #173b71; }
+.linkd-home .guided-demo-band-grid b { color: #1c4685; }
+
+/* Showroom photography anchors conversion areas across every marketing route. */
+.premier-page .early-access-section {
+  background: linear-gradient(100deg,#07172de8,#0d2548dc), url('/assets/lifestyle/linkd-jewelry-showroom-v1.webp') center / cover;
+}
+.premier-page .early-access-section .release-copy .eyebrow { color: #edcfa1; }
+.premier-page .early-access-section .release-copy h2 { color: #fff; }
+.premier-page .early-access-section .release-copy > p { color: #e1eafb; }
+.premier-page .inquiry-form { border: 1px solid #b7c9e1; border-radius: 20px; box-shadow: 0 24px 60px #00000030; }
+.premier-page .inquiry-form :is(p,label,legend) { color: #3f506b; }
+.premier-page .inquiry-form :is(input,textarea,select) { background-color: #fff; border-color: #aebfd6; border-radius: 9px; }
+.premier-page .dark-band { background: #142f57; }
+.premier-page .dark-band .eyebrow { color: #edcfa1; }
+.premier-page .dark-band h2 { color: #fff; }
+.premier-page .faq-grid { gap: 18px; }
+.premier-page .faq-card { padding: 28px; background: #fff; border: 1px solid #c6d3e6; border-radius: 16px; box-shadow: 0 10px 26px #15345d08; }
+.premier-page .faq-card:first-child { padding: 28px; border-left: 1px solid #c6d3e6; }
+.premier-page .faq-card p { color: #3f506b; font-size: 1rem; line-height: 1.65; }
+.premier-page .faq-card h3 { font-size: 1.15rem; }
+.premier-footer { background: #09182f; border-top: 1px solid #435674; }
+.premier-footer .footer-top p, .premier-footer .footer-bottom { color: #c2d0e5; }
+.premier-footer .footer-demo-button { background: #18365e; border-color: #6b83a7; }
+
+/* The same showroom setting surrounds pricing and authentication, with clear white forms. */
+.premier-page.trial-layout { background: #0e203d; position: relative; isolation: isolate; }
+.premier-page.trial-layout::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 1100px; pointer-events: none; background: linear-gradient(180deg,#0a1b34bd,#0e203d 95%), url('/assets/lifestyle/linkd-jewelry-showroom-v1.webp') center top / cover; }
+.trial-layout .trial-copy h1, .trial-layout .trial-account-header h1 { color: #fff; }
+.trial-layout .trial-copy > .eyebrow, .trial-layout .trial-account-header .eyebrow { color: #edcfa1; }
+.trial-layout .trial-copy p, .trial-layout .trial-copy ul, .trial-layout .trial-copy .trial-steps strong, .trial-layout .trial-copy .trial-steps span, .trial-layout .trial-footer { color: #e0e9f8; }
+.trial-layout .trial-copy .trial-steps p { border-color: #68809f; }
+.trial-layout .trial-copy :is(.trial-text-link,p a), .trial-layout .account-actions { color: #c0d6ff; }
+.trial-layout .trial-content > .trial-fine { color: #e0e9f8; }
+.premier-page :is(.trial-pricing-card,.trial-form,.account-panel) { border-color: #b9cbe2; border-radius: 20px; box-shadow: 0 24px 50px #071b3324; background: #fff; color: #3f506b; }
+.premier-page .trial-pricing-card { border-top: 5px solid #285bb9; }
+.premier-page .trial-total { background: #e6eefb; border: 1px solid #c6d5eb; }
+.premier-page .trial-form :is(input:not([type=radio]):not([type=checkbox]),select) { border-color: #aebfd6; }
+.premier-page .trial-choice.is-selected { background: #e6eefb; border-color: #285bb9; }
+.premier-page .trial-progress li { font-size: .875rem; }
+.premier-page .trial-choice small { font-size: .8125rem; }
+@media (max-width: 760px) {
+ .linkd-home .hero-section { padding-top: 120px; padding-bottom: 52px; }
+ .premier-page .landing-stage { padding: 10px; }
+ .premier-page .faq-card, .premier-page .faq-card:first-child { padding: 24px; }
+ .premier-page .trial-progress li { font-size: .75rem; }
+ .premier-page.trial-layout::before { height: 750px; }
+}
+.premier-page .premier-header { background: #ffffffF5; border-bottom-color: #cbd7e8; }

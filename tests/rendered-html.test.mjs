@@ -51,29 +51,28 @@ test("server-renders the Linkd landing page", async () => {
   assert.match(html, /jewelry-specific POS and store-management software/i);
   assert.match(html, /JewelLink CRM/i);
   assert.match(html, /linkd-pos-cart-demo-v2\.webp/i);
-  assert.match(html, /Linkd POS showing Val Jones, four jewelry and service lines/i);
-  assert.match(html, /app\.linkd\.com\/pos/i);
+  assert.match(html, /Linkd POS showing Matthew Jones, four jewelry and service lines/i);
   assert.match(html, /Run the whole store\. Keep every/i);
   assert.match(html, /one operating system from the counter through the back office/i);
   assert.match(html, /href="\/suite-demo"/i);
-  assert.match(html, /Start the Linkd guided demo/i);
+  assert.match(html, /Explore Linkd with sample data/i);
   assert.match(html, /href="\/suite-demo"[^>]*>\s*See the System/i);
   assert.match(html, /See Linkd in action/i);
-  assert.match(html, /One sale updates the rest of the store/i);
-  assert.match(html, /Keep payment processing tied to the sale/i);
+  assert.match(html, /One connected system/i);
+  assert.match(html, /Care for every piece/i);
   assert.match(html, /Receivables/i);
   assert.match(html, /Service workflows/i);
   assert.match(html, /Inventory movement/i);
-  assert.match(html, /The daily work behind every jewelry sale/i);
-  assert.match(html, /POS \+ store management/i);
+  assert.match(html, /Every part of your store, connected/i);
+  assert.match(html, /Clienteling, conversations, notifications, Google reviews/i);
   assert.match(html, /Payments/i);
-  assert.match(html, /Services &amp; Repairs|Services & Repairs/i);
-  assert.match(html, /Every screen is built around the work your team actually does/i);
-  assert.match(html, /Linkd POS showing Val Jones, jewelry items, a service line, and payment totals/i);
-  assert.match(html, /Linkd inventory workspace showing serialized jewelry, location, status, and retail value/i);
-  assert.match(html, /Linkd repairs and services workspace with intake, bench, ready, and turnaround data/i);
+  assert.match(html, /Service bench/i);
+  assert.match(html, /Give your team a shared view of the customer/i);
+  assert.match(html, /Linkd POS preview with fictional Hawthorne Jewelers demo data/i);
+  assert.match(html, /Linkd Inventory preview with fictional Hawthorne Jewelers demo data/i);
+  assert.match(html, /Linkd Services preview with fictional Hawthorne Jewelers demo data/i);
   assert.match(html, /CountRetail/i);
-  assert.match(html, /Three connected systems beyond the register/i);
+  assert.match(html, /Connect the tools your jewelry store uses/i);
   assert.match(html, /JewelLink supports customer relationships/i);
   assert.match(html, /CountRetail adds store intelligence/i);
   assert.match(html, /JewelHire helps build the team/i);
@@ -99,11 +98,11 @@ test("server-renders the Linkd landing page", async () => {
   assert.match(html, /Store analytics software for traffic/i);
   assert.match(html, /Jewelry point of sale/i);
   assert.match(html, /Linkd product and ecosystem pages/i);
-  assert.match(html, /https:\/\/linkd\.com\/jewelry-pos/i);
-  assert.match(html, /https:\/\/linkd\.com\/repairs/i);
-  assert.match(html, /https:\/\/linkd\.com\/accounting/i);
-  assert.match(html, /https:\/\/linkd\.com\/multi-store/i);
-  assert.match(html, /https:\/\/linkd\.com\/ecosystem/i);
+  assert.match(html, /https:\/\/linkd\.com\/#feature-jewelry-pos/i);
+  assert.match(html, /https:\/\/linkd\.com\/#feature-repairs/i);
+  assert.match(html, /https:\/\/linkd\.com\/#feature-jewelry-pos/i);
+  assert.match(html, /https:\/\/linkd\.com\/#feature-inventory/i);
+  assert.match(html, /https:\/\/linkd\.com\/#ecosystem/i);
   assert.match(html, /ItemList/i);
   assert.match(html, /SiteNavigationElement/i);
   assert.match(html, /Linkd product and workflow navigation/i);
@@ -117,150 +116,13 @@ test("server-renders the Linkd landing page", async () => {
   assert.doesNotMatch(html, /Your site is taking shape|codex-preview/i);
 });
 
-test("server-renders focused SEO landing pages", async () => {
-  const cases = [
-    [
-      "/payments",
-      /Take payments, track balances, and close with a clear trail/i,
-      /Follow a payment from checkout to daily close/i,
-      /jewelry store payment processing/i,
-    ],
-    [
-      "/jewelry-pos",
-      /POS built around the way jewelers actually sell/i,
-      /See a sale from cart to close/i,
-      /luxury jewelry point of sale/i,
-    ],
-    [
-      "/inventory",
-      /Know where every piece is/i,
-      /Find a piece and see where it has been/i,
-      /RFID jewelry inventory/i,
-    ],
-    [
-      "/repairs",
-      /Take a repair in at the counter and track it through pickup/i,
-      /Follow a repair through the store/i,
-      /jewelry repair intake software/i,
-    ],
-    [
-      "/security",
-      /Review sensitive actions with the records behind them/i,
-      /See the records behind an exception/i,
-      /jewelry POS permissions/i,
-    ],
-    [
-      "/ecosystem",
-      /Relationships, intelligence, and people—connected/i,
-      /Start with one need\. Connect more when it helps/i,
-      /JewelLink System/i,
-    ],
-    [
-      "/integrations",
-      /Connect Linkd to the tools your store already uses/i,
-      /See what is connected and when it last synced/i,
-      /jewelry POS integrations/i,
-    ],
-    [
-      "/accounting",
-      /Keep deposits, layaway, and house accounts tied to the sale/i,
-      /Follow the numbers from checkout to review/i,
-      /jewelry store accounting/i,
-    ],
-    [
-      "/multi-store",
-      /Run every location from the same set of records/i,
-      /Check inventory and sales across your stores/i,
-      /multi-store jewelry POS/i,
-    ],
-  ];
-
-  for (const [path, heading, proof, keyword] of cases) {
-    const response = await render(path);
-    assert.equal(response.status, 200, path);
-
-    const html = await response.text();
-    assert.match(html, heading);
-    assert.match(html, proof);
-    assert.match(html, /name="keywords"/i);
-    assert.match(html, keyword);
-    assert.match(html, /Book a Demo/i);
-    assert.match(html, /href="#early-access"/);
-    assert.match(html, /id="early-access"/);
-    assert.match(html, /Quick answers/i);
-    assert.match(html, /FAQPage/i);
-    assert.match(html, /BreadcrumbList/i);
-    assert.match(html, /WebPage/i);
-    assert.match(html, /Linkd/i);
-    assert.match(html, /og:image:width/i);
-    assert.match(html, path === "/ecosystem" ? /1200/ : /1800/);
-    assert.match(html, /og:image:height/i);
-    assert.match(html, path === "/ecosystem" ? /630/ : /1200/);
-    if (path !== "/ecosystem") {
-      if (path === "/integrations") {
-        assert.match(
-          html,
-          /<a(?=[^>]*aria-current="page")(?=[^>]*href="\/integrations")/,
-        );
-      }
-      assert.match(html, /href="#product-screens"/);
-      assert.match(html, /id="product-screens"/);
-      assert.match(html, /landing-proof-tile/i);
-      assert.match(html, /landing-outcomes/i);
-      assert.match(html, /landing-connection-grid/i);
-      assert.match(html, /Explore related workflows/i);
-      assert.match(html, /related Linkd workflows/i);
-      assert.match(html, /significantLink/i);
-      assert.match(html, /related-workflow-card/i);
-      assert.match(
-        html,
-        new RegExp(`https://linkd\\.com/(?!${path.slice(1)}["/#])[^"]+`),
-      );
-      assert.doesNotMatch(html, /href="\/#workflows"/);
-      assert.match(html, /SoftwareApplication/i);
-      assert.match(html, /BusinessApplication/i);
-      assert.doesNotMatch(html, /PreOrder/i);
-      assert.match(html, /ContactAction/i);
-      assert.match(html, /isRelatedTo/i);
-      assert.match(html, /BusinessIntelligenceApplication/i);
-      assert.match(html, /CRM software for clienteling/i);
-      assert.match(html, /Store analytics software for traffic/i);
-      assert.match(html, /https:\/\/www\.jewellink\.com\//i);
-      assert.match(html, /https:\/\/www\.countretail\.com\//i);
-      assert.match(html, /https:\/\/jewelhire\.com\//i);
-      assert.doesNotMatch(html, /jewelhire\.ai/i);
-      assert.match(
-        html,
-        new RegExp(`https://linkd\\.com${path}#early-access`),
-      );
-      assert.match(html, /Luxury jewelry retailers/i);
-      assert.match(html, /linkd-customer-overview-demo-v2\.webp|linkd-integrations\.webp/);
-    } else {
-      assert.match(html, /Who needs follow-up/i);
-      assert.match(html, /How are traffic, sales, and inventory changing/i);
-      assert.match(html, /Who is moving through the hiring pipeline/i);
-      assert.match(
-        html,
-        /<a(?=[^>]*aria-current="page")(?=[^>]*href="\/ecosystem")/,
-      );
-      assert.match(html, /JewelLink System product roles/i);
-      assert.match(html, /JewelLink System visual role map/i);
-      assert.match(html, /CRM \/ clienteling \/ training/i);
-      assert.match(html, /Traffic \/ Vision AI \/ analytics/i);
-      assert.match(html, /Hiring \/ assessment \/ onboarding/i);
-      assert.match(html, /jewelhire-recruiting-pipeline\.webp/i);
-      assert.match(html, /href="https:\/\/www\.jewellink\.com\/"/i);
-      assert.match(html, /href="https:\/\/www\.countretail\.com\/"/i);
-      assert.match(html, /href="https:\/\/jewelhire\.com\/"/i);
-      assert.doesNotMatch(html, /jewelhire\.ai/i);
-      assert.match(html, /href="\/repairs"/);
-      assert.match(html, /href="\/accounting"/);
-      assert.match(html, /href="\/multi-store"/);
-      assert.match(html, /CRM software for clienteling/i);
-      assert.match(html, /Store analytics software for traffic/i);
-      assert.doesNotMatch(html, /linkd-pos-cart-demo-card-v2\.webp/);
-      assert.match(html, /https:\/\/linkd\.com\/ecosystem#early-access/i);
-    }
+test("previous product URLs open the matching homepage feature", async () => {
+  for (const slug of ["jewelry-pos", "inventory", "repairs", "payments", "accounting", "multi-store", "security", "integrations", "ecosystem"]) {
+    const response = await render(`/${slug}`);
+    assert.equal(response.status, 307, slug);
+    const aliases = { payments: "feature-jewelry-pos", accounting: "feature-jewelry-pos", "multi-store": "feature-inventory", security: "feature-jewelry-pos", integrations: "ecosystem", ecosystem: "ecosystem" };
+    const destination = `/#${aliases[slug] ?? `feature-${slug}`}`;
+    assert.equal(new URL(response.headers.get("location"), "http://localhost").href, `http://localhost${destination}`, slug);
   }
 });
 
@@ -407,7 +269,7 @@ test("validates suite-demo leads and keeps responses uncached", async () => {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
-      name: "Val Jones",
+      name: "Matthew Jones",
       storeName: "Linkd Demo Jewelers",
       email: "invalid",
     }),
@@ -446,7 +308,7 @@ test("one suite submission launches and verifies every product without PII in UR
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
-        name: "Val Jones",
+        name: "Matthew Jones",
         storeName: "Linkd Demo Jewelers",
         email: "val@example.com",
         sourcePath: "/suite-demo",
@@ -471,7 +333,7 @@ test("one suite submission launches and verifies every product without PII in UR
     }, env);
     assert.deepEqual(await restored.json(), {
       ok: true,
-      profile: { name: "Val Jones", storeName: "Linkd Demo Jewelers", email: "val@example.com" },
+      profile: { name: "Matthew Jones", storeName: "Linkd Demo Jewelers", email: "val@example.com" },
     });
 
     const resumed = await request("/api/suite-demo-session", {
@@ -483,7 +345,7 @@ test("one suite submission launches and verifies every product without PII in UR
     assert.match(resumed.headers.get("set-cookie") ?? "", /linkd_suite_demo_access=/);
     assert.deepEqual(await resumed.json(), {
       ok: true,
-      profile: { name: "Val Jones", storeName: "Linkd Demo Jewelers", email: "val@example.com" },
+      profile: { name: "Matthew Jones", storeName: "Linkd Demo Jewelers", email: "val@example.com" },
     });
 
     const direct = await request("/api/suite-demo-launch?target=linkd", {
@@ -514,7 +376,7 @@ test("one suite submission launches and verifies every product without PII in UR
       assert.equal(verification.status, 200);
       assert.deepEqual(await verification.json(), {
         ok: true,
-        profile: { name: "Val Jones", storeName: "Linkd Demo Jewelers" },
+        profile: { name: "Matthew Jones", storeName: "Linkd Demo Jewelers" },
       });
     }
   } finally {
@@ -1013,7 +875,7 @@ test("ships mobile app metadata for richer link and phone presentation", async (
   });
   assert.deepEqual(
     manifest.shortcuts.map((shortcut) => shortcut.url),
-    ["/jewelry-pos", "/inventory", "/integrations"],
+    ["/#feature-jewelry-pos", "/#feature-inventory", "/#ecosystem"],
   );
 });
 
@@ -1108,75 +970,28 @@ test("serves lighter web visuals for mobile and SEO pages", async () => {
   }
 });
 
-test("keeps mobile navigation available without crowding the hero", async () => {
-  const homePage = await readFile(
-    new URL("../app/page.tsx", import.meta.url),
-    "utf8",
-  );
-  const chrome = await readFile(
-    new URL("../app/components/SiteChrome.tsx", import.meta.url),
-    "utf8",
-  );
-  const baseCss = await readFile(
-    new URL("../app/globals.css", import.meta.url),
-    "utf8",
-  );
-  const premierCss = await readFile(
-    new URL("../app/premier.css", import.meta.url),
-    "utf8",
-  );
-
-  assert.match(chrome, /const primaryLinks/);
-  assert.doesNotMatch(chrome, /href: "\/jewelry-pos", label: "Platform"/);
-  assert.doesNotMatch(chrome, /href: "\/payments",\s*label: "Payments"/);
-  assert.match(chrome, /href: "\/ecosystem",\s*label: "JewelLink System"/);
-  assert.match(chrome, /href: "\/suite-demo", label: "All guided product tours"/);
-  assert.match(chrome, /href: "\/integrations",\s*label: "Integrations"/);
-  assert.match(chrome, /href: "\/#migration", label: "Switch to Linkd"/);
-  assert.match(chrome, /className="premier-nav-dropdown"/);
-  assert.match(chrome, /aria-expanded=\{openMenuKey === item\.key\}/);
-  assert.match(chrome, /usePathname/);
-  assert.match(chrome, /<details\s+[\s\S]*?className="premier-mobile-menu"/);
-  assert.match(chrome, /<summary aria-label="Open site navigation">/);
-  assert.match(chrome, /closeMobileMenu/);
-  assert.match(chrome, /removeAttribute\("open"\)/);
-  assert.match(chrome, /className="premier-mobile-group"/);
-  assert.match(chrome, /document\.body\.style\.position = "fixed"/);
-  assert.match(chrome, /window\.scrollTo\(0, scrollPosition\)/);
-  assert.match(chrome, /usesNativeNavigation/);
-  assert.doesNotMatch(chrome, />Login</);
-
-  assert.match(homePage, /href: "\/repairs"/);
-  assert.match(homePage, /Service work beside POS/);
-  assert.match(homePage, /href: "\/accounting"/);
-  assert.match(homePage, /House accounts and layaway/);
-  assert.match(homePage, /href: "\/multi-store"/);
-  assert.match(homePage, /Transfers, roles, and reporting/);
-  assert.match(homePage, /<div className="hero-device-picture">/);
-  assert.match(homePage, /className="hero-device-toolbar"/);
-  assert.match(homePage, /className="hero-device-screen"/);
-  assert.doesNotMatch(homePage, /media="\(max-width: 600px\)"/);
-  assert.match(homePage, /sizes="\(max-width: 860px\)/);
-
-  assert.match(baseCss, /@media \(prefers-reduced-motion: reduce\)/);
-  assert.match(baseCss, /#migration\s*\{[^}]*scroll-margin-top: 96px/s);
-  assert.match(baseCss, /scroll-behavior: auto/);
-  assert.match(baseCss, /animation-duration: 0\.01ms !important/);
-  assert.match(premierCss, /@media \(max-width: 900px\)/);
-  assert.match(premierCss, /\.premier-nav\s*\{\s*display: none/);
-  assert.doesNotMatch(premierCss, /\.premier-nav-group:focus-within \.premier-nav-dropdown/);
-  assert.match(premierCss, /\.premier-nav-group\.is-open \.premier-nav-dropdown/);
-  assert.match(premierCss, /\.premier-mobile-menu\s*\{[\s\S]*display: block/);
-  assert.match(premierCss, /overflow: visible !important/);
-  assert.match(premierCss, /max-height: calc\(100dvh - 102px\)/);
-  assert.match(premierCss, /overscroll-behavior: contain/);
-  assert.match(premierCss, /min-width: min\(360px, calc\(100vw - 36px\)\)/);
-  assert.match(premierCss, /@media \(max-width: 640px\)/);
-  assert.match(premierCss, /\.premier-header-actions\s*\{\s*display: none/);
-  assert.match(premierCss, /\.hero-device-picture\s*\{[\s\S]*aspect-ratio: 16 \/ 9/);
-  assert.match(baseCss, /\.hero-device-picture\s*\{[\s\S]*aspect-ratio: 16 \/ 9/);
-  assert.match(baseCss, /\.hero-device-image\s*\{[\s\S]*object-fit: contain/);
-  assert.match(premierCss, /outline-color: #0b57c5/);
+test("product and CRM explorers expose independent accessible slide controls", async () => {
+  const html = await (await render()).text();
+  const top = html.slice(html.indexOf('id="top"'), html.indexOf('id="platform"'));
+  const crm = html.slice(html.indexOf('id="crm"'), html.indexOf('id="product"'));
+  assert.match(html, /aria-label="Primary navigation"/);
+  assert.doesNotMatch(html, /premier-nav-dropdown|premier-mobile-menu/);
+  assert.equal((top.match(/role="tab" /g) ?? []).length, 4);
+  assert.equal((crm.match(/role="tab" /g) ?? []).length, 7);
+  assert.equal((top.match(/aria-selected="true"/g) ?? []).length, 1);
+  assert.equal((crm.match(/aria-selected="true"/g) ?? []).length, 1);
+  for (const slug of ["jewelry-pos", "crm", "inventory", "repairs"]) {
+    assert.match(top, new RegExp(`id="feature-${slug}"[^>]*aria-controls="feature-panel-${slug}"`));
+  }
+  for (const slug of ["customers", "web-chat", "conversations", "opportunities", "bridal", "timepieces", "reviews"]) {
+    assert.match(crm, new RegExp(`id="crm-${slug}"[^>]*aria-controls="crm-panel-${slug}"`));
+  }
+  assert.match(top, /aria-label="Next feature"/);
+  assert.match(crm, /aria-label="Next CRM feature"/);
+  assert.match(top, /device-frame device-mac/);
+  assert.match(crm, /device-frame device-ipad/);
+  assert.match(crm, /Scrollable iPad product preview/);
+  assert.match(html, /href="\/#pricing"/);
 });
 
 test("keeps deployable metadata branded and search-current", async () => {
@@ -1226,9 +1041,8 @@ test("keeps deployable metadata branded and search-current", async () => {
   assert.doesNotMatch(JSON.stringify(packageJson), /drizzle/i);
   assert.match(readme, /^# Linkd website/m);
   assert.match(readme, /jewelry POS and operations platform/i);
-  assert.match(readme, /\/jewelry-pos/);
-  assert.match(readme, /\/repairs/);
-  assert.match(readme, /\/accounting/);
+  assert.match(readme, /single-page product explorer/);
+  assert.match(readme, /Previous product URLs redirect/);
   assert.match(readme, /Postmark runtime values/i);
   assert.doesNotMatch(readme, /vinext-starter|loading skeleton|starter/i);
   assert.match(worker, /Linkd marketing site/);
@@ -1276,20 +1090,18 @@ test("keeps deployable metadata branded and search-current", async () => {
   assert.match(llms, /CountRetail: store analytics/i);
   assert.match(llms, /JewelHire: hiring, assessment, and onboarding software/i);
   assert.match(llms, /Linkd is a separate POS and ERP product/i);
-  assert.match(llms, /https:\/\/linkd\.com\/payments/);
-  assert.match(llms, /https:\/\/linkd\.com\/repairs/);
-  assert.match(llms, /https:\/\/linkd\.com\/accounting/);
-  assert.match(llms, /https:\/\/linkd\.com\/multi-store/);
-  assert.match(llms, /https:\/\/linkd\.com\/ecosystem/);
+  assert.match(llms, /https:\/\/linkd\.com\/#feature-jewelry-pos/);
+  assert.match(llms, /https:\/\/linkd\.com\/#feature-repairs/);
+  assert.match(llms, /https:\/\/linkd\.com\/#feature-jewelry-pos/);
+  assert.match(llms, /https:\/\/linkd\.com\/#feature-inventory/);
+  assert.match(llms, /https:\/\/linkd\.com\/#ecosystem/);
   assert.match(
     sitemap,
     /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/,
   );
-  assert.match(sitemap, /<loc>https:\/\/linkd\.com\/ecosystem<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/linkd\.com\/payments<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/linkd\.com\/repairs<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/linkd\.com\/accounting<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/linkd\.com\/multi-store<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/linkd\.com\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/linkd\.com\/pricing<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/linkd\.com\/(inventory|payments|repairs|accounting|multi-store|security|integrations|ecosystem)<\/loc>/);
   assert.match(sitemap, /linkd-pos-cart-demo-v2\.webp/);
   assert.match(sitemap, /Linkd jewelry POS register hero banner/);
   assert.match(sitemap, /linkd-pos-cart-demo-card-v2\.webp/);
@@ -1308,6 +1120,41 @@ test("keeps deployable metadata branded and search-current", async () => {
   assert.match(sitemap, /Linkd jewelry repair bench, intake to pickup/);
   assert.match(sitemap, /Linkd jewelry store finance and accounting review/);
   assert.match(sitemap, /Linkd multi-store jewelry operations and inventory movement/);
-  assert.match(sitemap, /<lastmod>2026-07-25<\/lastmod>/);
+  assert.match(sitemap, /<lastmod>2026-11-27<\/lastmod>/);
   assert.doesNotMatch(sitemap, /<loc>https:\/\/linkd\.com\/login<\/loc>/);
+});
+
+test("trial pricing and signup preserve the main website brand and approved terms", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-01T12:00:00Z") });
+  for (const path of ["/pricing", "/start?locations=2", "/login"]) {
+    const response = await render(path);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, /linkd-logo-main\.webp/);
+    assert.match(html, /premier-header/);
+    assert.doesNotMatch(html, /Magnolia Jewelers|jewelry-home/);
+    if (path.startsWith("/start")) {
+      assert.match(html, /\$498/);
+      assert.match(html, /What makes your store special/);
+      assert.match(html, /Step 1 of 3/);
+      assert.match(html, /Already use Linkd or JewelLink/);
+      assert.match(html, /Starting the trial does not authorize a charge/);
+    }
+    if (path === "/pricing") {
+      assert.match(html, /\$249/);
+      assert.doesNotMatch(html, /JewelLink LLC/);
+      assert.match(html, /No automatic charge/);
+    }
+  }
+});
+
+test("unconfigured local trial signup never claims an account was created", async () => {
+  const response = await request("/api/trial/signup", {
+    method: "POST",
+    headers: { origin: "http://localhost", "content-type": "application/json", "idempotency-key": "00000000-0000-4000-8000-000000000000" },
+    body: JSON.stringify({ name: "Demo Owner", storeName: "Synthetic Jewelers", email: "owner@example.invalid", password: "synthetic-test-password", locations: 2, acceptTrialTerms: true }),
+  });
+  assert.equal(response.status, 503);
+  assert.equal(response.headers.get("set-cookie"), null);
+  assert.match((await response.json()).message, /signup is being prepared/);
 });

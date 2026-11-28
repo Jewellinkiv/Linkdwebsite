@@ -1,50 +1,14 @@
+import { OfferPrice } from "./components/BetaOffer";
+import DeviceFrame from "./components/DeviceFrame";
+import ProductSlider from "./components/ProductSlider";
+import { productSlides } from "./productSlides";
+import { CustomerJourney } from "./components/CustomerJourney";
+import PricingCard from "./components/PricingCard";
 import InquiryForm from "./components/InquiryForm";
-import JewelHireBrand from "./components/JewelHireBrand";
+import WorkflowCarousel, { type WorkflowScene } from "./components/WorkflowCarousel";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import Image from "next/image";
 import Link from "next/link";
-
-const heroProofs = [
-  {
-    value: "PAY",
-    label: "Checkout payments",
-  },
-  {
-    value: "AR",
-    label: "Balances and layaway",
-  },
-  {
-    value: "SVC",
-    label: "Repairs and services",
-  },
-  {
-    value: "INV",
-    label: "Serialized inventory",
-  },
-];
-
-const operatingSignals = [
-  {
-    label: "Payments",
-    title: "Keep payment details with the sale",
-    copy: "Tender type, approvals, balances, and settlement review start from the sale record.",
-  },
-  {
-    label: "Receivables",
-    title: "See every open balance",
-    copy: "Review deposits, layaway schedules, house accounts, aging, and follow-up from the customer record.",
-  },
-  {
-    label: "Services",
-    title: "Track work from intake to pickup",
-    copy: "Repairs, appraisals, and custom jobs move from intake to bench to pickup without a second system.",
-  },
-  {
-    label: "Inventory",
-    title: "Track each piece by location and status",
-    copy: "Receiving, serialization, transfers, aging, audits, and RFID-ready events share a complete movement history.",
-  },
-];
 
 const workflowProofs = [
   {
@@ -58,43 +22,18 @@ const workflowProofs = [
   },
 ];
 
-const productScenes = [
-  {
-    label: "Counter workspace",
-    title: "Keep clients, items, services, and tender in one counter view.",
-    copy: "The sale record keeps the customer, jewelry, service work, and payment details together.",
-    image: "/assets/screenshots/linkd-pos-cart-demo-card-v2.webp",
-    alt: "Linkd POS showing Val Jones, jewelry items, a service line, and payment totals",
-    href: "/jewelry-pos",
-    tone: "pos",
-  },
-  {
-    label: "Inventory control",
-    title: "See each piece by location, status, and value.",
-    copy: "Search serialized inventory and review its movement history, including RFID-ready events.",
-    image: "/assets/screenshots/linkd-inventory.webp",
-    alt: "Linkd inventory workspace showing serialized jewelry, location, status, and retail value",
-    href: "/inventory",
-    tone: "inventory",
-  },
-  {
-    label: "Service bench",
-    title: "Track repairs and custom work from intake through pickup.",
-    copy: "The service board shows each job, owner, due date, and current status.",
-    image: "/assets/screenshots/linkd-services-repairs.webp",
-    alt: "Linkd repairs and services workspace with intake, bench, ready, and turnaround data",
-    href: "/repairs",
-    tone: "services",
-  },
+const productScenes: WorkflowScene[] = [
+  {label:"Counter workspace",title:"Every sale starts with the whole relationship.",copy:"Bring customer history, wishlists, services, and balances to the counter. Keep the sale connected to everything that happens next.",preview:"pos"},
+  {label:"Clienteling",title:"Make the next visit feel personal.",copy:"See customer KPIs, past purchases, bridal preferences, and timepiece wishlists together. Give every associate the context to follow through.",preview:"crm"},
+  {label:"Conversations & notifications",title:"Keep the customer in the conversation.",copy:"Share ideas, confirm appointments, and follow up on services from a shared inbox. Keep messages and next steps connected to the customer.",preview:"inbox"},
+  {label:"Google reviews",title:"Carry a great experience beyond the store.",copy:"Review customer feedback across locations and respond with context. Bring reputation and follow-up into the same connected workflow.",image:"/assets/demo-ui/01-google-reviews.webp",width:1640,height:2524,device:"ipad"},
+  {label:"Inventory control",title:"Every piece. Every detail. One clear view.",copy:"Open an item to see its photo, price, stock, and location. Follow its history from receiving to the showcase, with vendor details and notes close at hand.",preview:"inventory"},
+  {label:"Analytics & reporting",title:"Turn the day’s activity into a clearer view.",copy:"Bring sales, inventory, service, and customer reporting together. Give managers the context to plan the next day and follow the store’s performance.",image:"/assets/screenshots/linkd-reporting.webp"},
 ];
-
-const coreModules = [
-  { code: "PAY", label: "Payments", tone: "blue", position: "top" },
-  { code: "INV", label: "Inventory", tone: "teal", position: "upper-right" },
-  { code: "SVC", label: "Services & Repairs", tone: "pink", position: "upper-left" },
-  { code: "AR", label: "Receivables", tone: "gold", position: "lower-left" },
-  { code: "RPT", label: "Reporting", tone: "purple", position: "lower-right" },
-  { code: "API", label: "Integrations", tone: "navy", position: "bottom" },
+const serviceScenes: WorkflowScene[] = [
+  {label:"Service intake",title:"Start with the piece. Capture every detail.",copy:"Record the customer’s item, condition, requested work, estimate, and promise date. Keep approvals and update preferences with the job from the start.",preview:"service-intake"},
+  {label:"Service bench",title:"Keep the bench and the showroom in sync.",copy:"Follow repairs, custom work, appraisals, and watch services with clear owners, statuses, and due dates. Give the whole team the same view of the work.",preview:"repairs"},
+  {label:"Ready for pickup",title:"Finish with a thoughtful handoff.",copy:"Review completed work, quality checks, customer notifications, and the remaining balance. Keep the full service history with the customer after pickup.",preview:"service-pickup"},
 ];
 
 const specialtyChips = [
@@ -116,90 +55,59 @@ const advertisingVisuals = [
 
 const seoPathCards = [
   {
-    href: "/payments",
+    href: "/#feature-jewelry-pos",
     label: "Payments",
     title: "Processing and reconciliation",
     copy: "Connect tender decisions at the counter to cleaner settlement review and better payment economics.",
   },
   {
-    href: "/jewelry-pos",
+    href: "/#feature-jewelry-pos",
     label: "Jewelry POS",
     title: "Checkout, services, layaway",
     copy: "A focused view of Linkd at the counter: clients, repairs, tenders, accounts, and sales flow.",
   },
   {
-    href: "/inventory",
+    href: "/#feature-inventory",
     label: "Inventory",
     title: "Serialized item control",
     copy: "Track receiving, transfers, aging, RFID-ready events, and movement history across the store.",
   },
   {
-    href: "/repairs",
+    href: "/#feature-repairs",
     label: "Repairs",
     title: "Service work beside POS",
     copy: "Keep repairs, appraisals, custom work, deposits, and service history tied to the customer.",
   },
   {
-    href: "/security",
+    href: "/#feature-jewelry-pos",
     label: "Security",
     title: "Permissions and audit trails",
     copy: "Review sensitive register actions, RFID-ready events, transfers, and CountRetail camera context.",
   },
   {
-    href: "/integrations",
+    href: "/#ecosystem",
     label: "Integrations",
     title: "CRM, analytics, and accounting",
     copy: "See how Linkd can connect JewelLink, CountRetail, accounting, e-commerce, RFID, and APIs.",
   },
   {
-    href: "/accounting",
+    href: "/#feature-jewelry-pos",
     label: "Finance",
     title: "House accounts and layaway",
     copy: "Keep deposits, balances, tender review, and accounting handoff closer to the POS record.",
   },
   {
-    href: "/multi-store",
+    href: "/#feature-inventory",
     label: "Multi-Store",
     title: "Transfers, roles, and reporting",
     copy: "Connect locations with cleaner inventory movement, employee controls, and owner reporting.",
   },
 ];
 
-const jewelLinkSystemCards = [
-  {
-    name: "JewelLink",
-    role: "Relationships",
-    image: "/assets/screenshots/jewellink-app.webp",
-    alt: "JewelLink clienteling CRM dashboard with client follow-ups and appointments",
-    width: 1800,
-    height: 1200,
-    copy: "CRM, clienteling, and follow-up.",
-    href: "https://www.jewellink.com/",
-  },
-  {
-    name: "CountRetail",
-    role: "Intelligence",
-    image: "/assets/screenshots/countretail-app.webp",
-    alt: "CountRetail store analytics dashboard with traffic, dwell, and conversion",
-    width: 1800,
-    height: 1200,
-    copy: "Traffic, Vision AI, and owner insight.",
-    href: "https://www.countretail.com/",
-  },
-  {
-    name: "JewelHire",
-    role: "People",
-    image: "/assets/screenshots/jewelhire-recruiting-pipeline.webp",
-    alt: "JewelHire recruiting pipeline with jewelry applicants, hiring stages, and JewelCert status",
-    width: 1271,
-    height: 715,
-    copy: "Hiring, assessment, and onboarding for jewelry stores.",
-    href: "https://jewelhire.com/",
-  },
-];
-
 const integrationCloud = [
-  "Payment processing",
+  "CardPointe",
+  "Stripe",
+  "Dejavoo",
   "Sage",
   "QuickBooks",
   "JewelLink CRM",
@@ -207,6 +115,7 @@ const integrationCloud = [
   "JewelHire",
   "TrackTech RFID",
   "Shopify",
+  "RapNet planning",
   "Avalara",
   "Open API",
 ];
@@ -219,6 +128,14 @@ const demoSignals = [
 ];
 
 const faqItems = [
+  {
+    question: "How does the free trial work?",
+    answer: "Create a demo account and explore Linkd for three days without a credit card. When the trial ends, choose a paid subscription to continue. You are not charged automatically.",
+  },
+  {
+    question: "What does Linkd cost?",
+    answer: "Beta enrollment through January 8, 2027 is $249 per month per location. Standard pricing is $499 per month per location, with secure checkout through Stripe. JewelLink, CountRetail, and JewelHire are optional integrations; their subscriptions and payment-processing fees are separate.",
+  },
   {
     question: "What is Linkd?",
     answer:
@@ -268,7 +185,7 @@ const seoPageMap = [
   })),
   {
     name: "JewelLink System for Jewelry Retail",
-    url: "https://linkd.com/ecosystem",
+    url: "https://linkd.com/#ecosystem",
     description:
       "Explore the JewelLink System: JewelLink CRM, CountRetail analytics, and JewelHire hiring software, with optional Linkd integration.",
   },
@@ -426,84 +343,48 @@ export default function Home() {
       />
       <SiteHeader />
 
-      <section className="hero-section" id="top">
-        <div className="hero-copy">
-          <p className="eyebrow">Jewelry POS and store management</p>
-          <h1>
-            Run the whole store. Keep every <em>sale connected.</em>
-          </h1>
-          <p className="hero-subtitle">
-            Linkd is jewelry-specific POS and store-management software for
-            sales, payments, balances, services, inventory, and reporting—one
-            operating system from the counter through the back office.
-          </p>
-          <div className="hero-actions">
-            <Link className="button button-primary" href="#early-access">
-              Book a Demo
-            </Link>
-            <Link className="button button-secondary" href="/suite-demo">
-              See the System
-            </Link>
-          </div>
-          <dl className="hero-metrics" aria-label="Platform highlights">
-            {heroProofs.map((proof) => (
-              <div key={proof.value}>
-                <dt>{proof.value}</dt>
-                <dd>{proof.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      <ProductSlider slides={productSlides} />
 
-        <div className="hero-stage" aria-label="Linkd POS preview">
-          <span className="hero-glow hero-glow-blue" aria-hidden="true" />
-          <span className="hero-glow hero-glow-mint" aria-hidden="true" />
-          <div className="hero-device-picture">
-            <div className="hero-device-toolbar" aria-hidden="true">
-              <span className="hero-device-dots"><i /><i /><i /></span>
-              <span className="hero-device-url">app.linkd.com/pos</span>
-              <span className="hero-device-status">Live workflow</span>
-            </div>
-            <div className="hero-device-screen">
-              <Image
-                className="hero-device-image"
-                src="/assets/screenshots/linkd-pos-cart-demo-v2.webp"
-                alt="Linkd POS showing Val Jones, four jewelry and service lines, and a $24,664.76 balance"
-                width={1817}
-                height={866}
-                loading="eager"
-                sizes="(max-width: 860px) calc(100vw - 44px), 52vw"
-                unoptimized
-              />
-            </div>
-          </div>
-          <p className="hero-scene-caption">
-            <span aria-hidden="true" /> Every piece, payment, person, and promise—connected through Linkd.
-          </p>
+      <CustomerJourney />
+
+      <section className="section-white connected-section" id="product" aria-labelledby="connected-title">
+        <div className="section-copy">
+          <p className="eyebrow">Every part of your store, connected</p>
+          <h2 id="connected-title">One connected system.<br />Every part of your store.</h2>
+          <p>Clienteling, conversations, notifications, Google reviews, sales, inventory, and analytics—all in one place. Give your team a shared view of the customer and the work behind every relationship.</p>
         </div>
+        <WorkflowCarousel id="connected" label="connected workflow" scenes={productScenes} />
+      </section>
+
+      <section id="services" className="section-white service-story" aria-labelledby="service-story-title">
+        <div className="section-copy">
+          <p className="eyebrow">Repairs & service intake</p>
+          <h2 id="service-story-title">Care for every piece.<br />Stay connected at every step.</h2>
+          <p>From the first intake photo to the final pickup, bring your customer, counter, and bench together.</p>
+        </div>
+        <WorkflowCarousel id="service" label="service workflow" scenes={serviceScenes} />
       </section>
 
       <section className="guided-demo-band" aria-labelledby="guided-demo-title">
         <div className="guided-demo-band-copy">
           <p className="eyebrow">See Linkd in action</p>
-          <h2 id="guided-demo-title">Walk through the work your store does every day.</h2>
+          <h2 id="guided-demo-title">Experience a luxury system built around best practices.</h2>
           <p>
-            Explore Linkd sales, payments, receivables, services, inventory,
-            security, and owner workflows with guided sample data.
+            Explore Linkd with your team, your information, and the way your store works.
+            Book a personal walkthrough, or start testing the system with a free three-day beta trial.
           </p>
-          <Link className="button button-primary" href="/suite-demo">
-            Start the Linkd guided demo
-          </Link>
-          <small>The same demo hub also includes the JewelLink System.</small>
+          <div className="experience-actions"><Link className="button button-primary" href="/start">Join the beta · 3 days free</Link><Link className="button button-secondary" href="/#early-access">Book a demo walkthrough</Link></div>
+          <Link className="experience-tour-link" href="/suite-demo">Explore Linkd with sample data →</Link>
+          <small>No credit card required. We can guide you through bringing your data into Linkd.</small>
         </div>
         <div className="guided-demo-band-console" aria-label="Available guided product tours">
           <header>
-            <span>LINKD GUIDED DEMO</span>
-            <strong>Eight real store workflows</strong>
+            <span>EXPLORE LINKD</span>
+            <strong>Best practices. Built into the day.</strong>
           </header>
           <div className="guided-demo-band-grid">
             <span><b>POS</b> Sales + payment processing</span>
-            <span><b>AR</b> Receivables + layaway</span>
+            <span><b>CRM</b> Relationships + clienteling</span>
             <span><b>SVC</b> Repairs + custom work</span>
             <span><b>INV</b> Serialized inventory</span>
           </div>
@@ -511,138 +392,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section-light manifesto-band" aria-labelledby="manifesto-title">
-        <p className="eyebrow">Built around daily store work</p>
-          <h2 className="manifesto-statement" id="manifesto-title">
-            Sell, collect, service, and track in one system from
-            {" "}<em>open to close.</em>
-          </h2>
-        <div className="manifesto-practices" aria-label="Linkd operating practices">
-          <span>Payments</span><b aria-hidden="true">•</b><span>Receivables</span><b aria-hidden="true">•</b><span>Services</span><b aria-hidden="true">•</b><span>Inventory</span>
-        </div>
-      </section>
-
-      <section className="section-white core-section" id="workflows">
-        <div className="core-copy">
-          <p className="eyebrow">How Linkd works</p>
-          <h2>One sale updates the rest of the store.</h2>
-          <p>
-            An associate finds the customer, adds a serialized piece or
-            service, takes payment, and finishes the sale. Linkd then updates
-            customer history, item or service status, open balances, and daily reporting.
-          </p>
-          <Link className="button button-secondary" href="/jewelry-pos">
-            See the POS workflow
-          </Link>
-        </div>
-        <div className="core-orbit" aria-label="Linkd store-management modules">
-          <div className="core-orbit-rings" aria-hidden="true"></div>
-          <div className="core-hub">
-            <strong>Linkd</strong>
-            <span>POS + store management</span>
-          </div>
-          {coreModules.map((module) => (
-            <div
-              className={`core-node core-node-${module.position} core-tone-${module.tone}`}
-              key={module.code}
-            >
-              <i aria-hidden="true">{module.code}</i>
-              {module.label}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="section-light platform-section" id="platform">
-        <div className="section-copy">
-          <p className="eyebrow">What Linkd brings together</p>
-          <h2>The daily work behind every jewelry sale.</h2>
-        </div>
-        <div className="operating-grid">
-          {operatingSignals.map((signal, index) => (
-            <article className="operating-card" key={signal.label}>
-              <span className="operating-num" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3>{signal.title}</h3>
-              <p>{signal.copy}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section-white economics-section" aria-labelledby="economics-title">
-        <div className="economics-copy">
-          <p className="eyebrow">Payments in Linkd</p>
-          <h2 id="economics-title">Keep payment processing tied to the sale.</h2>
-          <p>
-            Linkd records the tender with the sale, customer, and any remaining
-            balance. Your team can review checkout activity and settlement
-            details from the same trail.
-          </p>
-          <Link className="button button-secondary" href="/payments">
-            Explore Payments
-          </Link>
-        </div>
-        <div className="economics-proof" aria-label="Connected payment workflow">
-          <article>
-            <span>01</span>
-            <strong>Record the tender</strong>
-            <p>Every payment stays tied to the client, sale, service, or account.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <strong>Manage the balance</strong>
-            <p>Deposits, layaway, and receivables remain visible after checkout.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <strong>Review settlement</strong>
-            <p>Use checkout activity and settlement details to investigate mismatches.</p>
-          </article>
-        </div>
-      </section>
-
-      <section className="section-white showcase-section" id="product">
-        <div className="section-copy">
-          <p className="eyebrow">The Linkd system</p>
-          <h2>Every screen is built around the work your team actually does.</h2>
-        </div>
-        <div className="showcase-grid">
-          {productScenes.map((scene) => (
-            <article className={`showcase-card showcase-card-${scene.tone}`} key={scene.label}>
-              <div className="scene-browser">
-                <Image
-                  src={scene.image}
-                  alt={scene.alt}
-                  width={1800}
-                  height={1200}
-                  sizes="(max-width: 860px) calc(100vw - 44px), 44vw"
-                  unoptimized
-                />
-              </div>
-              <div>
-                <span>{scene.label}</span>
-                <h3>{scene.title}</h3>
-                <p>{scene.copy}</p>
-                <Link className="scene-link" href={scene.href}>
-                  Explore the workflow <i aria-hidden="true">↗</i>
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="section-actions">
-          <Link className="button button-secondary" href="/jewelry-pos">
-            See the POS
-          </Link>
-        </div>
-      </section>
-
       <section className="section-light family-section" id="ecosystem">
         <div className="section-copy">
           <p className="eyebrow">The JewelLink System</p>
-          <h2>Three connected systems beyond the register.</h2>
+          <h2>Connect the tools your jewelry store uses.</h2>
           <p>
             JewelLink supports customer relationships, CountRetail adds store
             intelligence, and JewelHire helps build the team. Each works on its
@@ -650,35 +403,21 @@ export default function Home() {
             POS and ERP, with optional connections when they help.
           </p>
         </div>
-        <div className="ecosystem-grid">
-          {jewelLinkSystemCards.map((card) => (
-            <a
-              className={`ecosystem-card family-card family-card-${card.name.toLowerCase()}`}
-              href={card.href}
-              key={card.name}
-              target={card.href.startsWith("http") ? "_blank" : undefined}
-              rel={card.href.startsWith("http") ? "noreferrer" : undefined}
-            >
-              <div className="family-shot">
-                {card.image ? (
-                  <Image
-                    src={card.image}
-                    alt={card.alt}
-                    width={card.width}
-                    height={card.height}
-                    sizes="(max-width: 860px) calc(100vw - 44px), (max-width: 1180px) 44vw, 29vw"
-                    unoptimized
-                  />
-                ) : (
-                  <JewelHireBrand />
-                )}
-              </div>
-              <span>{card.role}</span>
-              <h3>{card.name}</h3>
-              <p>{card.copy}</p>
-            </a>
-          ))}
+        <div className="integration-stories">
+          <article className="integration-story countretail-story">
+            <div className="integration-story-copy"><p className="eyebrow">Linkd + CountRetail</p><Image className="integration-brand-logo" src="/assets/integrations/countretail-logo.png" alt="CountRetail AI" width={3538} height={504} unoptimized /><h3>Connect the sale to the story of your store.</h3><p>Linkd brings the transaction and inventory context. CountRetail adds traffic, marketing attribution, and sales-floor analytics—so you can connect what happened at the counter with what brought customers in.</p><ul><li>Store traffic</li><li>Marketing attribution</li><li>Inventory insights</li></ul><a className="button button-secondary" href="https://www.countretail.com/" target="_blank" rel="noreferrer">Explore CountRetail ↗</a></div>
+            <div className="countretail-devices" aria-label="CountRetail dashboard previews"><Image src="/assets/integrations/countretail-traffic-ipad.png" alt="CountRetail traffic dashboard in an iPad frame" width={1510} height={1080} unoptimized /><Image src="/assets/integrations/countretail-predictive-ipad.png" alt="CountRetail predictive market review in an iPad frame" width={1510} height={1080} unoptimized /></div>
+          </article>
+          <article className="integration-story jewellink-story">
+            <div className="integration-story-copy"><p className="eyebrow">Linkd + JewelLink</p><h3>Give every relationship a thoughtful next step.</h3><p>Connect your store’s POS context with JewelLink clienteling, bridal journeys, timepiece interests, and team follow-up. Bring customer relationships and associate development closer together.</p><ul><li>AI clienteling</li><li>Bridal & timepieces</li><li>Training & follow-up</li></ul><a className="button button-secondary" href="https://www.jewellink.com/" target="_blank" rel="noreferrer">Explore JewelLink ↗</a></div>
+            <div className="integration-story-device jewellink-source-art"><Image src="/assets/integrations/jewellink-product-suite.webp" alt="JewelLink website wireframes showing the dashboard on a laptop and bridal and timepiece forms on a phone, with fictional demo data" width={1686} height={933} unoptimized /><p>Customer context. Clear priorities. A connected team.</p></div>
+          </article>
+          <article className="integration-story jewelhire-story">
+            <div className="integration-story-copy"><p className="eyebrow">People · JewelHire</p><h3>Build the team behind the experience.</h3><p>Support your next hire with jewelry-specific recruiting, assessments, and onboarding in JewelHire.</p><a className="button button-secondary" href="https://jewelhire.com/" target="_blank" rel="noreferrer">Explore JewelHire ↗</a></div>
+            <div className="integration-story-device"><DeviceFrame><Image src="/assets/screenshots/jewelhire-recruiting-pipeline.webp" alt="JewelHire recruiting pipeline with hiring stages and assessments" width={1271} height={715} unoptimized /></DeviceFrame></div>
+          </article>
         </div>
+        <p className="integration-subscriptions">JewelLink, CountRetail, and JewelHire are optional integrations with separate subscriptions.</p>
         <div className="integration-cloud integration-strip" aria-label="Integration areas">
           {integrationCloud.map((integration) => {
             const brandClass = integration.startsWith("JewelLink")
@@ -696,7 +435,7 @@ export default function Home() {
           })}
         </div>
         <div className="section-actions">
-          <Link className="button button-secondary" href="/ecosystem">
+          <Link className="button button-secondary" href="/#ecosystem">
             Explore the JewelLink System
           </Link>
         </div>
@@ -728,6 +467,21 @@ export default function Home() {
             <span key={chip}>{chip}</span>
           ))}
         </div>
+      </section>
+
+      <section className="section-light trial-pricing-section" id="pricing" aria-labelledby="pricing-title">
+        <div className="section-copy">
+          <p className="eyebrow">Simple pricing for jewelry stores</p>
+          <h2 id="pricing-title">Try Linkd in your store’s rhythm.</h2>
+          <p>Start with a three-day demo account. Explore your counter, customer, service, and inventory workflows, then choose to continue for <OfferPrice /> per month per location.</p>
+          <div className="trial-steps">
+            <p><strong>Create your demo account</strong><span>Choose your locations. No credit card required.</span></p>
+            <p><strong>Explore for three days</strong><span>Get to know the workflows your jewelry team uses every day.</span></p>
+            <p><strong>Choose to continue</strong><span>Subscribe securely through Stripe. No automatic charge when your trial ends.</span></p>
+          </div>
+          <Link className="trial-text-link" href="/#early-access">Prefer a personal walkthrough? Book a demo</Link>
+        </div>
+        <PricingCard />
       </section>
 
       <section className="section-white faq-section">

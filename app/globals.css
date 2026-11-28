@@ -1516,7 +1516,7 @@ h3 {
   padding: clamp(18px, 2.4vw, 30px);
 }
 
-.showcase-card img {
+.showcase-card > img {
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: 0 20px 44px rgba(23, 33, 58, 0.12);
@@ -1524,7 +1524,7 @@ h3 {
   width: 100%;
 }
 
-.showcase-card span {
+.showcase-card > div:last-child > span {
   color: var(--blue);
   display: block;
   font-size: 0.76rem;
@@ -1534,7 +1534,7 @@ h3 {
   text-transform: uppercase;
 }
 
-.showcase-card h3 {
+.showcase-card > div:last-child > h3 {
   font-size: 1.25rem;
   line-height: 1.3;
   margin-bottom: 0;
@@ -4080,7 +4080,7 @@ textarea:focus-visible {
   padding: clamp(11px, 1.7vw, 22px);
 }
 
-.linkd-home .showcase-card .scene-browser img {
+.linkd-home .showcase-card .scene-browser > img {
   border: 0;
   border-radius: 12px;
   box-shadow: 0 26px 45px rgba(36, 68, 120, 0.17);
@@ -4103,7 +4103,7 @@ textarea:focus-visible {
   padding: 0 clamp(2px, 0.8vw, 12px);
 }
 
-.linkd-home .showcase-card span {
+.linkd-home .showcase-card > div:last-child > span {
   color: var(--suite-blue);
   font-family: var(--font-manrope), var(--font-geist-sans), sans-serif;
   font-size: 0.69rem;
@@ -4112,14 +4112,14 @@ textarea:focus-visible {
   margin-bottom: 11px;
 }
 
-.linkd-home .showcase-card h3 {
+.linkd-home .showcase-card > div:last-child > h3 {
   font-size: clamp(1.28rem, 1.85vw, 1.8rem);
   font-weight: 750;
   letter-spacing: -0.045em;
   line-height: 1.15;
 }
 
-.linkd-home .showcase-card p {
+.linkd-home .showcase-card > div:last-child > p {
   color: var(--suite-ink-soft);
   font-size: 0.92rem;
   line-height: 1.55;

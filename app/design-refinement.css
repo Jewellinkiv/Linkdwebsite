@@ -1,0 +1,143 @@
+/* Jam 16ea54dd: light hero, showroom, then a simple screen carousel. */
+.linkd-home .main-product-slider { background:radial-gradient(ellipse at 90% 20%,#dbe8ff,transparent 56%),linear-gradient(135deg,#fff,#f0f5ff); color:#223858; padding-top:135px; padding-bottom:36px; }
+.linkd-home .main-product-slider .product-slide { min-height:520px; grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr); gap:48px; max-width:1400px; margin:auto; }
+.linkd-home .main-product-slider .product-slide :is(h1,h2) { color:#11213b; font-size:clamp(2.5rem,3.8vw,4.1rem); }
+.linkd-home .main-product-slider .product-slide .eyebrow { color:#315ba7; }
+.linkd-home .main-product-slider :is(.product-slide-description,.product-slide-trial,.product-slide-highlights li) { color:#52617a; }
+.linkd-home .main-product-slider .product-slide-highlights li { border-color:#a7bce2; }
+.linkd-home .main-product-slider .product-slide .button-primary { background:#2854a0; color:#fff; }
+.linkd-home .main-product-slider .product-slide .button-secondary { background:#fff; color:#234779; border-color:#adbed8; }
+.linkd-home .main-product-slider .product-slide-visual { max-width:760px; justify-self:center; width:100%; }
+.linkd-home .main-product-slider .product-slide-visual>p, .linkd-home .main-product-slider .product-slide-visual>p span { color:#64738b; font-size:.8rem; }
+.carousel-dock { display:flex; align-items:center; justify-content:center; gap:22px; margin:30px auto 0; max-width:100%; }
+.linkd-home .carousel-dock .product-tabs { margin:0; padding:6px; gap:4px; max-width:none; background:#fff; border:1px solid #d4dfef; border-radius:40px; box-shadow:0 8px 30px #183c6a0a; scrollbar-width:none; }
+.linkd-home .carousel-dock .product-tabs button { min-height:43px; padding:10px 24px; border:0; background:transparent; color:#4b5d78; border-radius:30px; font-size:.875rem; white-space:nowrap; }
+.linkd-home .carousel-dock .product-tabs button[aria-selected="true"] { color:#fff; background:#244e94; }
+.carousel-step { background:#fff; color:#315384; border:1px solid #d0dcee; border-radius:24px; padding:12px 19px; min-height:44px; font:inherit; font-size:.8rem; font-weight:650; cursor:pointer; }
+.carousel-step:hover { background:#eaf1ff; border-color:#7897c6; }
+.linkd-home .journey-intro { display:grid; grid-template-columns:1fr 1.05fr; align-items:center; gap:70px; text-align:left; padding:100px max(6vw,24px); overflow:hidden; }
+.linkd-home .journey-intro::after { background:linear-gradient(90deg,#07162fe8,#07162f8c 60%,#07162f33); }
+.linkd-home .journey-intro-copy h2 { font-size:clamp(2.4rem,3.6vw,4rem); line-height:1.12; margin:0 0 22px; }
+.linkd-home .journey-intro-copy>p:not(.eyebrow) { font-size:1.05rem; line-height:1.8; color:#e0e8f5; max-width:550px; }
+.linkd-home .journey-intro .journey-nav { justify-content:flex-start; margin-top:28px; }
+.showroom-ipad { position:relative; padding:10px 0 35px; transform:perspective(1500px) rotateY(-8deg) rotateZ(2deg); }
+.showroom-ipad:after { content:""; position:absolute; bottom:5px; height:15px; left:3%; right:3%; background:#020a16; filter:blur(16px); z-index:-1; }
+.showroom-ipad>span { display:block; text-align:center; font-size:.8rem; color:#d7e3f4; margin-top:23px; }
+.device-frame.device-ipad-landscape { width:100%; max-width:680px; }
+.device-ipad-landscape .device-lid { padding:16px 24px; border-radius:25px; }
+.device-ipad-landscape .device-screen { aspect-ratio:16/10; overflow:hidden; }
+.device-ipad-landscape .device-camera { top:calc(50% - 3px); left:9px; }
+.device-ipad-landscape .device-home-bar { bottom:6px; height:3px; }
+.linkd-home .crm-gallery { background:#f5f8fd; padding:80px 0 55px; overflow:hidden; }
+.crm-gallery-heading { text-align:center; max-width:650px; margin:0 auto 30px; padding:0 24px; }
+.crm-gallery-heading .eyebrow { color:#315ba7; font-size:.875rem; }
+.crm-gallery-heading h2 { color:#12233d; font-size:clamp(2.1rem,3.1vw,3.2rem); line-height:1.1; margin:12px 0 18px; }
+.crm-gallery-heading>p:last-child { color:#596c89; font-size:1rem; line-height:1.7; }
+.crm-gallery-window { --gallery-card-width: min(680px,78vw); --gallery-gap:54px; width:100%; overflow:hidden; padding:20px 0 25px; touch-action:pan-y; }
+.crm-gallery-track { display:flex; align-items:center; gap:var(--gallery-gap); transform:translateX(calc(50% - var(--gallery-card-width) / 2 - var(--active-slide) * (var(--gallery-card-width) + var(--gallery-gap)))); transition:transform .5s cubic-bezier(.22,.7,.2,1); }
+.crm-gallery-card { flex:0 0 var(--gallery-card-width); min-width:0; height:510px; display:flex; align-items:center; opacity:.32; transform:scale(.9); transition:opacity .35s,transform .45s; }
+.crm-gallery-card.is-current { opacity:1; transform:scale(1); }
+.crm-gallery-card .device-ipad { width:340px; }
+.crm-gallery-caption { text-align:center; min-height:135px; max-width:710px; padding:0 24px; margin:8px auto 0; }
+.crm-gallery-caption h3 { font-size:1.5rem; color:#183457; margin:0 0 12px; }
+.crm-gallery-caption p { color:#61718a; font-size:.95rem; line-height:1.75; }
+.crm-gallery .carousel-dock { padding:0 24px; margin-top:15px; gap:14px; }
+.linkd-home .crm-gallery .product-tabs button { padding-inline:18px; font-size:.82rem; }
+.crm-demo-note { color:#74839a; text-align:center; font-size:.78rem; margin:23px 24px 0; }
+@media(max-width:900px) {
+ .linkd-home .main-product-slider { padding-top:158px; }
+ .linkd-home .main-product-slider .product-slide { grid-template-columns:1fr; min-height:0; gap:28px; }
+ .linkd-home .main-product-slider .product-slide-visual { max-width:650px; }
+ .carousel-dock { gap:8px; flex-wrap:wrap; }
+ .linkd-home .main-product-slider .carousel-dock .product-tabs { order:-1; flex:0 1 auto; }
+ .linkd-home .carousel-dock .product-tabs button { padding:10px 17px; }
+ .linkd-home .journey-intro { grid-template-columns:1fr; gap:40px; padding:65px 24px 45px; }
+ .showroom-ipad { max-width:650px; width:100%; margin:auto; }
+ .crm-gallery-card { height:440px; }
+ .crm-gallery-card .device-ipad { width:290px; }
+ .crm-gallery .carousel-dock { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+ .crm-gallery .carousel-dock .product-tabs { grid-column:1/-1; grid-row:1; max-width:100%; }
+ .crm-gallery .carousel-step:first-child { justify-self:end; }
+ .crm-gallery .carousel-step:last-child { justify-self:start; }
+}
+@media(max-width:540px) {
+ .linkd-home .main-product-slider .product-slide :is(h1,h2) { font-size:2.4rem; }
+ .linkd-home .main-product-slider .carousel-dock .product-tabs { flex-basis:100%; }
+ .linkd-home .main-product-slider .product-tabs button { flex:1; padding-inline:12px; }
+ .crm-gallery-window { --gallery-card-width:82vw; --gallery-gap:18px; }
+ .crm-gallery-card { height:425px; }
+ .crm-gallery-card .device-ipad { width:280px; }
+ .crm-gallery-caption { min-height:190px; }
+ .crm-gallery-caption h3 { font-size:1.3rem; }
+}
+@media(prefers-reduced-motion:reduce) { .crm-gallery-track,.crm-gallery-card { transition:none; } }
+
+.site-masthead{position:fixed;inset:0 0 auto;z-index:50}.site-masthead .site-header{position:relative;top:auto}
+.beta-banner{min-height:74px;background:#102744;color:#fff;display:flex;align-items:center;justify-content:center;gap:32px;padding:12px 28px;font-size:12px}
+.beta-message{display:grid;grid-template-columns:auto auto;gap:4px 15px;align-items:center}.beta-badge{grid-row:span 2;color:#f3c687;font-size:10px;letter-spacing:.13em;font-weight:750;border:1px solid #bfa17a66;border-radius:5px;padding:8px}.beta-message strong{font-size:16px}.beta-message strong span{font-weight:400;font-size:12px;color:#d8e3f1}.beta-message>span:last-child{color:#bdcce0;font-size:11px}.beta-countdown{display:flex;gap:12px}.beta-countdown>span{display:grid;text-align:center;min-width:30px}.beta-countdown b{font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums}.beta-countdown small{font-size:9px;text-transform:uppercase;color:#b8c9df;letter-spacing:.08em}.beta-cta{background:#f0cc94;color:#142844;border-radius:7px;padding:11px 18px;font-size:12px;font-weight:750;white-space:nowrap;display:flex;gap:18px}
+.premier-page:has(.beta-banner) .main-product-slider{padding-top:207px}.premier-page:has(.beta-banner) .trial-content{padding-top:222px}
+@media(max-width:900px){.beta-banner{gap:16px;padding:10px 20px}.beta-badge{display:none}.beta-message{display:flex;flex-direction:column;align-items:flex-start}.beta-countdown{gap:8px}.premier-page:has(.beta-banner) .main-product-slider{padding-top:232px}.premier-page:has(.beta-banner) .trial-content{padding-top:238px}}
+@media(max-width:600px){.beta-banner{justify-content:space-between;gap:8px;min-height:78px;padding:10px 16px}.beta-countdown{display:none}.beta-message strong{font-size:13px}.beta-message strong span{display:block;font-size:11px}.beta-message>span:last-child{font-size:9px}.beta-cta{padding:11px 10px;font-size:11px;gap:8px}}
+
+@media(min-width:901px){
+ .premier-page:has(.beta-banner) .main-product-slider{padding-top:184px}
+ .linkd-home .main-product-slider .product-slide{min-height:440px}
+ .linkd-home .main-product-slider .product-slide :is(h1,h2){font-size:clamp(2.4rem,3.4vw,3.6rem);margin-bottom:18px;max-width:20ch}
+ .linkd-home .main-product-slider .product-slide .eyebrow{margin-bottom:14px}
+ .linkd-home .main-product-slider .product-slide-description{font-size:1rem;line-height:1.65;margin-bottom:18px}
+ .linkd-home .main-product-slider .product-slide-highlights{margin-bottom:18px}
+ .linkd-home .main-product-slider .product-slide-trial{margin-top:12px}
+ .linkd-home .main-product-slider .carousel-dock{margin-top:12px}
+}
+.crm-gallery{position:relative}.crm-gallery .carousel-step{position:absolute;top:48%;z-index:3;box-shadow:0 5px 20px #19345412}.crm-gallery .carousel-step:first-child{left:3vw}.crm-gallery .carousel-step:last-child{right:3vw}
+@media(max-width:600px){.crm-gallery .carousel-step{top:49%;font-size:0;padding:12px;width:44px;height:44px}.crm-gallery .carousel-step:first-child:before{content:"←";font-size:20px}.crm-gallery .carousel-step:last-child:before{content:"→";font-size:20px}}
+
+@media(max-width:600px){
+ .beta-banner{display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+ .beta-countdown{display:flex;grid-column:1;gap:14px}.beta-countdown>span{display:flex;align-items:baseline;gap:3px;min-width:0}.beta-countdown b{font-size:12px}.beta-countdown small{font-size:8px}
+ .beta-cta{grid-column:2;grid-row:1/span 2}
+ .premier-page:has(.beta-banner) .main-product-slider{padding-top:256px}
+ .premier-page:has(.beta-banner) .trial-content{padding-top:260px}
+}
+
+.crm-gallery-card .device-ipad-landscape { width:100%; max-width:680px; }
+
+/* Jam 2847cedc: connected workflows, service intake, and compact integrations. */
+.showroom-pair{position:relative;z-index:1;display:grid;gap:28px;padding-left:15px}
+.showroom-pair figure{margin:0;width:88%}.showroom-pair figure:first-child{justify-self:start;transform:rotate(-2deg)}.showroom-pair figure:last-child{justify-self:end;transform:rotate(2deg)}
+.showroom-pair figcaption{text-align:center;color:#dce7f6;font-size:12px;margin-top:13px}
+.linkd-home .journey-intro:has(.showroom-pair){grid-template-columns:.95fr 1.15fr;gap:65px;padding-block:70px}
+.connected-section,.service-story{padding:85px max(6vw,24px)}
+.connected-section>.section-copy,.service-story>.section-copy{max-width:800px;margin:0 0 42px}
+.linkd-home .service-story{background:linear-gradient(140deg,#f2f6fc,#e8f0fb)}
+.linkd-home .experience-actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}
+.linkd-home .experience-actions .button-secondary{background:transparent;border-color:#93add1;color:#fff}
+.experience-tour-link{display:inline-block;color:#d3e5ff;font-size:14px;text-decoration:underline;text-underline-offset:4px;margin-bottom:14px}
+.integration-stories{display:grid;gap:28px;margin-top:40px}
+.integration-story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:46px;border:1px solid #ccdcee;border-radius:24px;background:#f4f8ff;overflow:hidden}
+.integration-story-copy h3{font-size:clamp(1.9rem,2.6vw,3rem);line-height:1.13;letter-spacing:-.05em;color:#152d50;margin:0 0 20px}
+.integration-story-copy>p:not(.eyebrow){font-size:1rem;line-height:1.75;color:#5c6f89;margin:0 0 24px}
+.integration-story-copy ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 26px}.integration-story-copy li{font-size:11px;font-weight:650;border:1px solid #cbd9ec;background:#fff;border-radius:20px;padding:9px 12px;color:#365b91}
+.countretail-devices{position:relative;padding-bottom:85px}.countretail-devices img{display:block;width:100%;height:auto;filter:drop-shadow(0 20px 20px #0d234830)}.countretail-devices img:last-child{position:absolute;right:-10px;bottom:0;width:76%}
+.linkd-home .jewellink-story{background:radial-gradient(ellipse at 100% 0,#284a81,transparent 65%),#10213f;border-color:#263f64}.jewellink-story .eyebrow{color:#dbc396}.jewellink-story h3{color:#fff}.jewellink-story .integration-story-copy>p:not(.eyebrow){color:#d0daea}.jewellink-story .integration-story-device>p{font-size:12px;color:#c1d3ee;text-align:center;margin-top:15px}
+.linkd-home .jewelhire-story{background:#fffcf6;border-color:#e3d8c3;padding-block:32px}.jewelhire-story .integration-story-device{max-width:420px;justify-self:center}.jewelhire-story h3{font-size:2rem}.integration-subscriptions{text-align:center;color:#6c7e98;font-size:12px;margin:24px 0}
+@media(max-width:900px){.linkd-home .journey-intro:has(.showroom-pair){grid-template-columns:1fr;gap:35px;padding-block:55px}.showroom-pair{max-width:650px;width:100%;margin:auto;padding:0}.showroom-pair figure{width:90%}.connected-section,.service-story{padding-block:60px}.integration-story{grid-template-columns:1fr;padding:28px;gap:25px}.countretail-devices{max-width:620px;padding-bottom:65px;width:100%;margin:auto}.integration-story-device{min-width:0;width:100%}.integration-story-copy h3{font-size:2rem}.integration-story-copy>p:not(.eyebrow){font-size:.95rem}.integration-story-copy .eyebrow{font-size:12px}.integration-stories{gap:20px}}
+@media(min-width:1500px){.showroom-pair{grid-template-columns:1fr 1fr;gap:18px}.showroom-pair figure{width:100%}.showroom-pair figure:last-child{margin-top:100px}.linkd-home .journey-intro:has(.showroom-pair){grid-template-columns:.8fr 1.2fr}}
+.linkd-home :is(.connected-section,.service-story){padding:64px max(6vw,24px)}
+.linkd-home :is(.connected-section,.service-story)>.section-copy{max-width:900px;margin:0 0 32px}
+.linkd-home :is(.connected-section,.service-story)>.section-copy h2{font-size:clamp(2rem,3.1vw,3.2rem);line-height:1.1;margin-bottom:20px}
+.linkd-home :is(.connected-section,.service-story)>.section-copy>.eyebrow{margin-bottom:17px}
+
+/* Match the JewelLink reference typography and reuse its finished device artwork. */
+.linkd-home .integration-story:is(.countretail-story,.jewellink-story){font-family:var(--font-integration-inter),Inter,Arial,sans-serif;background:linear-gradient(130deg,#edf5ff 0%,#f8faff 72%,#fff);border-color:#d6e2f2;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:38px;padding:46px}
+.linkd-home .integration-story:is(.countretail-story,.jewellink-story) .integration-story-copy h3{font-family:var(--font-integration-inter),Inter,Arial,sans-serif;font-weight:900;font-size:clamp(2.1rem,3.4vw,3.4rem);line-height:1.04;letter-spacing:-.045em;color:#0b1531;max-width:17ch;margin:0 0 24px}
+.linkd-home .integration-story:is(.countretail-story,.jewellink-story) .integration-story-copy>.eyebrow{font-family:inherit;color:#2460df;font-size:12px;line-height:1.5;font-weight:800;letter-spacing:.095em;margin-bottom:20px}
+.linkd-home .integration-story:is(.countretail-story,.jewellink-story) .integration-story-copy>p:not(.eyebrow){font-family:inherit;font-size:1.04rem;line-height:1.65;color:#647596;font-weight:400;letter-spacing:0}
+.linkd-home .integration-story:is(.countretail-story,.jewellink-story) .integration-story-copy li{font-family:inherit;font-weight:750;font-size:12px;background:#ffffffd9;color:#173366;border-color:#dce6f7;padding:10px 12px}
+.linkd-home .integration-story:is(.countretail-story,.jewellink-story) .button{font-family:inherit;background:linear-gradient(110deg,#1d43c7,#2c78ff);color:#fff;border:0;border-radius:30px;font-size:13px;font-weight:750;padding:14px 23px;box-shadow:0 12px 28px #2a66df25}
+.linkd-home .integration-story:is(.countretail-story,.jewellink-story) .button:hover{background:#1946c4}
+.integration-brand-logo{display:block;width:min(100%,330px);height:auto;margin:0 0 25px}
+.jewellink-source-art>img{display:block;width:100%;height:auto;max-width:none;filter:drop-shadow(0 20px 25px #182c4922)}
+.linkd-home .jewellink-story .integration-story-device>p{color:#6f7e97;font-family:var(--font-integration-inter),Inter,Arial,sans-serif;font-size:11px;line-height:1.6;margin:22px 0 0}
+@media(max-width:900px){.linkd-home .integration-story:is(.countretail-story,.jewellink-story){grid-template-columns:1fr;padding:28px;gap:32px}.linkd-home .integration-story:is(.countretail-story,.jewellink-story) .integration-story-copy h3{font-size:clamp(2rem,6vw,3rem);max-width:20ch}.linkd-home .integration-story:is(.countretail-story,.jewellink-story) .integration-story-copy>p:not(.eyebrow){font-size:.97rem}.integration-brand-logo{max-width:290px}.jewellink-source-art{max-width:680px;margin:auto}}
+@media(max-width:540px){.linkd-home .integration-story:is(.countretail-story,.jewellink-story){padding:25px 20px}.linkd-home .integration-story:is(.countretail-story,.jewellink-story) .integration-story-copy h3{font-size:2.05rem}.linkd-home .integration-story:is(.countretail-story,.jewellink-story) .integration-story-copy li{font-size:10px;padding:9px 10px}.integration-brand-logo{max-width:260px}}

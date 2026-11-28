@@ -1,0 +1,74 @@
+/* A single, manually controlled product tour replaces multi-level navigation. */
+.premier-page .simple-header { grid-template-columns: 132px minmax(0,1fr) auto; min-height: 80px; }
+.simple-nav { display: flex; align-items: center; justify-content: center; gap: clamp(20px,3vw,46px); }
+.simple-nav a { font-size: .9rem; font-weight: 700; color: #273c5d; white-space: nowrap; padding-block: 10px; }
+.simple-nav a:hover { color: #285bb9; }
+.simple-header-actions { justify-self: end; }
+.linkd-home .product-slider { padding: 118px clamp(22px,4.5vw,80px) 32px; background: radial-gradient(ellipse at 95% 0,#28599c,transparent 60%),#0e203d; color: #dfe9fa; scroll-margin-top: 0; }
+.product-slider-topline { display: flex; justify-content: space-between; gap: 20px; color: #cfdef4; font-size: .875rem; margin-bottom: 15px; }
+.product-slider-topline > span:first-child { color: #edcfa1; font-weight: 650; }
+.product-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #7891b5 #17345a; padding: 0 0 12px; margin-bottom: 34px; scroll-padding-inline: 8px; }
+.product-tabs button { appearance: none; flex: 1 0 auto; min-height: 46px; border: 1px solid #6b83a7; background: #ffffff08; border-radius: 9px; color: #edf3ff; padding: 10px 16px; font: inherit; font-size: .9rem; font-weight: 650; cursor: pointer; scroll-margin-top: 112px; }
+.product-tabs button:hover { background: #ffffff19; }
+.product-tabs button[aria-selected="true"] { background: #fff; border-color: #fff; color: #173b71; }
+.product-slide { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.25fr); align-items: center; gap: clamp(30px,4vw,72px); min-height: 530px; }
+.product-slide[hidden] { display: none; }
+.product-slide-copy { min-width: 0; padding-block: 12px; }
+.linkd-home .product-slide .eyebrow { color: #edcfa1; font-size: .875rem; margin: 0 0 20px; }
+.linkd-home .product-slide :is(h1,h2) { color: #fff; font-size: clamp(2.5rem,3.5vw,4.1rem); line-height: 1.06; letter-spacing: -.055em; font-weight: 750; max-width: 18ch; margin: 0 0 26px; }
+.product-slide-description { font-size: 1.05rem; line-height: 1.7; color: #e0e9f8; margin: 0 0 24px; max-width: 58ch; }
+.product-slide-highlights { list-style: none; display: flex; flex-wrap: wrap; padding: 0; margin: 0 0 26px; gap: 9px; }
+.product-slide-highlights li { font-size: .875rem; border-left: 2px solid #edcfa1; padding: 4px 13px; color: #d5e2f5; }
+.product-slide-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.linkd-home .product-slide .button-primary { background: #fff; color: #173b71; }
+.linkd-home .product-slide .button-primary:hover { background: #e3edff; }
+.linkd-home .product-slide .button-secondary { background: #ffffff0d; color: #fff; border-color: #8199bd; }
+.linkd-home .product-slide .button-secondary:hover { background: #ffffff20; }
+.product-slide-trial { color: #cfdbef; font-size: .8125rem; line-height: 1.6; margin: 20px 0 0; }
+.product-slide-visual { min-width: 0; }
+.product-slide-frame { display: flex; align-items: center; justify-content: center; background: #d9e4f4; border: 1px solid #94afd2; border-radius: 18px; padding: 16px; aspect-ratio: 1.48; box-shadow: 0 25px 60px #00000033; }
+.product-slide-frame img { display: block; max-width: 100%; width: 100%; height: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; }
+.product-slide-visual > p { display: flex; justify-content: space-between; gap: 16px; color: #dce7fa; font-size: .8125rem; line-height: 1.5; margin: 16px 4px 0; }
+.product-slide-visual > p span { color: #b8cce8; }
+.product-slider-controls { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid #526e96; margin-top: 28px; padding-top: 20px; }
+.product-slider-controls p { font-size: 1rem; color: #fff; margin: 0; font-variant-numeric: tabular-nums; }
+.product-slider-controls p span { color: #bdd0ed; margin-left: 4px; }
+.product-slider-controls > div { display: flex; gap: 8px; }
+.product-slider-controls button { border: 1px solid #8199bd; background: #ffffff0d; color: #fff; padding: 10px 18px; min-height: 44px; border-radius: 8px; font: inherit; font-size: .875rem; font-weight: 650; cursor: pointer; }
+.product-slider-controls button:hover { background: #ffffff20; }
+@media (max-width: 1100px) {
+ .simple-nav { gap: 20px; }
+ .product-slide { grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 28px; }
+ .linkd-home .product-slide :is(h1,h2) { font-size: 2.7rem; }
+}
+@media (max-width: 900px) {
+ .premier-page .simple-header { grid-template-columns: 1fr auto; padding: 10px 22px 8px; gap: 5px 16px; }
+ .simple-nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; overflow-x: auto; gap: 18px; }
+ .simple-nav a { font-size: .875rem; padding-block: 9px; }
+ .simple-header-actions { grid-column: 2; grid-row: 1; }
+ .simple-header-actions .button { min-height: 42px; padding: 10px 14px; font-size: .8125rem; }
+ .linkd-home .product-slider { padding-top: 150px; }
+ .product-slider-topline > span:last-child { display: none; }
+ .product-tabs { margin-bottom: 24px; }
+ .product-tabs button { flex: 0 0 auto; scroll-margin-top: 140px; }
+ .product-slide { grid-template-columns: 1fr; min-height: 0; gap: 28px; }
+ .linkd-home .product-slide :is(h1,h2) { font-size: clamp(2.1rem,6.5vw,3.5rem); max-width: 24ch; }
+ .product-slide-copy { padding: 0; }
+ .product-slide-frame { aspect-ratio: 1.5; padding: 10px; }
+ .product-slide-visual { max-width: 760px; width: 100%; margin-inline: auto; }
+ .product-slide-visual > p { flex-wrap: wrap; gap: 4px; }
+ .product-slider-controls { margin-top: 22px; }
+ .premier-page :is(.journey-intro,.journey-section,#product,#migration,#pricing,#early-access) { scroll-margin-top: 126px; }
+ .premier-page .trial-content { padding-top: 154px; }
+}
+@media (max-width: 420px) {
+ .premier-page .simple-header { padding-inline: 16px; }
+ .simple-nav { gap: 15px; }
+ .simple-nav a { font-size: .8125rem; }
+ .product-slide-actions .button { width: 100%; }
+ .product-slide-description { font-size: 1rem; }
+ .product-slide-highlights li { padding-right: 8px; font-size: .8125rem; }
+}
+.product-slide:not([hidden]) { animation: feature-reveal 220ms ease-out; touch-action: pan-y; }
+@keyframes feature-reveal { from { opacity: .45; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .product-slide:not([hidden]) { animation: none; } }

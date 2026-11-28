@@ -1,0 +1,17 @@
+.carousel{width:100%;min-width:0;color:#152d50}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);align-items:center;gap:50px;touch-action:pan-y}
+.scene[hidden]{display:none}
+.visual{min-width:0;padding:34px 20px 14px;border-radius:24px;background:radial-gradient(ellipse at top right,#c5d9f7,transparent 65%),#e8eff9;border:1px solid #d3dfef}
+.copy{padding-right:12px}
+.kicker{display:block;font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#3766ab;margin-bottom:17px}
+.copy h3{font-size:clamp(1.75rem,2.3vw,2.7rem);line-height:1.13;letter-spacing:-.045em;font-weight:650;margin:0 0 22px;color:#152d50}
+.copy p{font-size:1rem;line-height:1.8;color:#5c6f89;margin:0 0 28px}
+.note{font-size:11px;color:#8190a5}
+.controls{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:30px}
+.controls button{font:inherit;cursor:pointer;color:#234b84;background:white;border:1px solid #ccd9ec;border-radius:30px;min-height:44px;padding:11px 18px;display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:600}
+.controls button:hover{background:#eaf1fc}.controls button:focus-visible{outline:3px solid #477ec8;outline-offset:4px}
+.dots{display:flex;gap:0;flex-wrap:wrap;justify-content:center}
+.dots button{min-width:32px;width:32px;border:0;background:transparent;padding:10px;min-height:44px}
+.dots button span{width:8px;height:8px;border-radius:50%;background:#becce0}
+.dots button[aria-current=true] span{background:#2857a0;box-shadow:0 0 0 4px #dbe7fa}
+@media(max-width:800px){.scene{grid-template-columns:1fr;gap:26px}.visual{padding:22px 9px 7px;border-radius:16px}.copy{padding:0 6px}.copy h3{font-size:1.9rem}.copy p{margin-bottom:14px}.controls{gap:8px;margin-top:22px}.controls>button{padding:10px 14px}.dots button{width:28px;min-width:28px;padding:10px}.controls>button span{display:none}}

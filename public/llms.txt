@@ -18,18 +18,23 @@ Linkd is a separate POS and ERP product. JewelLink, CountRetail, and JewelHire
 make up the JewelLink System. Linkd can integrate with those products when a
 retailer chooses to connect them.
 
-## Priority Pages
+## Product explorer and pages
+
+The homepage product slider switches features in place. Previous product URLs redirect to their matching slide.
 
 - Home: https://linkd.com/
-- Payments and receivables: https://linkd.com/payments
-- Jewelry POS: https://linkd.com/jewelry-pos
-- Repairs and services: https://linkd.com/repairs
-- Inventory: https://linkd.com/inventory
-- Finance and accounting: https://linkd.com/accounting
-- Multi-store operations: https://linkd.com/multi-store
-- Security: https://linkd.com/security
-- Integrations: https://linkd.com/integrations
-- JewelLink System overview: https://linkd.com/ecosystem
+- CRM: https://linkd.com/#feature-crm
+- Pricing: https://linkd.com/pricing
+- Trial: https://linkd.com/start
+- Payments and receivables: https://linkd.com/#feature-jewelry-pos
+- Jewelry POS: https://linkd.com/#feature-jewelry-pos
+- Repairs and services: https://linkd.com/#feature-repairs
+- Inventory: https://linkd.com/#feature-inventory
+- Finance and accounting: https://linkd.com/#feature-jewelry-pos
+- Multi-store operations: https://linkd.com/#feature-inventory
+- Security: https://linkd.com/#feature-jewelry-pos
+- Integrations: https://linkd.com/#ecosystem
+- JewelLink System overview: https://linkd.com/#ecosystem
 
 ## Summary
 

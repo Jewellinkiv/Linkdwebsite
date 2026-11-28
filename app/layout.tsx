@@ -1,7 +1,14 @@
+import { OfferProvider } from "./components/BetaOffer";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Manrope } from "next/font/google";
+import { Geist, Geist_Mono, Manrope, Inter } from "next/font/google";
 import "./globals.css";
 import "./premier.css";
+import "./trial.css";
+import "./customer-journey.css";
+import "./site-polish.css";
+import "./product-slider.css";
+import "./device-frames.css";
+import "./design-refinement.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,6 +23,12 @@ const geistMono = Geist_Mono({
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
+});
+
+const integrationFont = Inter({
+  variable: "--font-integration-inter",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -58,14 +71,6 @@ export const metadata: Metadata = {
     "CountRetail AI",
     "JewelHire",
   ],
-  icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
-    ],
-    shortcut: "/favicon.svg",
-    apple: "/icon-512.png",
-  },
   robots: {
     index: true,
     follow: true,
@@ -126,14 +131,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="icon" href="/favicon.png?v=linkd-20261128" type="image/png" sizes="128x128" />
+        <link rel="shortcut icon" href="/favicon.png?v=linkd-20261128" />
+        <link rel="apple-touch-icon" href="/icon-512.png?v=linkd-20261128" />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} ${integrationFont.variable} antialiased`}
       >
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
         <div id="main-content" tabIndex={-1}>
-          {children}
+          {/* Server request time is serialized once, keeping hydration and the offer countdown consistent. */}
+          {/* eslint-disable-next-line react-hooks/purity */}
+          <OfferProvider initialNow={Date.now()}>{children}</OfferProvider>
         </div>
       </body>
     </html>

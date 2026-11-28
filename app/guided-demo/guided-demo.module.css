@@ -7089,3 +7089,13 @@
     transition: none;
   }
 }
+
+/* Only the tour entrance takes the marketing finish; the POS workspace stays authentic. */
+.gateBackdrop { background: linear-gradient(110deg,#081a32de,#10284ac9), url('/assets/lifestyle/linkd-jewelry-showroom-v1.webp') center / cover; overflow-y: auto; }
+.gateCard { border-color: #b9cbe2; border-radius: 20px; box-shadow: 0 24px 60px #00000040; max-height: calc(100dvh - 44px); overflow-y: auto; }
+.gateCard h2 { color: #10213e; font-weight: 750; }
+.gateEyebrow { color: #285bb9; font-size: .875rem; }
+.gateIntro { color: #3f506b; font-size: 1rem; }
+.gateButton { background: #234f9f; border-radius: 10px; font-size: .9rem; }
+.gateButton:hover { background: #193c7e; }
+.consentCopy { color: #52617a; font-size: .8125rem; }
