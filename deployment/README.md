@@ -51,7 +51,9 @@ GoDaddy remains the registrar. Cloudflare nameservers are
 `celine.ns.cloudflare.com` and `rommy.ns.cloudflare.com`.
 The original 32 non-NS/SOA records were imported. Only the website records changed:
 two apex A records were replaced by a proxied CNAME to `linkd-website.pages.dev`,
-and `www` now uses the same proxied target. The remaining 29 records keep their
+and `www` uses a DNS-only CNAME to the same Pages target (Pages still provides
+Cloudflare hosting and HTTPS). Keep this direct CNAME: changing its proxy mode
+can deactivate the Pages custom-domain binding. The remaining 29 records keep their
 original values and DNS-only routing, including POS, app, auth, email and service
 subdomains. DNSSEC was not enabled at GoDaddy before migration.
 
@@ -65,3 +67,7 @@ Prefer rolling back a Pages deployment for an application regression. Change DNS
 only for a domain-routing problem after checking the active provider. The former
 Sites manifest is retained for source history; it is not the Pages deployment
 configuration. Production backend/POS hosting is independent of this migration.
+
+If domain verification still sees the previous provider, compare authoritative DNS
+with public resolvers. The 1.1.1.1 purge-cache tool can refresh `linkd.com` NS and
+`www.linkd.com` CNAME entries before retrying Pages validation.
