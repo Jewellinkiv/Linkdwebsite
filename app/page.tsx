@@ -1,6 +1,7 @@
 import { OfferPrice } from "./components/BetaOffer";
 import DeviceFrame from "./components/DeviceFrame";
 import ProductSlider from "./components/ProductSlider";
+import ProductFilm from "./components/ProductFilm";
 import { productSlides } from "./productSlides";
 import { CustomerJourney } from "./components/CustomerJourney";
 import PricingCard from "./components/PricingCard";
@@ -344,6 +345,8 @@ export default function Home() {
       <SiteHeader />
 
       <ProductSlider slides={productSlides} />
+
+      <ProductFilm />
 
       <CustomerJourney />
 
