@@ -10,7 +10,7 @@ A wider source/OCR pass found real staff and retailer references in the old Jewe
 - Guided workflows consistently use Emma Parker, Avery Brooks, and Downtown/Lakeside/Uptown/Westbridge locations.
 - Five replaced raw integration captures are removed from the public deployment asset directory.
 - Existing Linkd POS, CRM, inbox, inventory, repairs, bridal, opportunities, timepieces, and review previews already use authored demo records. Registered product/integration brands remain correctly named.
-- Sampled trailer frames separately revealed real staff and store labels. The homepage video section is temporarily withheld; original video files are preserved. This is distinct from the still-image cleanup.
+- Sampled trailer frames separately revealed real staff and store labels. The owner confirmed the existing trailer is acceptable; it is restored unchanged on the homepage. This is distinct from the still-image cleanup.
 
 The USA badge is a shared component placed outside the top slider's individual panels, above its navigation. It is visible for all four slides on desktop and at 390px; the JewelHire badge also uses this component.
 

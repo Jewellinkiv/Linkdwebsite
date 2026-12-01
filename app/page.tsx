@@ -2,6 +2,7 @@ import { OfferPrice } from "./components/BetaOffer";
 import UsaDevelopmentBadge from "./components/UsaDevelopmentBadge";
 import DeviceFrame from "./components/DeviceFrame";
 import ProductSlider from "./components/ProductSlider";
+import ProductFilm from "./components/ProductFilm";
 import IntegrationBrands from "./components/IntegrationBrands";
 import { productSlides } from "./productSlides";
 import { crmSlides } from "./crmSlides";
@@ -320,7 +321,7 @@ export default function Home() {
 
       <ProductSlider slides={productSlides} />
 
-      {/* Trailer withheld until its real staff/store references are replaced with demo data. */}
+      <ProductFilm />
 
       <section className="integration-banner" id="integrations" aria-label="Linkd integrations">
         <p className="eyebrow">Integrations</p>

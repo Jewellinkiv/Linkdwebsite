@@ -90,7 +90,7 @@ test("server-renders the Linkd landing page", async () => {
   assert.match(html, /Start with the essentials/i);
   assert.doesNotMatch(html, /A guided move from your current system|Best practices\. Built into the day|Built for the way luxury jewelry actually moves/i);
   assert.match(html, /Timing depends on the source system and data quality/i);
-  const sections = ["integrations", "platform", "product", "services", "pricing", "ecosystem", "faq", "early-access"];
+  const sections = ["film", "integrations", "platform", "product", "services", "pricing", "ecosystem", "faq", "early-access"];
   const positions = sections.map(id => html.indexOf(`id="${id}"`));
   assert.ok(positions.every((position, i) => position >= 0 && (i === 0 || position > positions[i - 1])), "Homepage follows the consolidated walkthrough order");
   assert.equal((html.match(/class="trial-pricing-card"/g) ?? []).length, 1);
