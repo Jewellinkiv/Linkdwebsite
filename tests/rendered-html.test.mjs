@@ -77,7 +77,7 @@ test("server-renders the Linkd landing page", async () => {
   assert.match(html, /Linkd \+ CountRetail/i);
   assert.match(html, /Linkd \+ JewelLink/i);
   assert.match(html, /People · JewelHire/i);
-  assert.match(html, /jewelhire-recruiting-pipeline\.jpg/i);
+  assert.match(html, /data-fictional-preview="jewelhire"/);
   assert.match(html, /href="https:\/\/www\.jewellink\.com\/"/i);
   assert.match(html, /href="https:\/\/www\.countretail\.com\/"/i);
   assert.match(html, /href="https:\/\/jewelhire\.com\/"/i);
@@ -90,7 +90,7 @@ test("server-renders the Linkd landing page", async () => {
   assert.match(html, /Start with the essentials/i);
   assert.doesNotMatch(html, /A guided move from your current system|Best practices\. Built into the day|Built for the way luxury jewelry actually moves/i);
   assert.match(html, /Timing depends on the source system and data quality/i);
-  const sections = ["film", "integrations", "platform", "product", "services", "pricing", "ecosystem", "faq", "early-access"];
+  const sections = ["integrations", "platform", "product", "services", "pricing", "ecosystem", "faq", "early-access"];
   const positions = sections.map(id => html.indexOf(`id="${id}"`));
   assert.ok(positions.every((position, i) => position >= 0 && (i === 0 || position > positions[i - 1])), "Homepage follows the consolidated walkthrough order");
   assert.equal((html.match(/class="trial-pricing-card"/g) ?? []).length, 1);
@@ -410,7 +410,7 @@ test("keeps the guided sale deterministic and connected", async () => {
   assert.match(chooser, /setActiveWorkflow\(workflow\.id\)/);
   assert.match(chooser, /Start guided sale/i);
   assert.match(saleStory, /STEP \$\{step \+ 1\} OF 5/);
-  assert.match(saleStory, /Alexus Jones/);
+  assert.match(saleStory, /Emma Parker/);
   assert.match(saleStory, /LNK-004821/);
   assert.match(saleStory, /ITEM_PRICE = 495_000/);
   assert.doesNotMatch(saleStory, /SERVICE_PRICE/);
@@ -701,7 +701,7 @@ test("keeps the customer walkthrough connected and staff-reviewed", async () => 
   assert.match(chooser, /<CustomerStory/);
   assert.match(chooser, /Start customer story/i);
   assert.match(customerStory, /STEP \$\{step \+ 1\} OF 6/);
-  assert.match(customerStory, /Alexus Jones/);
+  assert.match(customerStory, /Emma Parker/);
   assert.match(customerStory, /C-10491/);
   assert.match(customerStory, /S-10428/);
   assert.match(customerStory, /R-0874/);
@@ -1193,4 +1193,19 @@ test("legal center exposes every document and signup links to the published term
   const signup = await (await render("/start")).text();
   assert.match(signup, /href="\/legal#terms"/);
   assert.match(signup, /href="\/legal#privacy"/);
+});
+
+
+test("public previews use fictional identities and the hero badge is shared across slides", async () => {
+  for (const path of ["/", "/suite-demo"]) {
+    const html = await (await render(path)).text();
+    assert.doesNotMatch(html, /Sissy|Log Cabin|Kate Pryor|Bryan Lett|Josh Jones|Val Jones|Matthew Bulthuis/i);
+    assert.match(html, /Elena Wren/);
+    assert.match(html, /Hawthorne Jewelers/);
+    assert.match(html, /Fictional demo data/);
+  }
+  const html = await (await render()).text();
+  const hero = html.slice(html.indexOf('id="top"'), html.indexOf('id="integrations"'));
+  assert.equal((hero.match(/100% developed and engineered in the USA/g) ?? []).length, 1);
+  assert.match(hero, /hero-usa-badge/);
 });

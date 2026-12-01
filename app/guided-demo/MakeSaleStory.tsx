@@ -18,7 +18,7 @@ const guideSteps = [
   {
     title: "Select the client",
     instruction:
-      "Choose Alexus Jones so this purchase is connected to the right customer record.",
+      "Choose Emma Parker so this purchase is connected to the right customer record.",
   },
   {
     title: "Open inventory",
@@ -119,7 +119,7 @@ export default function MakeSaleStory({ onComplete, onExit, storeName, associate
         />
       ) : (
       <div className={styles.saleWorkspace}>
-      <GuidedCustomerPanel name="Alexus Jones" phone="(202) 555-0142" selected={hasClient} notes="Anniversary in December. Prefers white gold and understated settings." wishlist="Diamond anniversary band" />
+      <GuidedCustomerPanel name="Emma Parker" phone="(202) 555-0142" selected={hasClient} notes="Anniversary in December. Prefers white gold and understated settings." wishlist="Diamond anniversary band" />
 
         <section className={`${styles.salePanel} ${styles.saleCartPanel}`}>
           <header className={styles.saleCartHeader}>
@@ -180,7 +180,7 @@ export default function MakeSaleStory({ onComplete, onExit, storeName, associate
         <aside className={styles.saleRightColumn}>
           <GuidedQuickActions />
 
-          <GuidedPayment customer="Alexus Jones" amount={total} enabled={hasItem} tendered={isTendered} onTender={() => setStep(4)} onComplete={finishSale} />
+          <GuidedPayment customer="Emma Parker" amount={total} enabled={hasItem} tendered={isTendered} onTender={() => setStep(4)} onComplete={finishSale} />
         </aside>
       </div>
       )}
@@ -189,12 +189,12 @@ export default function MakeSaleStory({ onComplete, onExit, storeName, associate
         <PickerDialog
           eyebrow="CLIENT SEARCH"
           title="Select Client"
-          search="Alexus Jones"
+          search="Emma Parker"
           onClose={onExit}
         >
           <button autoFocus className={styles.salePickerResult} onClick={() => setStep(1)} type="button">
-            <span>AJ</span>
-            <p><strong>Alexus Jones</strong><small>C-10491 · (202) 555-0142 · Returning customer</small></p>
+            <span>EP</span>
+            <p><strong>Emma Parker</strong><small>C-10491 · (202) 555-0142 · Returning customer</small></p>
             <i>Choose →</i>
           </button>
         </PickerDialog>
@@ -249,7 +249,7 @@ function SaleReceipt({
           <p><span>Sale</span><strong>S-10428</strong></p>
           <p><span>Date</span><strong>August 28, 2026 · 3:42 PM</strong></p>
           <p><span>Associate</span><strong>{associateName}</strong></p>
-          <p><span>Customer</span><strong>Alexus Jones · C-10491</strong></p>
+          <p><span>Customer</span><strong>Emma Parker · C-10491</strong></p>
         </div>
         <div className={styles.saleReceiptLine}>
           <div>
@@ -266,7 +266,7 @@ function SaleReceipt({
           <div><dt>Balance</dt><dd>$0.00</dd></div>
         </dl>
         <footer>
-          <strong>Thank you, Alexus.</strong>
+          <strong>Thank you, Emma.</strong>
           <p>Sale complete · Receipt R-10428</p>
           <div><button type="button">Print receipt</button><button type="button">Email receipt</button></div>
         </footer>
@@ -289,7 +289,7 @@ function SaleReceipt({
             <h2 id="sale-posted-title">Everything posted together.</h2>
             <strong>Sale S-10428 · {money(total)} · Visa •••• 4242</strong>
             <ul>
-              <li><span>✓</span><p><strong>Customer updated</strong>Purchase added to Alexus Jones’s history.</p></li>
+              <li><span>✓</span><p><strong>Customer updated</strong>Purchase added to Emma Parker’s history.</p></li>
               <li><span>✓</span><p><strong>Inventory updated</strong>Serial LNK-004821 changed from reserved to sold.</p></li>
               <li><span>✓</span><p><strong>Payment recorded</strong>{money(total)} added to today’s Visa reconciliation.</p></li>
               <li><span>✓</span><p><strong>Owner reporting updated</strong>Daily sales increased by {money(total)}.</p></li>

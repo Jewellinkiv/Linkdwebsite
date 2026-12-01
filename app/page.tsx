@@ -1,7 +1,7 @@
 import { OfferPrice } from "./components/BetaOffer";
+import UsaDevelopmentBadge from "./components/UsaDevelopmentBadge";
 import DeviceFrame from "./components/DeviceFrame";
 import ProductSlider from "./components/ProductSlider";
-import ProductFilm from "./components/ProductFilm";
 import IntegrationBrands from "./components/IntegrationBrands";
 import { productSlides } from "./productSlides";
 import { crmSlides } from "./crmSlides";
@@ -320,7 +320,7 @@ export default function Home() {
 
       <ProductSlider slides={productSlides} />
 
-      <ProductFilm />
+      {/* Trailer withheld until its real staff/store references are replaced with demo data. */}
 
       <section className="integration-banner" id="integrations" aria-label="Linkd integrations">
         <p className="eyebrow">Integrations</p>
@@ -366,7 +366,7 @@ export default function Home() {
         <div className="integration-stories">
           <article className="integration-story countretail-story">
             <div className="integration-story-copy"><p className="eyebrow">Linkd + CountRetail</p><Image className="integration-brand-logo" src="/assets/integrations/countretail-logo.png" alt="CountRetail AI" width={3538} height={504} unoptimized /><h3>Connect the sale to the story of your store.</h3><p>Linkd brings the transaction and inventory context. CountRetail adds traffic, marketing attribution, and sales-floor analytics—so you can connect what happened at the counter with what brought customers in.</p><ul><li>Store traffic</li><li>Marketing attribution</li><li>Inventory insights</li></ul><a className="button button-secondary" href="https://www.countretail.com/" target="_blank" rel="noreferrer">Explore CountRetail ↗</a></div>
-            <div className="countretail-devices" aria-label="CountRetail dashboard previews"><Image src="/assets/integrations/countretail-traffic-ipad.png" alt="CountRetail traffic dashboard in an iPad frame" width={1510} height={1080} unoptimized /><Image src="/assets/integrations/countretail-predictive-ipad.png" alt="CountRetail predictive market review in an iPad frame" width={1510} height={1080} unoptimized /></div>
+            <div className="countretail-devices" aria-label="CountRetail dashboard previews"><DeviceFrame kind="ipad-landscape" preview="countretail" /><Image src="/assets/integrations/countretail-predictive-ipad.png" alt="CountRetail predictive market review in an iPad frame" width={1510} height={1080} unoptimized /></div>
           </article>
           <article className="integration-story jewellink-story">
             <div className="integration-story-copy"><p className="eyebrow">Linkd + JewelLink</p><h3>Give every relationship a thoughtful next step.</h3><p>Connect your store’s POS context with JewelLink clienteling, bridal journeys, timepiece interests, and team follow-up. Bring customer relationships and associate development closer together.</p><ul><li>AI clienteling</li><li>Bridal & timepieces</li><li>Training & follow-up</li></ul><a className="button button-secondary" href="https://www.jewellink.com/" target="_blank" rel="noreferrer">Explore JewelLink ↗</a></div>
@@ -381,9 +381,9 @@ export default function Home() {
               <a className="button button-primary" href="https://jewelhire.com/" target="_blank" rel="noreferrer">Explore JewelHire ↗</a>
             </div>
             <div className="integration-story-device jewelhire-product-visual">
-              <DeviceFrame><Image src="/assets/integrations/jewelhire-recruiting-pipeline.jpg" alt="JewelHire website product screen showing applicants, hiring stages, assessments, and interviews" width={1271} height={715} unoptimized /></DeviceFrame>
+              <DeviceFrame preview="jewelhire" />
               <p className="jewelhire-visual-note">A unified view of every hiring decision</p>
-              <p className="usa-development-badge"><span className="usa-flag" aria-hidden="true" />100% developed and engineered in the USA by JewelLink LLC</p>
+              <UsaDevelopmentBadge />
             </div>
           </article>
         </div>

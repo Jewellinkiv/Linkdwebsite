@@ -56,7 +56,7 @@ const products = [
     role: "Customer relationships",
     description:
       "Help associates manage clienteling, bridal, conversations, training, and follow-up.",
-    image: "/assets/screenshots/jewellink-app.webp",
+    image: "/assets/integrations/jewellink-product-suite.webp",
     imageAlt: "JewelLink clienteling and customer relationship walkthrough",
     width: 1800,
     height: 1200,
@@ -69,10 +69,6 @@ const products = [
     role: "Store analytics",
     description:
       "Review traffic, sales, marketing, inventory, predictive signals, diamonds, and Bill AI.",
-    image: "/assets/screenshots/countretail-app.webp",
-    imageAlt: "CountRetail retail intelligence walkthrough",
-    width: 1800,
-    height: 1200,
     detail: "9 guided modules",
     accent: "aqua",
   },
@@ -82,10 +78,6 @@ const products = [
     role: "Hiring and onboarding",
     description:
       "Recruit, assess, hire, and onboard jewelry-store teams in one hiring process.",
-    image: "/assets/screenshots/jewelhire-recruiting-pipeline.webp",
-    imageAlt: "JewelHire recruiting and onboarding walkthrough",
-    width: 1271,
-    height: 715,
     detail: "8–10 minute tour",
     accent: "gold",
   },
@@ -517,14 +509,14 @@ export default function SuiteDemoHub() {
               className={`${styles.tourCard} ${product.target === "linkd" ? styles.linkdTourCard : ""} ${styles[product.accent]} ${unlocked ? styles.tourCardUnlocked : ""}`}
             >
               <div className={styles.cardVisual}>
-                <DeviceFrame><Image
+                {product.target === "jewelhire" || product.target === "countretail" ? <DeviceFrame preview={product.target} /> : product.target === "jewellink" ? <Image src="/assets/integrations/jewellink-product-suite.webp" alt="JewelLink with fictional demo customers and staff" width={1686} height={933} unoptimized /> : <DeviceFrame><Image
                   src={product.image}
                   alt={product.imageAlt}
                   width={product.width}
                   height={product.height}
                   sizes="(max-width: 760px) 92vw, 44vw"
                   unoptimized
-                /></DeviceFrame>
+                /></DeviceFrame>}
                 <span>{product.role}</span>
               </div>
               <div className={styles.cardBody}>

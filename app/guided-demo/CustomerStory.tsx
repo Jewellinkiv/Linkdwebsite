@@ -15,10 +15,10 @@ const guideSteps = [
   {
     title: "Find the customer",
     instruction:
-      "Search Alexus Jones to open one customer record across sales, services, balances, and relationship details.",
+      "Search Emma Parker to open one customer record across sales, services, balances, and relationship details.",
   },
   {
-    title: "Open Alexus’s profile",
+    title: "Open Emma’s profile",
     instruction:
       "Choose the exact customer result and bring her store relationship into view.",
   },
@@ -30,7 +30,7 @@ const guideSteps = [
   {
     title: "Check wishlist and milestones",
     instruction:
-      "Review what Alexus likes alongside her anniversary date and preferred jewelry details.",
+      "Review what Emma likes alongside her anniversary date and preferred jewelry details.",
   },
   {
     title: "Review Linkd’s suggestion",
@@ -40,7 +40,7 @@ const guideSteps = [
   {
     title: "Create the follow-up task",
     instruction:
-      "Add the approved anniversary outreach to William’s queue with its customer context attached.",
+      "Add the approved anniversary outreach to Avery’s queue with its customer context attached.",
   },
 ];
 
@@ -105,7 +105,7 @@ export default function CustomerStory({ onComplete, onExit }: CustomerStoryProps
           <strong>{isComplete ? "Customer follow-up is ready" : currentGuide.title}</strong>
           <p>
             {isComplete
-              ? "Alexus’s profile, history, wishlist, milestone, opportunity, and assigned follow-up are connected."
+              ? "Emma’s profile, history, wishlist, milestone, opportunity, and assigned follow-up are connected."
               : currentGuide.instruction}
           </p>
         </div>
@@ -126,7 +126,7 @@ export default function CustomerStory({ onComplete, onExit }: CustomerStoryProps
               <header className={styles.customerHeader}>
                 <div>
                   <p>CUSTOMER MANAGEMENT</p>
-                  <h1>{step < 2 ? "Customers" : "Alexus Jones"}</h1>
+                  <h1>{step < 2 ? "Customers" : "Emma Parker"}</h1>
                   <span>{step < 2 ? "Search and manage every customer relationship." : `${CUSTOMER_ID} · Returning customer since 2019`}</span>
                 </div>
                 {step >= 2 ? <span className={styles.customerLoyalPill}>● LOYAL CUSTOMER</span> : null}
@@ -188,7 +188,7 @@ function CustomerDirectory({ onSearch }: { onSearch: () => void }) {
       <div className={styles.customerPanel}>
         <header><div><p>CUSTOMER SEARCH</p><h2>Find a customer</h2></div><span>Search by name, phone, email, or customer ID</span></header>
         <div className={styles.customerSearchBar}>
-          <label>Customer<input aria-label="Customer search" readOnly value="Alexus Jones" /></label>
+          <label>Customer<input aria-label="Customer search" readOnly value="Emma Parker" /></label>
           <button className={styles.guidedTarget} data-customer-guide-target="true" onClick={onSearch} type="button">⌕ Search Customers</button>
         </div>
       </div>
@@ -204,10 +204,10 @@ function CustomerDirectory({ onSearch }: { onSearch: () => void }) {
 function CustomerResults({ onOpen }: { onOpen: () => void }) {
   return (
     <section className={styles.customerPanel}>
-      <header><div><p>SEARCH RESULTS</p><h2>1 customer found</h2></div><span>Search: Alexus Jones</span></header>
+      <header><div><p>SEARCH RESULTS</p><h2>1 customer found</h2></div><span>Search: Emma Parker</span></header>
       <div className={styles.customerResultRow}>
-        <span>AJ</span>
-        <div><strong>Alexus Jones</strong><p>{CUSTOMER_ID} · (555) 013-4919 · alexus.jones@example.com</p></div>
+        <span>EP</span>
+        <div><strong>Emma Parker</strong><p>{CUSTOMER_ID} · (202) 555-0142 · emma.parker@example.com</p></div>
         <dl><div><dt>LAST VISIT</dt><dd>Aug 28, 2026</dd></div><div><dt>LIFETIME SPEND</dt><dd>$18,742.80</dd></div></dl>
         <button className={styles.guidedTarget} data-customer-guide-target="true" onClick={onOpen} type="button">Open Profile →</button>
       </div>
@@ -252,9 +252,9 @@ function CustomerHistory({ onOpenWishlist }: { onOpenWishlist: () => void }) {
       <div className={styles.customerPanel}>
         <header><div><p>CONNECTED HISTORY</p><h2>Purchases, services, and balances</h2></div><span>Newest first · All stores</span></header>
         <div className={styles.customerTimeline}>
-          <HistoryItem date="AUG 28" type="SALE" title="14K White Gold Diamond Anniversary Band" meta="S-10428 · Visa •••• 4242 · William Jones" value="$5,358.38" />
+          <HistoryItem date="AUG 28" type="SALE" title="14K White Gold Diamond Anniversary Band" meta="S-10428 · Visa •••• 4242 · Avery Brooks" value="$5,358.38" />
           <HistoryItem date="AUG 12" type="SERVICE" title="Prong inspection and cleaning" meta="R-0874 · No charge · Completed by Priya Shah" value="Closed" />
-          <HistoryItem date="MAY 03" type="SALE" title="Diamond station bracelet" meta="S-09864 · Corporate · William Jones" value="$3,280.00" />
+          <HistoryItem date="MAY 03" type="SALE" title="Diamond station bracelet" meta="S-09864 · Corporate · Avery Brooks" value="$3,280.00" />
           <HistoryItem date="FEB 14" type="PAYMENT" title="House account payment" meta="Account HA-10491 · Visa payment" value="$750.00" />
         </div>
         <div className={styles.customerBalances}><span>HOUSE ACCOUNT <strong>$0.00</strong></span><span>LAYAWAY <strong>$0.00</strong></span><span>STORE CREDIT <strong>$250.00</strong></span></div>
@@ -282,7 +282,7 @@ function CustomerWishlist({ onReviewSuggestion }: { onReviewSuggestion: () => vo
         </div>
       </div>
       <div className={styles.customerInsightBanner}>
-        <span>✦</span><p><strong>Linkd found a timely opportunity</strong>Alexus has an anniversary in 21 days and saved matching diamond studs today.</p>
+        <span>✦</span><p><strong>Linkd found a timely opportunity</strong>Emma has an anniversary in 21 days and saved matching diamond studs today.</p>
         <button className={styles.guidedTarget} data-customer-guide-target="true" onClick={onReviewSuggestion} type="button">Review Suggestion →</button>
       </div>
     </section>
@@ -296,16 +296,16 @@ function CustomerOpportunity({ onCreateTask }: { onCreateTask: () => void }) {
       <div className={styles.customerOpportunity}>
         <header><span>✦</span><div><p>LINKD FOLLOW-UP SUGGESTION</p><h2>Anniversary wishlist follow-up</h2><small>High confidence · Customer context reviewed by staff</small></div><em>HIGH VALUE</em></header>
         <div className={styles.customerEvidenceGrid}>
-          <div><span>WHY NOW</span><strong>Anniversary in 21 days</strong><p>September 18 is recorded on Alexus’s profile.</p></div>
+          <div><span>WHY NOW</span><strong>Anniversary in 21 days</strong><p>September 18 is recorded on Emma’s profile.</p></div>
           <div><span>WHAT CHANGED</span><strong>Wishlist updated today</strong><p>Diamond studs match her preferred metal and spend range.</p></div>
           <div><span>RELATIONSHIP</span><strong>$18,742.80 lifetime</strong><p>12 purchases, 3 completed services, no balance due.</p></div>
         </div>
         <div className={styles.customerDraft}>
           <div><p>PERSONALIZED OUTREACH DRAFT</p><span>Text · Staff may edit before sending</span></div>
-          <blockquote>Hi Alexus — it was wonderful helping you with your anniversary band. I noticed the white-gold diamond studs you saved and thought they could be a beautiful anniversary pairing. Would you like me to set them aside?</blockquote>
+          <blockquote>Hi Emma — it was wonderful helping you with your anniversary band. I noticed the white-gold diamond studs you saved and thought they could be a beautiful anniversary pairing. Would you like me to set them aside?</blockquote>
         </div>
         <dl className={styles.customerTaskPreview}>
-          <div><dt>Task owner</dt><dd>William Jones</dd></div>
+          <div><dt>Task owner</dt><dd>Avery Brooks</dd></div>
           <div><dt>Due</dt><dd>August 31, 2026 · 10:00 AM</dd></div>
           <div><dt>Channel</dt><dd>Text follow-up</dd></div>
           <div><dt>Linked record</dt><dd>{CUSTOMER_ID} · Wishlist item LNK-005902</dd></div>
@@ -320,17 +320,17 @@ function CustomerOpportunity({ onCreateTask }: { onCreateTask: () => void }) {
 function CustomerComplete({ onExit }: { onExit: () => void }) {
   return (
     <section className={styles.customerComplete} data-customer-complete tabIndex={-1}>
-      <header><span>✓</span><div><p>FOLLOW-UP CREATED</p><h1>Alexus’s next moment is covered.</h1><small>{TASK_ID} · Due August 31 at 10:00 AM · William Jones</small></div><strong>READY</strong></header>
+      <header><span>✓</span><div><p>FOLLOW-UP CREATED</p><h1>Emma’s next moment is covered.</h1><small>{TASK_ID} · Due August 31 at 10:00 AM · Avery Brooks</small></div><strong>READY</strong></header>
       <div className={styles.customerCompleteKpis}>
-        <div><span>CUSTOMER</span><strong>Alexus Jones</strong><small>{CUSTOMER_ID}</small></div>
+        <div><span>CUSTOMER</span><strong>Emma Parker</strong><small>{CUSTOMER_ID}</small></div>
         <div><span>OPPORTUNITY</span><strong>Anniversary</strong><small>September 18</small></div>
-        <div><span>FOLLOW-UP</span><strong>Text task</strong><small>Assigned to William</small></div>
+        <div><span>FOLLOW-UP</span><strong>Text task</strong><small>Assigned to Avery</small></div>
       </div>
       <ul>
         <li><span>✓</span><p><strong>Customer story united</strong>Sales, services, balances, preferences, wishlist, and milestones stay on {CUSTOMER_ID}.</p></li>
         <li><span>✓</span><p><strong>Opportunity explained</strong>The anniversary date, wishlist change, buying pattern, and relationship value support the suggestion.</p></li>
         <li><span>✓</span><p><strong>Follow-up task created</strong>{TASK_ID} carries the approved draft and its linked customer and wishlist records.</p></li>
-        <li><span>✓</span><p><strong>Owner queue updated</strong>William can see the due date, priority, context, and next action from the daily owner view.</p></li>
+        <li><span>✓</span><p><strong>Owner queue updated</strong>Avery can see the due date, priority, context, and next action from the daily owner view.</p></li>
       </ul>
       <button type="button" onClick={onExit}>Choose another workflow</button>
     </section>
@@ -340,8 +340,8 @@ function CustomerComplete({ onExit }: { onExit: () => void }) {
 function CustomerIdentity({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`${styles.customerIdentity} ${compact ? styles.customerIdentityCompact : ""}`}>
-      <span>AJ</span><div><h2>Alexus Jones</h2><p>{CUSTOMER_ID} · alexus.jones@example.com · (555) 013-4919</p></div>
-      <div><small>PRIMARY STORE</small><strong>Corporate</strong></div><div><small>ASSIGNED TO</small><strong>William Jones</strong></div>
+      <span>EP</span><div><h2>Emma Parker</h2><p>{CUSTOMER_ID} · emma.parker@example.com · (202) 555-0142</p></div>
+      <div><small>PRIMARY STORE</small><strong>Corporate</strong></div><div><small>ASSIGNED TO</small><strong>Avery Brooks</strong></div>
     </div>
   );
 }

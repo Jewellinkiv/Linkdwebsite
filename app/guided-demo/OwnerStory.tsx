@@ -234,7 +234,7 @@ function CloseoutReview({ onContinue }: { onContinue: () => void }) {
         </OwnerPanel>
         <OwnerPanel eyebrow="OPERATIONAL FOLLOW-THROUGH" title="Exception Follow-up Queue" description="Resolution evidence is separate from the immutable approval packet.">
           <div className={styles.ownerStatusStrip}><span>All <strong>1</strong></span><span>Open <strong>1</strong></span><span>Overdue <strong>0</strong></span></div>
-          <div className={styles.ownerException}><strong>Credit-card batch variance</strong><span>Owner: William Jones · Due 6:00 PM</span><em>OPEN</em></div>
+          <div className={styles.ownerException}><strong>Credit-card batch variance</strong><span>Owner: Avery Brooks · Due 6:00 PM</span><em>OPEN</em></div>
         </OwnerPanel>
       </div>
       <OwnerPanel eyebrow="DAILY CLOSE-OUT" title="Business Day Summary" description="Sales, tender buckets, till sessions, and drawer opens for one day.">
@@ -278,7 +278,7 @@ function SalesOverview({ onCompareStores }: { onCompareStores: () => void }) {
       <ReportFilters firstLabel="Date Range" firstValue="Today" secondLabel="Store" secondValue="All Stores" />
       <div className={styles.ownerReportMetrics}><Metric label="Revenue" value="$46,201.11" /><Metric label="Transactions" value="18" /><Metric label="Avg Ticket" value="$2,566.73" /><Metric label="Gross Margin" value="48.6%" /></div>
       <OwnerPanel eyebrow="STORE BREAKDOWN" title="Sales performance" description="Today · All Stores">
-        <OwnerTable headers={["Store", "Transactions", "Revenue", "Gross Margin", "YoY"]} rows={[["Corporate", "8", "$22,486.38", "51.2%", "+8.4%"],["Little Rock", "5", "$12,940.00", "47.9%", "+3.1%"],["West Little Rock", "3", "$7,820.00", "45.8%", "−1.2%"],["Memphis", "2", "$2,954.73", "42.6%", "+2.7%"]]} />
+        <OwnerTable headers={["Store", "Transactions", "Revenue", "Gross Margin", "YoY"]} rows={[["Corporate", "8", "$22,486.38", "51.2%", "+8.4%"],["Lakeside", "5", "$12,940.00", "47.9%", "+3.1%"],["Uptown", "3", "$7,820.00", "45.8%", "−1.2%"],["Westbridge", "2", "$2,954.73", "42.6%", "+2.7%"]]} />
       </OwnerPanel>
       <button className={`${styles.ownerNextButton} ${styles.guidedTarget}`} data-owner-guide-target="true" onClick={onCompareStores} type="button">Open Benchmarking / KPI →</button>
     </section>
@@ -291,7 +291,7 @@ function BenchmarkingReport({ onReviewServices }: { onReviewServices: () => void
       <WorkspaceHeader eyebrow="REPORTS" title="Benchmarking / KPI" description="Multi-store comparisons, rankings, variance, and KPI goal tracking." />
       <ReportFilters firstLabel="Date Range" firstValue="This Month" secondLabel="Store" secondValue="All Stores" />
       <OwnerPanel eyebrow="BENCHMARKING" title="Store ranking and goal attainment" description="Average-ticket and attach-rate comparison rows.">
-        <OwnerTable headers={["Rank", "Store", "Revenue", "Avg Ticket", "Attach Rate", "Goal"]} rows={[["1", "Corporate", "$412,680", "$2,418", "18.2%", "108%"],["2", "Little Rock", "$288,940", "$2,105", "15.8%", "101%"],["3", "West Little Rock", "$241,775", "$1,984", "13.2%", "96%"],["4", "Memphis", "$198,420", "$1,876", "12.7%", "92%"]]} />
+        <OwnerTable headers={["Rank", "Store", "Revenue", "Avg Ticket", "Attach Rate", "Goal"]} rows={[["1", "Corporate", "$412,680", "$2,418", "18.2%", "108%"],["2", "Lakeside", "$288,940", "$2,105", "15.8%", "101%"],["3", "Uptown", "$241,775", "$1,984", "13.2%", "96%"],["4", "Westbridge", "$198,420", "$1,876", "12.7%", "92%"]]} />
       </OwnerPanel>
       <button className={`${styles.ownerNextButton} ${styles.guidedTarget}`} data-owner-guide-target="true" onClick={onReviewServices} type="button">Open Service Workload →</button>
     </section>
@@ -305,7 +305,7 @@ function ServiceWorkload({ onReviewInventory }: { onReviewInventory: () => void 
       <ReportFilters firstLabel="Date Range" firstValue="This Month" secondLabel="Store" secondValue="All Stores" />
       <div className={styles.ownerReportMetrics}><Metric label="Active Repairs" value="14" /><Metric label="Amount Due" value="$7,840.00" /><Metric label="Pickup Ready" value="3" /><Metric label="Parts / Vendor Wait" value="4" /></div>
       <OwnerPanel eyebrow="REPAIR WORKLOAD" title="Active service jobs" description="All Stores · Sample data">
-        <OwnerTable headers={["Service", "Customer", "Status", "Due", "Amount Due", "Repair SKU"]} rows={[["R-0317", "Maya Thompson", "Ready for pickup", "Aug 28", "$185.00", "RPR-PRONG-01"],["R-0874", "Alexus Jones", "Completed", "Aug 28", "$0.00", "RPR-INSP-01"],["R-0931", "Daniel Brooks", "Vendor wait", "Sep 2", "$640.00", "RPR-WATCH-04"],["R-0940", "Laura Chen", "Parts wait", "Sep 4", "$285.00", "RPR-CHAIN-02"]]} />
+        <OwnerTable headers={["Service", "Customer", "Status", "Due", "Amount Due", "Repair SKU"]} rows={[["R-0317", "Maya Thompson", "Ready for pickup", "Aug 28", "$185.00", "RPR-PRONG-01"],["R-0874", "Emma Parker", "Completed", "Aug 28", "$0.00", "RPR-INSP-01"],["R-0931", "Daniel Brooks", "Vendor wait", "Sep 2", "$640.00", "RPR-WATCH-04"],["R-0940", "Laura Chen", "Parts wait", "Sep 4", "$285.00", "RPR-CHAIN-02"]]} />
       </OwnerPanel>
       <button className={`${styles.ownerNextButton} ${styles.guidedTarget}`} data-owner-guide-target="true" onClick={onReviewInventory} type="button">Open Inventory Reporting →</button>
     </section>
@@ -319,7 +319,7 @@ function InventoryReporting({ onFinish }: { onFinish: () => void }) {
       <ReportFilters firstLabel="Aging Reference" firstValue="This Month" secondLabel="Store" secondValue="All Stores" />
       <div className={styles.ownerReportMetrics}><Metric label="Stock Value" value="$8.42M" /><Metric label="Units" value="3,284" /><Metric label="Aged Value" value="$1.16M" /><Metric label="GMROI" value="1.84" /></div>
       <OwnerPanel eyebrow="AGED INVENTORY" title="Aging by store, category, and location" description="Current balance and aging reference with value, units, and GMROI.">
-        <OwnerTable headers={["Store", "Category", "Location", "Units", "Stock Value", "Aged Units", "Aged Value", "GMROI"]} rows={[["Corporate", "Bridal", "Bridal Case 3", "126", "$842,400", "9", "$114,950", "2.14"],["Little Rock", "Fashion", "Fashion Case 2", "184", "$621,880", "22", "$96,440", "1.62"],["West Little Rock", "Watches", "Watch Wall", "48", "$714,200", "8", "$132,800", "1.41"],["Memphis", "Diamond", "Diamond Vault", "67", "$1,224,500", "4", "$88,250", "2.36"]]} />
+        <OwnerTable headers={["Store", "Category", "Location", "Units", "Stock Value", "Aged Units", "Aged Value", "GMROI"]} rows={[["Corporate", "Bridal", "Bridal Case 3", "126", "$842,400", "9", "$114,950", "2.14"],["Lakeside", "Fashion", "Fashion Case 2", "184", "$621,880", "22", "$96,440", "1.62"],["Uptown", "Watches", "Watch Wall", "48", "$714,200", "8", "$132,800", "1.41"],["Westbridge", "Diamond", "Diamond Vault", "67", "$1,224,500", "4", "$88,250", "2.36"]]} />
       </OwnerPanel>
       <button className={`${styles.ownerNextButton} ${styles.guidedTarget}`} data-owner-guide-target="true" onClick={onFinish} type="button">Complete Owner Review →</button>
     </section>

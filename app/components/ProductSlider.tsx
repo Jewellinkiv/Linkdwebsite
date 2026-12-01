@@ -1,5 +1,6 @@
 "use client";
 
+import UsaDevelopmentBadge from "./UsaDevelopmentBadge";
 import { OfferPrice } from "./BetaOffer";
 import Image from "next/image";
 import DeviceFrame from "./DeviceFrame";
@@ -128,6 +129,7 @@ export default function ProductSlider({ slides, variant = "product" }: { slides:
         </div>
       ))}
       </div>
+      <UsaDevelopmentBadge className="hero-usa-badge" />
       <div className="carousel-dock"><button className="carousel-step" type="button" onClick={() => select(active - 1)} aria-label="Previous feature">Previous</button>{tabs}<button className="carousel-step" type="button" onClick={() => select(active + 1)} aria-label="Next feature">Next</button></div>
       <p className="sr-only" aria-live="polite">{active + 1} of {slides.length}: {slide.label}</p>
     </section>
