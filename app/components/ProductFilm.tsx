@@ -48,15 +48,15 @@ export default function ProductFilm() {
     </div>
     <div className={styles.frame}>
       <video ref={videoRef} width={1920} height={1080} playsInline muted={muted} loop controls preload="none"
-        poster="/assets/video/linkd-trailer-v3-poster.webp" aria-label="Linkd product tour" aria-describedby="film-description"
+        poster="/assets/video/linkd-trailer-v4-private-poster.webp" aria-label="Linkd product tour" aria-describedby="film-description"
         onPlay={() => { pausedByViewer.current = false; }}
         onPause={() => {
           if (visible.current && !document.hidden && !reducedMotion.current) pausedByViewer.current = true;
         }}
         onVolumeChange={() => setMuted(videoRef.current?.muted ?? true)}>
-        <source src="/assets/video/linkd-trailer-v3-1280.mp4" type="video/mp4" media="(max-width: 767px)" />
-        <source src="/assets/video/linkd-trailer-v3-1920.mp4" type="video/mp4" />
-        <a href="/assets/video/linkd-trailer-v3-1920.mp4">Watch the Linkd product tour</a>
+        <source src="/assets/video/linkd-trailer-v4-private-1280.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/assets/video/linkd-trailer-v4-private-1920.mp4" type="video/mp4" />
+        <a href="/assets/video/linkd-trailer-v4-private-1920.mp4">Watch the Linkd product tour</a>
       </video>
     </div>
 
