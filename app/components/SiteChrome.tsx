@@ -9,7 +9,7 @@ type SiteHeaderProps = { current?: string; demoHref?: string };
 const primaryLinks = [
   { href: "/#feature-jewelry-pos", label: "Explore Linkd", key: "platform" },
   { href: "/#pricing", label: "Pricing", key: "pricing" },
-  { href: "/#migration", label: "Switch to Linkd", key: "migration" },
+  { href: "/#integrations", label: "Integrations", key: "integrations" },
 ] as const;
 
 function scrollCurrentPageHash(event: ReactMouseEvent<HTMLAnchorElement>, href: string, pathname: string) {
@@ -73,10 +73,10 @@ export function SiteFooter({ demoHref = "/#early-access" }: { demoHref?: string 
           <Link href="/login">Sign in</Link>
           <FeatureLink href="/#feature-jewelry-pos">Security</FeatureLink>
           <Link
-            href="/#migration"
-            onClick={(event) => scrollCurrentPageHash(event, "/#migration", pathname)}
+            href="/#faq"
+            onClick={(event) => scrollCurrentPageHash(event, "/#faq", pathname)}
           >
-            Migration
+            FAQs
           </Link>
           <Link
             href="/#early-access"

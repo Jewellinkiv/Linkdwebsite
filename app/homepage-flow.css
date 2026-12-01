@@ -1,0 +1,89 @@
+/* Homepage consolidation from Jam 9542f36c. */
+.linkd-home .integration-banner {
+  padding: 22px max(6vw, 24px) 26px;
+  background: #f7faff;
+  border-bottom: 1px solid #d7e2f1;
+}
+.linkd-home .integration-banner > .eyebrow {
+  margin: 0 0 14px;
+  color: #496185;
+  font-size: .6875rem;
+  letter-spacing: .14em;
+  text-align: center;
+}
+.integration-strip { max-width: 1320px; margin-inline: auto; overflow-x: auto; }
+.integration-strip:focus-visible { outline: 2px solid #285bb9; outline-offset: 5px; }
+.integration-banner .integration-brands {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 18px 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.integration-banner .integration-brands li { gap: 5px; }
+.integration-banner .integration-brands img { width: 94px; height: 28px; }
+.integration-banner .integration-brands svg { width: 28px; height: 28px; }
+.integration-banner .integration-brands span { font-size: .6875rem; line-height: 1.3; }
+.integration-banner .integration-brands small { font-size: .625rem; margin-top: 0; }
+.integration-big { display: grid; place-items: center; height: 28px; font-family: var(--font-integration-inter), Arial, sans-serif; font-size: 25px; letter-spacing: -.06em; font-weight: 850; color: #203b65; }
+
+.linkd-home :is(.connected-section, .service-story) { padding-block: 46px; }
+.linkd-home :is(.connected-section, .service-story) > .section-copy { margin-bottom: 24px; }
+.linkd-home .service-story > .section-copy h2 { margin-bottom: 12px; }
+.linkd-home .service-story > .section-copy > p:last-child { margin-bottom: 0; }
+
+.linkd-home .combined-trial-section {
+  align-items: center;
+  padding: 56px max(6vw, 24px);
+  gap: clamp(28px, 5vw, 80px);
+  background: radial-gradient(ellipse at top right, #28548b, transparent 65%), #10233f;
+}
+.linkd-home .combined-trial-section .section-copy { max-width: 560px; }
+.linkd-home .combined-trial-section .section-copy .eyebrow { color: #e6c38d; margin-bottom: 14px; }
+.linkd-home .combined-trial-section h2 { color: #fff; margin: 0 0 20px; }
+.linkd-home .combined-trial-section .section-copy > p:not(.eyebrow) { color: #dce7f8; font-size: 1.05rem; line-height: 1.65; }
+.combined-trial-links { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 26px; }
+.linkd-home .combined-trial-links .button { color: #fff; background: #ffffff0a; border-color: #829abf; }
+.linkd-home .combined-trial-links .button:hover { background: #ffffff18; }
+.linkd-home .combined-trial-links .experience-tour-link { color: #dce7f8; font-size: .875rem; text-decoration: underline; text-underline-offset: 4px; }
+.combined-trial-section .trial-pricing-card { padding: 28px; }
+.combined-trial-section .trial-pricing-card .price-figure { margin: 14px 0; }
+.combined-trial-section .trial-pricing-card .included-list { padding-block: 16px; margin-block: 18px; line-height: 1.7; }
+.combined-trial-section .trial-pricing-card .location-calculator { margin-block: 18px; }
+.combined-trial-section .trial-pricing-card .pricing-fine { margin: 14px 0 0; }
+
+.linkd-home .family-section { padding-block: 46px 30px; }
+.linkd-home .family-section .integration-stories { margin-top: 0; }
+.linkd-home .family-section .integration-subscriptions { margin: 20px 0 0; }
+
+.linkd-home .compact-home-faq { padding: 44px max(6vw, 24px); gap: 0; }
+.linkd-home .compact-home-faq .section-copy { margin: 0 auto 24px; text-align: center; }
+.linkd-home .compact-home-faq h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); margin: 0; }
+.faq-accordion { max-width: 960px; margin-inline: auto; border-top: 1px solid #cbd8e9; }
+.faq-item { border-bottom: 1px solid #cbd8e9; }
+.faq-item summary { position: relative; list-style: none; padding: 19px 38px 19px 0; font-size: 1rem; font-weight: 650; line-height: 1.45; color: #172e50; cursor: pointer; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: 7px; top: 16px; font-size: 24px; font-weight: 400; color: #315c97; }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item summary:focus-visible { outline: 2px solid #285bb9; outline-offset: 3px; }
+.faq-item p { max-width: 830px; margin: 0; padding: 0 28px 21px 0; color: #50627c; font-size: .9375rem; line-height: 1.7; }
+.premier-page :is(#integrations, #faq, #ecosystem) { scroll-margin-top: 155px; }
+
+@media (max-width: 900px) {
+  .integration-banner .integration-brands { grid-template-rows: repeat(2, auto); grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 100px; gap: 14px 18px; width: max-content; padding-bottom: 8px; }
+  .linkd-home .combined-trial-section { padding-block: 40px; }
+  .combined-trial-links { gap: 14px; margin-top: 20px; }
+  .linkd-home .family-section { padding-block: 32px 24px; }
+}
+@media (max-width: 600px) {
+  .linkd-home .integration-banner { padding: 18px 22px; }
+  .linkd-home :is(.connected-section, .service-story) { padding-block: 36px; }
+  .linkd-home :is(.connected-section, .service-story) > .section-copy h2 { font-size: 1.9rem; margin-bottom: 14px; }
+  .linkd-home :is(.connected-section, .service-story) > .section-copy > p:not(.eyebrow) { font-size: 1rem; line-height: 1.6; }
+  .linkd-home .combined-trial-section { padding: 36px 22px; gap: 26px; }
+  .linkd-home .combined-trial-section h2 { font-size: 2rem; margin-bottom: 16px; }
+  .linkd-home .combined-trial-section .section-copy > p:not(.eyebrow) { font-size: 1rem; }
+  .combined-trial-section .trial-pricing-card { padding: 24px 20px; }
+  .linkd-home .compact-home-faq { padding: 36px 22px; }
+  .premier-page :is(#integrations, #faq, #ecosystem) { scroll-margin-top: 210px; }
+}

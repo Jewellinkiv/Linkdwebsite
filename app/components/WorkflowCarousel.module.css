@@ -8,7 +8,7 @@
 .current{visibility:visible;pointer-events:auto}
 .kicker{display:block;font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#3766ab;margin-bottom:17px}
 .copy h3{font-size:clamp(1.75rem,2.3vw,2.7rem);line-height:1.13;letter-spacing:-.045em;font-weight:650;margin:0 0 22px;color:#152d50}
-.copy p{font-size:1rem;line-height:1.8;color:#5c6f89;margin:0 0 28px}
+.copy p{font-size:1rem;line-height:1.65;color:#5c6f89;margin:0 0 20px}
 .note{font-size:11px;color:#8190a5}
 .controls{grid-column:1;grid-row:2;display:flex;align-items:center;justify-content:center;gap:16px;margin:0}
 .controls button{font:inherit;cursor:pointer;color:#234b84;background:white;border:1px solid #ccd9ec;border-radius:30px;min-height:44px;padding:11px 18px;display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:600}

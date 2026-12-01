@@ -10,6 +10,7 @@ import "./product-slider.css";
 import "./device-frames.css";
 import "./design-refinement.css";
 import "./mobile-review.css";
+import "./homepage-flow.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

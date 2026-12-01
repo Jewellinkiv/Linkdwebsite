@@ -35,17 +35,9 @@ const productScenes: WorkflowScene[] = [
   {label:"Analytics & reporting",title:"Turn the day’s activity into a clearer view.",copy:"Bring sales, inventory, service, and customer reporting together. Give managers the context to plan the next day and follow the store’s performance.",image:"/assets/screenshots/linkd-reporting.webp"},
 ];
 const serviceScenes: WorkflowScene[] = [
-  {label:"Service intake",title:"Start with the piece. Capture every detail.",copy:"Record the customer’s item, condition, requested work, estimate, and promise date. Keep approvals and update preferences with the job from the start.",preview:"service-intake"},
-  {label:"Service bench",title:"Keep the bench and the showroom in sync.",copy:"Follow repairs, custom work, appraisals, and watch services with clear owners, statuses, and due dates. Give the whole team the same view of the work.",preview:"repairs"},
-  {label:"Ready for pickup",title:"Finish with a thoughtful handoff.",copy:"Review completed work, quality checks, customer notifications, and the remaining balance. Keep the full service history with the customer after pickup.",preview:"service-pickup"},
-];
-
-const specialtyChips = [
-  "Luxury Jewelry",
-  "Multi-Location",
-  "Bridal",
-  "Estate & Custom",
-  "Repairs",
+  {label:"Service intake",title:"Capture every detail.",copy:"Keep item photos, requested work, estimates, and promise dates together from the start.",preview:"service-intake"},
+  {label:"Service bench",title:"Keep the bench in sync.",copy:"Follow repairs, custom work, and watch services with clear owners, statuses, and due dates.",preview:"repairs"},
+  {label:"Ready for pickup",title:"Make the handoff personal.",copy:"Bring quality checks, customer updates, and the remaining balance together for pickup.",preview:"service-pickup"},
 ];
 
 const advertisingVisuals = [
@@ -330,6 +322,13 @@ export default function Home() {
 
       <ProductFilm />
 
+      <section className="integration-banner" id="integrations" aria-label="Linkd integrations">
+        <p className="eyebrow">Integrations</p>
+        <div className="integration-strip" role="region" aria-label="Browse integration brands" tabIndex={0}>
+          <IntegrationBrands />
+        </div>
+      </section>
+
       <CustomerJourney />
 
       <section className="section-white connected-section" id="product" aria-labelledby="connected-title">
@@ -344,50 +343,26 @@ export default function Home() {
       <section id="services" className="section-white service-story" aria-labelledby="service-story-title">
         <div className="section-copy">
           <p className="eyebrow">Repairs & service intake</p>
-          <h2 id="service-story-title">Care for every piece.<br />Stay connected at every step.</h2>
-          <p>From the first intake photo to the final pickup, bring your customer, counter, and bench together.</p>
+          <h2 id="service-story-title">Care for every piece.</h2>
+          <p>Intake, bench work, and pickup—one connected service history.</p>
         </div>
         <WorkflowCarousel id="service" label="service workflow" scenes={serviceScenes} />
       </section>
 
-      <section className="guided-demo-band" aria-labelledby="guided-demo-title">
-        <div className="guided-demo-band-copy">
+      <section className="trial-pricing-section combined-trial-section" id="pricing" aria-labelledby="pricing-title">
+        <div className="section-copy">
           <p className="eyebrow">See Linkd in action</p>
-          <h2 id="guided-demo-title">Experience a luxury system built around best practices.</h2>
-          <p>
-            Explore Linkd with your team, your information, and the way your store works.
-            Book a personal walkthrough, or start testing the system with a free three-day beta trial.
-          </p>
-          <div className="experience-actions"><Link className="button button-primary" href="/start">Join the beta · 3 days free</Link><Link className="button button-secondary" href="/#early-access">Book a demo walkthrough</Link></div>
-          <Link className="experience-tour-link" href="/suite-demo">Explore Linkd with sample data →</Link>
-          <small>Credit card required. We can guide you through bringing your data into Linkd.</small>
-        </div>
-        <div className="guided-demo-band-console" aria-label="Available guided product tours">
-          <header>
-            <span>EXPLORE LINKD</span>
-            <strong>Best practices. Built into the day.</strong>
-          </header>
-          <div className="guided-demo-band-grid">
-            <span><b>POS</b> Sales + payment processing</span>
-            <span><b>CRM</b> Relationships + clienteling</span>
-            <span><b>SVC</b> Repairs + custom work</span>
-            <span><b>INV</b> Serialized inventory</span>
+          <h2 id="pricing-title">Experience Linkd.<br />In your store.</h2>
+          <p>Bring your team, your information, and your daily workflows together. Try Linkd free for three days, then continue for <OfferPrice /> per month per location.</p>
+          <div className="combined-trial-links">
+            <Link className="button button-secondary" href="/#early-access">Book a personal walkthrough</Link>
+            <Link className="experience-tour-link" href="/suite-demo">Explore Linkd with sample data →</Link>
           </div>
-          <footer><i /> Built for luxury jewelry retail from open to close</footer>
         </div>
+        <PricingCard />
       </section>
 
-      <section className="section-light family-section" id="ecosystem">
-        <div className="section-copy">
-          <p className="eyebrow">The JewelLink System</p>
-          <h2>Connect the tools your jewelry store uses.</h2>
-          <p>
-            JewelLink supports customer relationships, CountRetail adds store
-            intelligence, and JewelHire helps build the team. Each works on its
-            own or together as the JewelLink System. Linkd remains your separate
-            POS and ERP, with optional connections when they help.
-          </p>
-        </div>
+      <section className="section-light family-section" id="ecosystem" aria-label="CountRetail, JewelLink, and JewelHire">
         <div className="integration-stories">
           <article className="integration-story countretail-story">
             <div className="integration-story-copy"><p className="eyebrow">Linkd + CountRetail</p><Image className="integration-brand-logo" src="/assets/integrations/countretail-logo.png" alt="CountRetail AI" width={3538} height={504} unoptimized /><h3>Connect the sale to the story of your store.</h3><p>Linkd brings the transaction and inventory context. CountRetail adds traffic, marketing attribution, and sales-floor analytics—so you can connect what happened at the counter with what brought customers in.</p><ul><li>Store traffic</li><li>Marketing attribution</li><li>Inventory insights</li></ul><a className="button button-secondary" href="https://www.countretail.com/" target="_blank" rel="noreferrer">Explore CountRetail ↗</a></div>
@@ -403,68 +378,18 @@ export default function Home() {
           </article>
         </div>
         <p className="integration-subscriptions">JewelLink, CountRetail, and JewelHire are optional integrations with separate subscriptions.</p>
-        <IntegrationBrands />
-        <div className="section-actions">
-          <Link className="button button-secondary" href="/#ecosystem">
-            Explore the JewelLink System
-          </Link>
-        </div>
       </section>
 
-      <section className="section-light trial-pricing-section" id="pricing" aria-labelledby="pricing-title">
+      <section className="section-white faq-section compact-home-faq" id="faq" aria-labelledby="faq-title">
         <div className="section-copy">
-          <p className="eyebrow">Simple pricing for jewelry stores</p>
-          <h2 id="pricing-title">Try Linkd in your store’s rhythm.</h2>
-          <p>Start with a three-day demo account. Explore your counter, customer, service, and inventory workflows, then continue automatically for <OfferPrice /> per month per location.</p>
-          <div className="trial-steps">
-            <p><strong>Create your demo account</strong><span>Choose your locations and add a card securely through Stripe.</span></p>
-            <p><strong>Explore for three days</strong><span>Get to know the workflows your jewelry team uses every day.</span></p>
-            <p><strong>Continue automatically</strong><span>Your subscription starts automatically after three days. Cancel anytime in Manage billing.</span></p>
-          </div>
-          <Link className="trial-text-link" href="/#early-access">Prefer a personal walkthrough? Book a demo</Link>
+          <h2 id="faq-title">Frequently asked questions.</h2>
         </div>
-        <PricingCard />
-      </section>
-
-      <section className="section-white migration-section" id="migration" aria-labelledby="migration-title">
-        <div className="migration-intro">
-          <p className="eyebrow">Moving to Linkd</p>
-          <h2 id="migration-title">A guided move from your current system.</h2>
-          <p>
-            We review your current workflows and data, map the records your
-            store needs, validate them with your team, and support the first
-            live sale. Timing and scope depend on the source system and data.
-          </p>
-        </div>
-        <ol className="migration-steps">
-          <li><span>01</span><strong>Discover</strong><p>Review your current system, workflows, and data.</p></li>
-          <li><span>02</span><strong>Prepare</strong><p>Map and clean the records your store depends on.</p></li>
-          <li><span>03</span><strong>Validate</strong><p>Confirm data and workflows with your team.</p></li>
-          <li><span>04</span><strong>Launch</strong><p>Go live with guided onboarding and real support.</p></li>
-        </ol>
-      </section>
-
-      <section className="dark-band" aria-labelledby="specialty-title">
-        <p className="eyebrow">Built for luxury jewelry retail</p>
-        <h2 id="specialty-title">Built for the way luxury jewelry actually moves.</h2>
-        <div className="dark-band-chips" aria-label="Store types">
-          {specialtyChips.map((chip) => (
-            <span key={chip}>{chip}</span>
-          ))}
-        </div>
-      </section>
-
-      <section className="section-white faq-section">
-        <div className="section-copy">
-          <p className="eyebrow">Quick answers</p>
-          <h2>The essentials.</h2>
-        </div>
-        <div className="faq-grid">
+        <div className="faq-accordion">
           {faqItems.map((item) => (
-            <article className="faq-card" key={item.question}>
-              <h3>{item.question}</h3>
+            <details className="faq-item" key={item.question} id={item.question === "How quickly can we move to Linkd?" ? "migration" : undefined}>
+              <summary>{item.question}</summary>
               <p>{item.answer}</p>
-            </article>
+            </details>
           ))}
         </div>
       </section>
