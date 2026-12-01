@@ -150,7 +150,7 @@ test("keeps utility pages out of the ranked SEO surface", async () => {
 
   const html = await response.text();
   const sitemap = await readFile(
-    new URL("../public/sitemap.xml", import.meta.url),
+    new URL("../content/site-sitemap.xml", import.meta.url),
     "utf8",
   );
 
@@ -169,7 +169,7 @@ test("server-renders the guided Linkd workflow chooser", async () => {
     "utf8",
   );
   const sitemap = await readFile(
-    new URL("../public/sitemap.xml", import.meta.url),
+    new URL("../content/site-sitemap.xml", import.meta.url),
     "utf8",
   );
 
@@ -220,7 +220,7 @@ test("server-renders one access gate for Linkd and JewelLink System tours", asyn
   assert.equal(response.status, 200);
   const html = await response.text();
   const sitemap = await readFile(
-    new URL("../public/sitemap.xml", import.meta.url),
+    new URL("../content/site-sitemap.xml", import.meta.url),
     "utf8",
   );
   const source = await readFile(
@@ -1034,7 +1034,7 @@ test("keeps deployable metadata branded and search-current", async () => {
     "utf8",
   );
   const sitemap = await readFile(
-    new URL("../public/sitemap.xml", import.meta.url),
+    new URL("../content/site-sitemap.xml", import.meta.url),
     "utf8",
   );
   const robots = await readFile(

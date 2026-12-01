@@ -1,3 +1,4 @@
+import LatestArticles from "./components/LatestArticles";
 import { OfferPrice } from "./components/BetaOffer";
 import UsaDevelopmentBadge from "./components/UsaDevelopmentBadge";
 import DeviceFrame from "./components/DeviceFrame";
@@ -391,6 +392,7 @@ export default function Home() {
         <p className="integration-subscriptions">JewelLink, CountRetail, and JewelHire are optional integrations with separate subscriptions.</p>
       </section>
 
+      <LatestArticles />
       <section className="section-white faq-section compact-home-faq" id="faq" aria-labelledby="faq-title">
         <div className="section-copy">
           <h2 id="faq-title">Frequently asked questions.</h2>

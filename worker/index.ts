@@ -41,7 +41,15 @@ const worker = {
       }, allowedWidths);
     }
 
-    return handler.fetch(request, env, ctx);
+    const response = await handler.fetch(request, env, ctx);
+    // Scheduled content must be evaluated at request time, including RSC navigation
+    // and pre-release 404 responses. No CDN/browser cache can delay a release.
+    if (url.pathname === "/" || url.pathname === "/blog" || url.pathname.startsWith("/blog/") || url.pathname === "/sitemap.xml") {
+      const headers = new Headers(response.headers);
+      headers.set("Cache-Control", "no-store");
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+    }
+    return response;
   },
 };
 

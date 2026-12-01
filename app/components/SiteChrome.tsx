@@ -10,6 +10,7 @@ const primaryLinks = [
   { href: "/#feature-jewelry-pos", label: "Explore Linkd", key: "platform" },
   { href: "/#pricing", label: "Pricing", key: "pricing" },
   { href: "/#integrations", label: "Integrations", key: "integrations" },
+  { href: "/blog", label: "Journal", key: "blog" },
 ] as const;
 
 function scrollCurrentPageHash(event: ReactMouseEvent<HTMLAnchorElement>, href: string, pathname: string) {
@@ -69,6 +70,7 @@ export function SiteFooter({ demoHref = "/#early-access" }: { demoHref?: string 
           <FeatureLink href="/#feature-jewelry-pos">POS + ERP</FeatureLink>
           <FeatureLink href="/#ecosystem">Integrations</FeatureLink>
           <Link href="/#pricing">Pricing</Link>
+          <Link href="/blog">Blog & guides</Link>
           <Link href="/start">Start free trial</Link>
           <Link href="/login">Sign in</Link>
           <FeatureLink href="/legal#security">Security</FeatureLink>

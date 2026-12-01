@@ -12,11 +12,14 @@
     "generate:og": "node scripts/generate-og.mjs",
     "generate:marketing-frames": "node scripts/generate-marketing-frames.mjs",
     "optimize:assets": "node scripts/optimize-assets.mjs",
-    "test": "npm run build && node --test tests/rendered-html.test.mjs && npm run test:trial",
+    "test": "npm run build:pages && node --test tests/rendered-html.test.mjs tests/blog.test.mjs && npm run test:trial",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "test:trial": "node --experimental-strip-types --test tests/trial-gateway.test.ts tests/signup-checkout.test.ts",
     "build:pages": "npm run build && node scripts/package-pages.mjs",
-    "deploy:pages": "cd deployment && wrangler pages deploy --project-name linkd-website --branch main"
+    "deploy:pages": "cd deployment && wrangler pages deploy --project-name linkd-website --branch main",
+    "blog:calendar": "node scripts/blog-calendar.mjs",
+    "blog:images": "node scripts/generate-blog-images.mjs",
+    "test:blog": "node --test tests/blog.test.mjs"
   },
   "dependencies": {
     "next": "16.2.6",
