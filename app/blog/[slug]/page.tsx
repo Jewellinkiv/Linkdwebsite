@@ -7,6 +7,7 @@ import { getArticle, getArticles, dateLabel, readingMinutes, articleImage, safeJ
 import ArticleContent, { sectionId } from "../ArticleContent";
 import BlogCards from "../BlogCards";
 import styles from "../blog.module.css";
+import ConnectedJournals from "../ConnectedJournals";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
@@ -35,6 +36,7 @@ export default async function ArticlePage({ params }: Props) {
     <div className={styles.wrap}><figure className={styles.articleVisual}><DeviceFrame preview={article.preview} /><figcaption>Product illustration with fictional demo data. Guides describe workflows; configuration and availability depend on your setup.</figcaption></figure>
       <div className={styles.articleLayout}><aside className={styles.contents} aria-label="In this article"><strong>In this guide</strong>{headings.map(title => <a key={title} href={`#${sectionId(title)}`}>{title}</a>)}<a href="/suite-demo" className={styles.readButton}>Explore the system</a></aside><article className={styles.prose}><ArticleContent body={article.body} /><footer className={styles.author} id="about-the-author"><strong>{article.author}</strong><p>Product and workflow guides from the team behind Linkd. Examples use fictional stores and customers. Features are described in the context of a configured store workflow.</p><a href="/blog">Explore the journal</a></footer></article></div>
       {related.length > 0 && <section className={styles.related}><h2>Keep exploring</h2><BlogCards articles={related} /></section>}
+      <ConnectedJournals />
       <section className={styles.cta}><div><span className={styles.eyebrow}>PUT THE IDEAS INTO PRACTICE</span><h2>See a connected store in action.</h2><p>Explore Linkd with fictional sample data and follow a complete customer visit.</p></div><a href="/suite-demo" className={styles.readButton}>Take the guided demo</a></section>
     </div>
   </main><SiteFooter /></div>;

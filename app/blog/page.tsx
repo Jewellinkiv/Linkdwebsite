@@ -4,6 +4,7 @@ import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import DeviceFrame from "../components/DeviceFrame";
 import { getArticles, dateLabel, readingMinutes } from "../lib/blog";
 import BlogCards from "./BlogCards";
+import ConnectedJournals from "./ConnectedJournals";
 import styles from "./blog.module.css";
 
 export const dynamic = "force-dynamic";
@@ -45,6 +46,7 @@ export default async function Blog({ searchParams }: { searchParams: Promise<{ c
       {featured && page === 1 && <article className={styles.featured}><div className={styles.featureCopy}><span className={styles.category}>{featured.category} · Featured guide</span><h2><a href={`/blog/${featured.slug}`}>{featured.title}</a></h2><p>{featured.description}</p><div className={styles.meta}><time dateTime={featured.publishAt}>{dateLabel(featured.publishAt)}</time><span>{readingMinutes(featured.body)} min read</span></div><a className={styles.readButton} href={`/blog/${featured.slug}`}>Read the guide</a></div><div className={styles.featureVisual}><DeviceFrame preview={featured.preview} /><span>Linkd product illustration · Fictional demo data</span></div></article>}
       {(list.length > 0 || !featured) && <section className={styles.list} aria-labelledby="articles-title"><h2 id="articles-title">{q ? `Results for “${q}”` : category || "More from the journal"}</h2>{list.length ? <BlogCards articles={list.slice((page - 1) * 9, page * 9)} /> : <p>No articles match this search. <a href="/blog">View all articles</a>.</p>}{pages > 1 && <nav className={styles.pagination} aria-label="Article pages">{page > 1 && <a href={href({ page: String(page - 1) })}>Previous page</a>}<span>Page {page} of {pages}</span>{page < pages && <a href={href({ page: String(page + 1) })}>Next page</a>}</nav>}</section>}
       <section className={styles.editorialNote} id="editorial-team"><div><span className={styles.eyebrow}>WRITTEN FOR THE WORK YOU DO</span><h2>Better questions.<br />Clearer next steps.</h2></div><div><p>Explore jewelry-specific workflows with the Linkd Editorial Team. Our guides connect product features with practical store routines, using fictional examples rather than customer records.</p><p>New guides every Tuesday and Thursday. <a href="/blog/feed.xml">Follow the RSS feed</a>.</p></div></section>
+      <ConnectedJournals />
     </div>
   </main><SiteFooter /></div>;
 }
