@@ -17,3 +17,9 @@ The USA badge is a shared component placed outside the top slider's individual p
 Validation: 32 rendered/API checks, scoped ESLint, whitespace check, source-name search, OCR of screenshot/demo/integration assets, desktop framing checks, and 390px overflow plus all-four-slide badge checks. OCR is a discovery aid; it is not proof that every video frame or archived unused asset is free of identifying text.
 
 Trailer follow-up validation: full decoding of both 32-second encodes; original audio stream SHA-256 matches both outputs; OCR at quarter-second intervals (129 samples) found no matches for the discovered identity terms; inspected scene contact sheet and full-resolution repair frame. Both media paths and the poster are versioned to avoid reuse of the earlier cached assets. This is a visual anonymization pass, not an audio-content audit.
+
+## Fictional-label trailer revision
+
+The owner subsequently requested clean fictional labels instead of blur blocks. Version 5 starts from the selected original v3 master, retaining its authored demo customers (for example, Avery Collins, Jordan Hayes, Morgan Reed), example.com email addresses, and 555-01xx telephone numbers. Remaining real retailer/staff references are replaced with Hawthorne Jewelers, Downtown, Avery Brooks, and a fictional estimate address. Text overlays follow the moving interface with feature-based affine tracking, preserve dialog dimming, and avoid covering unrelated UI. This supersedes the blurred version 4 encodes and poster; the original download is preserved.
+
+Version 5 validation: full 960-frame decode of both encodes; audio stream hash matches the original master; quarter-second OCR (129 samples) found zero matches for the original retailer/staff/address identifiers and 255 recognitions of the replacement store/staff/location labels; inspected reference and transition frames. Cloudflare Pages build, scoped ESLint, and 32 rendered/API tests passed.
