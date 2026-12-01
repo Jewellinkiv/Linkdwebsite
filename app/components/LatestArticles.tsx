@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Document navigation refreshes scheduled content and resets article reading position. */
 import { getArticles } from "../lib/blog";
 import BlogCards from "../blog/BlogCards";
 import styles from "../blog/blog.module.css";

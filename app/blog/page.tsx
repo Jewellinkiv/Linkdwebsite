@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Document navigation refreshes scheduled content and resets article reading position. */
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import DeviceFrame from "../components/DeviceFrame";
