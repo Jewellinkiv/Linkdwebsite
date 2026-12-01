@@ -42,7 +42,7 @@ export function SiteHeader({ current, demoHref = "/suite-demo" }: SiteHeaderProp
   </header></div>;
 }
 
-export function SiteFooter({ demoHref = "/#early-access" }: { demoHref?: string } = {}) {
+export function SiteFooter({ demoHref = "/schedule-demo" }: { demoHref?: string } = {}) {
   const pathname = usePathname();
 
   return (
@@ -81,8 +81,7 @@ export function SiteFooter({ demoHref = "/#early-access" }: { demoHref?: string 
             FAQs
           </Link>
           <Link
-            href="/#early-access"
-            onClick={(event) => scrollCurrentPageHash(event, "/#early-access", pathname)}
+            href="/schedule-demo"
           >
             Book a Demo
           </Link>

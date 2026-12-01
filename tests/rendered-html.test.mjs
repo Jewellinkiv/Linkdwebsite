@@ -1209,3 +1209,43 @@ test("public previews use fictional identities and the hero badge is shared acro
   assert.equal((hero.match(/100% developed and engineered in the USA/g) ?? []).length, 1);
   assert.match(hero, /hero-usa-badge/);
 });
+
+test("demo requests include scheduling and campaign context in support alerts", async () => {
+  const originalFetch = globalThis.fetch;
+  const env = { POSTMARK_SERVER_TOKEN: "test", POSTMARK_FROM_EMAIL: "Linkd <no-reply@linkd.com>" };
+  const previous = Object.fromEntries(Object.keys(env).map(key => [key, process.env[key]]));
+  Object.assign(process.env, env);
+  let delivered;
+  globalThis.fetch = async (input, init) => {
+    if (String(input) !== "https://api.postmarkapp.com/email") return originalFetch(input, init);
+    delivered = JSON.parse(init.body);
+    return Response.json({ MessageID: "demo-request-test", ErrorCode: 0 });
+  };
+  try {
+    const response = await request("/api/inquiry", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Demo Reviewer", email: "demo@example.com", phone: "202-555-0123", company: "Demo Jewelers", locations: "1 location", preferredTiming: "Tuesday 2 PM Central", sourceUrl: "https://linkd.com/schedule-demo?utm_campaign=linkd_beta_launch", notes: "<script>test</script>" }) }, env);
+    assert.equal(response.status, 200);
+    assert.equal(delivered.To, "support@jewellink.com");
+    assert.equal(delivered.ReplyTo, "demo@example.com");
+    assert.match(delivered.Subject, /Linkd demo request: Demo Jewelers/);
+    assert.match(delivered.TextBody, /Tuesday 2 PM Central/);
+    assert.match(delivered.TextBody, /utm_campaign=linkd_beta_launch/);
+    assert.doesNotMatch(delivered.HtmlBody, /<script>/);
+    assert.match((await response.json()).message, /confirm your demo time/);
+    globalThis.fetch = async () => { throw new Error("provider unavailable"); };
+    const failure = await request("/api/inquiry", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Demo", email: "demo@example.com", phone: "202-555-0123", company: "Demo", locations: "1" }) }, env);
+    assert.equal(failure.status, 502);
+  } finally {
+    globalThis.fetch = originalFetch;
+    for (const [key, value] of Object.entries(previous)) { if (value === undefined) delete process.env[key]; else process.env[key] = value; }
+  }
+});
+
+test("schedule-demo page offers an honest scheduling request", async () => {
+  const response = await render("/schedule-demo");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Preferred demo days, times and time zone/);
+  assert.match(html, /not a confirmed appointment/);
+  assert.match(html, /No credit card/);
+  assert.match(html, /https:\/\/linkd.com\/schedule-demo/);
+});

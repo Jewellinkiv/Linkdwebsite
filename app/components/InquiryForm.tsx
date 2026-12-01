@@ -15,6 +15,8 @@ const interestOptions = [
 
 const demoFocusOptions = [
   "Full Linkd system",
+  "POS and checkout",
+  "CRM, bridal and timepiece wishlists",
   "Payment processing",
   "Receivables management",
   "Services and inventory",
@@ -68,6 +70,7 @@ export default function InquiryForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    setSourcePath();
     const data = new FormData(form);
 
     setSubmitState("submitting");
@@ -83,6 +86,7 @@ export default function InquiryForm() {
       demoFocus: String(data.get("demoFocus") || ""),
       timeline: String(data.get("timeline") || ""),
       preferredContact: String(data.get("preferredContact") || ""),
+      preferredTiming: String(data.get("preferredTiming") || ""),
       notes: String(data.get("notes") || ""),
       website: String(data.get("website") || ""),
       sourcePath: String(data.get("sourcePath") || ""),
@@ -136,10 +140,10 @@ export default function InquiryForm() {
       <input name="sourceUrl" type="hidden" ref={sourceUrlRef} readOnly />
       <input name="referrer" type="hidden" ref={referrerRef} readOnly />
       <div className="form-heading">
-        <span>Book a demo</span>
+        <span>Schedule a demo</span>
         <h3>Start with the essentials.</h3>
         <p id="inquiry-form-intro">
-          We will tailor the demo around your processor, workflows, and migration.
+          Tell us about your store. Our team will contact you to confirm a time and tailor the demo to your workflows.
         </p>
       </div>
 
@@ -195,6 +199,12 @@ export default function InquiryForm() {
           </select>
         </label>
       </div>
+
+      <label>
+        Preferred demo days, times and time zone
+        <input name="preferredTiming" maxLength={250} placeholder="e.g. Tuesday afternoons, Central Time" />
+      </label>
+      <p className="form-consent">This is a demo request, not a confirmed appointment. No credit card is needed.</p>
 
       <details className="form-details">
         <summary>Add migration, timeline, or integration details</summary>

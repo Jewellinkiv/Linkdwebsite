@@ -17,6 +17,7 @@ type InquiryPayload = {
   demoFocus?: unknown;
   timeline?: unknown;
   preferredContact?: unknown;
+  preferredTiming?: unknown;
   notes?: unknown;
   website?: unknown;
   sourcePath?: unknown;
@@ -35,6 +36,7 @@ type SanitizedInquiry = {
   demoFocus: string;
   timeline: string;
   preferredContact: string;
+  preferredTiming: string;
   notes: string;
   sourcePath: string;
   sourceUrl: string;
@@ -65,6 +67,7 @@ export async function POST(request: Request) {
     demoFocus: field(payload.demoFocus),
     timeline: field(payload.timeline),
     preferredContact: field(payload.preferredContact),
+    preferredTiming: field(payload.preferredTiming),
     notes: field(payload.notes),
     sourcePath: field(payload.sourcePath) || field(request.headers.get("referer")),
     sourceUrl: field(payload.sourceUrl) || field(request.headers.get("referer")),
@@ -107,23 +110,29 @@ export async function POST(request: Request) {
   const htmlBody = buildHtmlEmail(inquiry);
   const textBody = buildTextEmail(inquiry);
 
-  const response = await fetch(POSTMARK_ENDPOINT, {
-    method: "POST",
-    headers: {
-      accept: "application/json",
-      "content-type": "application/json",
-      "x-postmark-server-token": postmarkToken,
-    },
-    body: JSON.stringify({
-      From: fromEmail,
-      To: LEAD_RECIPIENT,
-      ReplyTo: inquiry.email,
-      Subject: subject,
-      HtmlBody: htmlBody,
-      TextBody: textBody,
-      MessageStream: messageStream,
-    }),
-  });
+  let response: Response;
+  try {
+    response = await fetch(POSTMARK_ENDPOINT, {
+      method: "POST",
+      headers: {
+        accept: "application/json",
+        "content-type": "application/json",
+        "x-postmark-server-token": postmarkToken,
+      },
+      body: JSON.stringify({
+        From: fromEmail,
+        To: LEAD_RECIPIENT,
+        ReplyTo: inquiry.email,
+        Subject: subject,
+        HtmlBody: htmlBody,
+        TextBody: textBody,
+        MessageStream: messageStream,
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+  } catch {
+    return jsonResponse({ message: "We could not confirm delivery. Please contact support@jewellink.com for help arranging your demo." }, 502);
+  }
 
   if (!response.ok) {
     return jsonResponse(
@@ -133,7 +142,7 @@ export async function POST(request: Request) {
   }
 
   return jsonResponse({
-    message: "Thanks. The Linkd team has your request and will follow up soon.",
+    message: "Thanks. The Linkd team has your request and will contact you to confirm your demo time.",
   });
 }
 
@@ -167,7 +176,7 @@ function isEmail(value: string) {
 
 function buildTextEmail(inquiry: SanitizedInquiry) {
   return [
-    "New Linkd early access request",
+    "New Linkd demo request",
     "",
     `Name: ${inquiry.name}`,
     `Email: ${inquiry.email}`,
@@ -178,6 +187,7 @@ function buildTextEmail(inquiry: SanitizedInquiry) {
     `Demo focus: ${inquiry.demoFocus || "Not provided"}`,
     `Timeline: ${inquiry.timeline || "Not provided"}`,
     `Preferred contact: ${inquiry.preferredContact || "Not provided"}`,
+    `Preferred demo timing: ${inquiry.preferredTiming || "Flexible — arrange with the customer"}`,
     `Interests: ${inquiry.interests.join(", ") || "Not provided"}`,
     `Source page: ${inquiry.sourcePath || "Not provided"}`,
     `Source URL: ${inquiry.sourceUrl || "Not provided"}`,
@@ -199,6 +209,7 @@ function buildHtmlEmail(inquiry: SanitizedInquiry) {
     ["Demo focus", inquiry.demoFocus || "Not provided"],
     ["Timeline", inquiry.timeline || "Not provided"],
     ["Preferred contact", inquiry.preferredContact || "Not provided"],
+    ["Preferred demo timing", inquiry.preferredTiming || "Flexible — arrange with the customer"],
     ["Interests", inquiry.interests.join(", ") || "Not provided"],
     ["Source page", inquiry.sourcePath || "Not provided"],
     ["Source URL", inquiry.sourceUrl || "Not provided"],
@@ -208,7 +219,7 @@ function buildHtmlEmail(inquiry: SanitizedInquiry) {
 
   return `
     <div style="font-family:Arial,sans-serif;color:#121826;line-height:1.5">
-      <h1 style="font-size:22px;margin:0 0 16px">New Linkd early access request</h1>
+      <h1 style="font-size:22px;margin:0 0 16px">New Linkd demo request</h1>
       <table style="border-collapse:collapse;width:100%;max-width:680px">
         ${rows
           .map(
