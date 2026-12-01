@@ -22,3 +22,9 @@ export function BetaBanner() {
     <span className="beta-cta" aria-hidden="true"><span className="beta-cta-label">Join the Beta</span><Image className="beta-cta-icon" src="/favicon.png" alt="" width={28} height={28} unoptimized /></span>
   </Link>;
 }
+
+export function BetaRateNote() {
+  const offer = useOffer();
+  if (!offer.beta) return null;
+  return <p className="beta-rate-note"><strong>Keep your beta rate.</strong> Join by January 8, 2027 and keep $249/month/location for the lifetime of your continuous Linkd subscription. <span>Regular price after beta: $499/month/location.</span></p>;
+}

@@ -2,6 +2,7 @@
 import DeviceFrame from "../components/DeviceFrame";
 
 import Image from "next/image";
+import Link from "next/link";
 import { FormEvent, Fragment, KeyboardEvent, TouchEvent, useEffect, useRef, useState } from "react";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import styles from "./suite-demo.module.css";
@@ -415,14 +416,14 @@ export default function SuiteDemoHub() {
                 <fieldset disabled={submitting}>
                   <label>
                     <span>Your name</span>
-                    <input name="name" autoComplete="name" placeholder="John Jones" required />
+                    <input name="name" autoComplete="name" placeholder="Murphy Jones" required />
                   </label>
                   <label>
                     <span>Jewelry store</span>
                     <input
                       name="storeName"
                       autoComplete="organization"
-                      placeholder="Linkd Demo Jewelers"
+                      placeholder="Murphy Jewelers"
                       required
                     />
                   </label>
@@ -433,7 +434,7 @@ export default function SuiteDemoHub() {
                       type="email"
                       autoComplete="email"
                       inputMode="email"
-                      placeholder="John@yourstore.com"
+                      placeholder="murphy@murphyjewelers.com"
                       required
                     />
                   </label>
@@ -447,6 +448,7 @@ export default function SuiteDemoHub() {
                 </fieldset>
               </form>
               <p className={styles.formStatus} aria-live="polite">{status}</p>
+              <small><Link href="/legal#demo">Demo information</Link> · <Link href="/legal#privacy">Privacy</Link></small>
               <small>
                 {sessionChecked ? "One submission. No installation. Guided sample data only." : "Checking existing tour access…"}
               </small>

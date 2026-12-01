@@ -1,6 +1,6 @@
 import { OfferProvider } from "./components/BetaOffer";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Manrope, Inter } from "next/font/google";
+import { Geist, Geist_Mono, Manrope, Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import "./premier.css";
 import "./trial.css";
@@ -26,6 +26,8 @@ const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
 });
+
+const editorialFont = Newsreader({ variable: "--font-editorial", subsets: ["latin"], style: ["italic"], weight: ["600"], display: "swap" });
 
 const integrationFont = Inter({
   variable: "--font-integration-inter",
@@ -139,7 +141,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/icon-512.png?v=linkd-20261128" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} ${integrationFont.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} ${integrationFont.variable} ${editorialFont.variable} antialiased`}
       >
         <a className="skip-link" href="#main-content">
           Skip to content

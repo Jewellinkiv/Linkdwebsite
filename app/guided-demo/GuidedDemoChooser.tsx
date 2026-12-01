@@ -96,7 +96,7 @@ const workflows: Workflow[] = [
   {
     id: "customer-story",
     code: "CRM",
-    area: "Customers",
+    area: "CRM",
     title: "Know the customer",
     description:
       "See purchases, services, wishlist, balances and follow-up opportunities.",
@@ -130,10 +130,12 @@ const workflows: Workflow[] = [
 
 const navItems = [
   "POS",
-  "Customers",
+  "CRM",
   "Services",
   "Inventory",
+  "Accounting",
   "Reports",
+  "Finance",
   "Office",
   "Settings",
   "Help",
@@ -178,7 +180,7 @@ export default function GuidedDemoChooser({
   const activeNavItem = activeWorkflow === "owner-story"
     ? ownerArea
     : activeWorkflow === "customer-story"
-    ? "Customers"
+    ? "CRM"
     : activeWorkflow === "invoice-ai"
     || activeWorkflow === "inventory-management"
     || activeWorkflow === "inventory-security"
@@ -343,9 +345,9 @@ export default function GuidedDemoChooser({
                 || activeWorkflow === "invoice-ai"
                 || activeWorkflow === "inventory-management"
                 || activeWorkflow === "inventory-security" ? (
-                <>Parked <em>0</em></>
+                <>Hold / Resume <em>0</em></>
               ) : (
-                <><b aria-hidden="true">Ⅱ</b> Park / Resume <em>0</em></>
+                <><b aria-hidden="true">Ⅱ</b> Hold / Resume <em>0</em></>
               )
             ) : (
               <><i aria-hidden="true" /> Guided Demo</>
@@ -372,6 +374,8 @@ export default function GuidedDemoChooser({
 
       {activeWorkflow === "make-a-sale" ? (
         <MakeSaleStory
+          storeName={profile?.storeName || "Murphy Jewelers"}
+          associateName={profile?.name || "Murphy Jones"}
           onComplete={() => completeWorkflow("make-a-sale")}
           onExit={exitWorkflow}
         />
@@ -641,7 +645,7 @@ export default function GuidedDemoChooser({
                   <input
                     name="name"
                     autoComplete="name"
-                    placeholder="Alex Morgan"
+                    placeholder="Murphy Jones"
                     autoFocus
                     required
                   />
@@ -651,7 +655,7 @@ export default function GuidedDemoChooser({
                   <input
                     name="storeName"
                     autoComplete="organization"
-                    placeholder="Morgan Jewelers"
+                    placeholder="Murphy Jewelers"
                     required
                   />
                 </label>
@@ -662,7 +666,7 @@ export default function GuidedDemoChooser({
                     type="email"
                     inputMode="email"
                     autoComplete="email"
-                    placeholder="alex@morganjewelers.com"
+                    placeholder="murphy@murphyjewelers.com"
                     required
                   />
                 </label>
@@ -673,7 +677,7 @@ export default function GuidedDemoChooser({
             </form>
 
             <p className={styles.consentCopy}>
-              By continuing, you agree that Linkd may contact you about this demo. No live store data is used.
+              By continuing, you agree that Linkd may contact you about this demo. No live store data is used. <Link href="/legal#demo">Demo information</Link> · <Link href="/legal#privacy">Privacy</Link>.
             </p>
           </section>
         </div>

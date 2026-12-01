@@ -16,7 +16,7 @@ export default function IntegrationBrands() {
         : key === "api" ? <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m16 13-11 11 11 11m16-22 11 11-11 11M28 7l-8 34"/></svg>
         : key === "big" ? <b className="integration-big" aria-hidden="true">BIG</b>
         : <Image src={`/assets/integration-brands/${key}.webp`} alt="" width={120} height={48} unoptimized />}
-      <span>{name}</span>{key === "rapnet" && <small>Planning</small>}
+      <span>{name}</span>
     </li>)}
   </ul>;
 }

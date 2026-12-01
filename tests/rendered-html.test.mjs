@@ -77,7 +77,7 @@ test("server-renders the Linkd landing page", async () => {
   assert.match(html, /Linkd \+ CountRetail/i);
   assert.match(html, /Linkd \+ JewelLink/i);
   assert.match(html, /People · JewelHire/i);
-  assert.match(html, /jewelhire-recruiting-pipeline\.webp/i);
+  assert.match(html, /jewelhire-recruiting-pipeline\.jpg/i);
   assert.match(html, /href="https:\/\/www\.jewellink\.com\/"/i);
   assert.match(html, /href="https:\/\/www\.countretail\.com\/"/i);
   assert.match(html, /href="https:\/\/jewelhire\.com\/"/i);
@@ -468,7 +468,8 @@ test("keeps the guided repair deterministic, documented, and reviewable", async 
   assert.match(repairStory, /READY NOTIFICATION/);
   assert.match(repairStory, /Add to Sale/);
   assert.match(repairStory, /Tender/);
-  assert.match(repairStory, /Complete Sale/);
+  assert.match(repairStory, /GuidedPayment/);
+  assert.match(repairStory, /onComplete=\{onCompleteSale\}/);
   assert.match(repairStory, /SIMULATED UPDATE/);
   assert.match(repairStory, /Mark Ready for Pickup/);
   assert.match(repairStory, /No message has been sent/);
@@ -1175,4 +1176,21 @@ test("www preserves signup paths on the canonical billing-session host", async (
   const response = await request("https://www.linkd.com/start?locations=2");
   assert.equal(response.status, 308);
   assert.equal(response.headers.get("location"), "https://linkd.com/start?locations=2");
+});
+
+
+test("legal center exposes every document and signup links to the published terms", async () => {
+  const response = await render("/legal");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  for (const id of ["terms", "privacy", "dpa", "sms-mms", "acceptable-use", "ai-features", "demo", "google-api-limited-use", "subprocessors", "security", "contact"]) {
+    assert.match(html, new RegExp(`id="${id}"`));
+    assert.match(html, new RegExp(`href="#${id}"`));
+  }
+  assert.match(html, /Linkd is a service of JewelLink LLC/);
+  assert.match(html, /December 1, 2026/);
+  assert.match(html, /lifetime of their continuous Linkd subscription/);
+  const signup = await (await render("/start")).text();
+  assert.match(signup, /href="\/legal#terms"/);
+  assert.match(signup, /href="\/legal#privacy"/);
 });

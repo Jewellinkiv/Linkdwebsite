@@ -109,7 +109,7 @@ const faqItems = [
   },
   {
     question: "What does Linkd cost?",
-    answer: "Beta enrollment through January 8, 2027 is $249 per month per location. Standard pricing is $499 per month per location, with secure checkout through Stripe. JewelLink, CountRetail, and JewelHire are optional integrations; their subscriptions and payment-processing fees are separate.",
+    answer: "Beta enrollment through January 8, 2027 is $249 per month per location. Beta customers can keep this rate for the lifetime of their continuous Linkd subscription. Standard pricing is $499 per month per location, with secure checkout through Stripe. JewelLink, CountRetail, and JewelHire are optional integrations; their subscriptions and payment-processing fees are separate.",
   },
   {
     question: "What is Linkd?",
@@ -372,9 +372,19 @@ export default function Home() {
             <div className="integration-story-copy"><p className="eyebrow">Linkd + JewelLink</p><h3>Give every relationship a thoughtful next step.</h3><p>Connect your store’s POS context with JewelLink clienteling, bridal journeys, timepiece interests, and team follow-up. Bring customer relationships and associate development closer together.</p><ul><li>AI clienteling</li><li>Bridal & timepieces</li><li>Training & follow-up</li></ul><a className="button button-secondary" href="https://www.jewellink.com/" target="_blank" rel="noreferrer">Explore JewelLink ↗</a></div>
             <div className="integration-story-device jewellink-source-art"><Image src="/assets/integrations/jewellink-product-suite.webp" alt="JewelLink website wireframes showing the dashboard on a laptop and bridal and timepiece forms on a phone, with fictional demo data" width={1686} height={933} unoptimized /><p>Customer context. Clear priorities. A connected team.</p></div>
           </article>
-          <article className="integration-story jewelhire-story">
-            <div className="integration-story-copy"><p className="eyebrow">People · JewelHire</p><h3>Build the team behind the experience.</h3><p>Support your next hire with jewelry-specific recruiting, assessments, and onboarding in JewelHire.</p><a className="button button-secondary" href="https://jewelhire.com/" target="_blank" rel="noreferrer">Explore JewelHire ↗</a></div>
-            <div className="integration-story-device"><DeviceFrame><Image src="/assets/screenshots/jewelhire-recruiting-pipeline.webp" alt="JewelHire recruiting pipeline with hiring stages and assessments" width={1271} height={715} unoptimized /></DeviceFrame></div>
+          <article className="integration-story jewelhire-story" id="jewelhire">
+            <div className="integration-story-copy">
+              <p className="eyebrow">People · JewelHire</p>
+              <h3>Hire with clarity.<br />Build the team behind <em>every sale.</em></h3>
+              <p>JewelHire brings applicants, assessments, product knowledge, training, and onboarding into one system built for jewelry stores.</p>
+              <ul><li>Jewel Cert™ assessments</li><li>Gem Match™ team insights</li><li>Built-in training</li></ul>
+              <a className="button button-primary" href="https://jewelhire.com/" target="_blank" rel="noreferrer">Explore JewelHire ↗</a>
+            </div>
+            <div className="integration-story-device jewelhire-product-visual">
+              <DeviceFrame><Image src="/assets/integrations/jewelhire-recruiting-pipeline.jpg" alt="JewelHire website product screen showing applicants, hiring stages, assessments, and interviews" width={1271} height={715} unoptimized /></DeviceFrame>
+              <p className="jewelhire-visual-note">A unified view of every hiring decision</p>
+              <p className="usa-development-badge"><span className="usa-flag" aria-hidden="true" />100% developed and engineered in the USA by JewelLink LLC</p>
+            </div>
           </article>
         </div>
         <p className="integration-subscriptions">JewelLink, CountRetail, and JewelHire are optional integrations with separate subscriptions.</p>

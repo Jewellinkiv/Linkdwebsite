@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { useOffer } from "./BetaOffer";
+import { useOffer, BetaRateNote } from "./BetaOffer";
 import { monthlyTotal, money } from "../lib/trial/plan";
 
 export default function PricingCard() {
@@ -15,6 +15,7 @@ export default function PricingCard() {
           {money(offer.monthlyLocationCents)}
           <span>/ month / location</span>
         </div>
+        <BetaRateNote />
         <p>Start with 3 days free. Your subscription begins automatically afterward unless you cancel.</p>
       </div>
       <ul className="included-list">

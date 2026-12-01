@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useOffer } from "../BetaOffer";
+import { useOffer, BetaRateNote } from "../BetaOffer";
 import { monthlyTotal, money } from "../../lib/trial/plan";
 import { signupAndCheckout, SignupCheckoutError } from "../../lib/trial/signupCheckout";
 
@@ -130,9 +130,10 @@ export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
       {!signup && <label>Authenticator code <span className="trial-optional">If two-step verification is enabled</span><input name="verificationCode" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} placeholder="6-digit code" /></label>}
       {signup && <>
         <label className="trial-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-        <label className="trial-check"><input type="checkbox" name="acceptTrialTerms" required /><span>I agree to add a card before accessing Linkd. After three free days, my card will be charged {money(monthlyTotal(locations, offer.monthlyLocationCents))}/month for {locations} {locations === 1 ? "location" : "locations"} ({money(offer.monthlyLocationCents)}/month each), renewing monthly until I cancel. I can cancel in Manage billing before the trial ends to avoid a charge.</span></label>
+        <label className="trial-check"><input type="checkbox" name="acceptTrialTerms" required /><span>I agree to the <Link href="/legal#terms" target="_blank" rel="noopener noreferrer">Linkd Terms</Link> and acknowledge the <Link href="/legal#privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>. I agree to add a card before accessing Linkd. After three free days, my card will be charged {money(monthlyTotal(locations, offer.monthlyLocationCents))}/month for {locations} {locations === 1 ? "location" : "locations"} ({money(offer.monthlyLocationCents)}/month each), renewing monthly until I cancel. I can cancel in Manage billing before the trial ends to avoid a charge.</span></label>
       </>}
     </fieldset>
+    {signup && <BetaRateNote />}
     {signup && <div className="trial-total"><span>3 days free, then {locations} {locations === 1 ? "location" : "locations"}</span><strong>{money(monthlyTotal(locations, offer.monthlyLocationCents))}/month</strong><small>Card required. Cancel before the trial ends to avoid a charge.</small></div>}
     <div className="trial-form-actions">
       {signup && step > 1 && !accountCreated && <button className="trial-back" type="button" disabled={pending} onClick={() => goTo(step - 1)}>Back</button>}

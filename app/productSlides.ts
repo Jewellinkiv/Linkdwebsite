@@ -9,7 +9,7 @@ export const productSlides: ProductSlide[] = [
     image: "/assets/screenshots/linkd-pos-cart-demo-v2.webp",
     alt: "Linkd POS showing Matthew Jones, four jewelry and service lines, the customer profile sidebar, and a green Complete button for $24,664.76",
     width: 1817, height: 866,
-    highlights: ["Checkout payments", "Balances and layaway", "Repairs and services", "Serialized inventory"],
+    highlights: ["Point of sale", "Financing and customer balances", "Repairs and services", "Secure inventory"],
   },
   {
     id: "crm", label: "CRM", eyebrow: "A full CRM, built for jewelers",

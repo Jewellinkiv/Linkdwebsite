@@ -67,7 +67,7 @@
 .faq-item[open] summary::after { content: "−"; }
 .faq-item summary:focus-visible { outline: 2px solid #285bb9; outline-offset: 3px; }
 .faq-item p { max-width: 830px; margin: 0; padding: 0 28px 21px 0; color: #50627c; font-size: .9375rem; line-height: 1.7; }
-.premier-page :is(#integrations, #faq, #ecosystem) { scroll-margin-top: 155px; }
+.premier-page :is(#integrations, #faq, #ecosystem, #jewelhire) { scroll-margin-top: 155px; }
 
 @media (max-width: 900px) {
   .integration-banner .integration-brands { grid-template-rows: repeat(2, auto); grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 100px; gap: 14px 18px; width: max-content; padding-bottom: 8px; }
@@ -85,5 +85,35 @@
   .linkd-home .combined-trial-section .section-copy > p:not(.eyebrow) { font-size: 1rem; }
   .combined-trial-section .trial-pricing-card { padding: 24px 20px; }
   .linkd-home .compact-home-faq { padding: 36px 22px; }
-  .premier-page :is(#integrations, #faq, #ecosystem) { scroll-margin-top: 210px; }
+  .premier-page :is(#integrations, #faq, #ecosystem, #jewelhire) { scroll-margin-top: 210px; }
 }
+
+/* Desktop and mobile navigation share the same sign-in action. */
+.simple-header-actions { display: flex; gap: 10px; align-items: center; }
+.simple-header-actions .header-login { display: inline-flex; background: linear-gradient(115deg,#274c9a,#2875bb); color: #fff; }
+.simple-header-actions .header-signup { background: #fff; border-color: #becde3; color: #284d91; }
+.beta-rate-note { font-size: .82rem; line-height: 1.65; color: #52617a; }
+.beta-rate-note strong, .beta-rate-note span { display: block; }
+.beta-rate-note strong { color: #234b96; }
+.trial-copy .beta-rate-note, .trial-copy .beta-rate-note strong { color: #e4edff; }
+.trial-pricing-card .beta-rate-note { padding: 12px 15px; border: 1px solid #d7e4f5; border-radius: 10px; background: #f1f6ff; }
+.footer-legal-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.linkd-home .jewelhire-story { background: #f8faff; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); overflow: hidden; }
+.linkd-home .jewelhire-story .integration-story-copy h3 { font-family: var(--font-manrope),sans-serif; font-size: clamp(2rem,3.3vw,3.6rem); font-weight: 800; line-height: 1.06; letter-spacing: -.055em; }
+.linkd-home .jewelhire-story h3 em { font-family: var(--font-editorial),Georgia,serif; font-weight: 600; color: #343cba; }
+.linkd-home .jewelhire-story .integration-story-copy p { color: #52617a; }
+.linkd-home .jewelhire-story .integration-story-copy .eyebrow { color: #374cb4; }
+.linkd-home .jewelhire-story .button-primary { background: linear-gradient(110deg,#3939c3,#258eb7); color: #fff; }
+.linkd-home .jewelhire-story .jewelhire-product-visual { max-width: none; position: relative; isolation: isolate; width: 100%; min-width: 0; }
+.jewelhire-product-visual::before, .jewelhire-product-visual::after { position: absolute; content: ''; z-index: -1; width: 65%; aspect-ratio: 1; border-radius: 50%; filter: blur(28px); opacity: .4; }
+.jewelhire-product-visual::before { right: -5%; top: -12%; background: #b0c3ff; }
+.jewelhire-product-visual::after { left: -4%; bottom: 0; background: #a3efdf; }
+.linkd-home .jewelhire-product-visual .device-frame { width: 100%; max-width: none; }
+.linkd-home .jewelhire-product-visual .device-content img { width: 100%; height: 100%; max-width: none; object-fit: contain; }
+.jewelhire-visual-note { font-size: .75rem; text-align: center; color: #4c5a75; }
+.usa-development-badge { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; margin: 15px auto 0; padding: 10px 16px; background: #fff; border: 1px solid #dde4f3; border-radius: 30px; font-size: .69rem; font-weight: 750; line-height: 1.4; color: #314463; }
+.usa-flag { flex: 0 0 27px; width: 27px; height: 18px; border-radius: 3px; position: relative; overflow: hidden; background: repeating-linear-gradient(to bottom,#c93b3b 0 1.4px,#fff 1.4px 2.8px); box-shadow: inset 0 0 0 1px #10234d22; }
+.usa-flag::before { content: '⋆⋆'; position: absolute; top: 0; left: 0; width: 12px; height: 10px; background: #17357c; color: #fff; font-size: 7px; text-align: center; }
+@media(max-width:1100px) { .simple-header-actions .button { padding-inline: 14px; } .simple-nav { gap: 18px; } }
+@media(max-width:900px) { .simple-header-actions .header-signup { display: inline-flex; } .linkd-home .jewelhire-story { grid-template-columns: minmax(0,1fr); } }
+@media(max-width:420px) { .simple-header-actions { gap: 6px; } .simple-header-actions .button { padding: 9px 10px; font-size: .72rem; } .premier-page .simple-header { padding-inline: 16px; gap: 5px 8px; } }

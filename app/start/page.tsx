@@ -1,4 +1,4 @@
-import { OfferPrice } from "../components/BetaOffer";
+import { OfferPrice, BetaRateNote } from "../components/BetaOffer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
@@ -46,6 +46,7 @@ export default async function StartPage({
             <OfferPrice /> per month per location after three free days unless you cancel. Connected
             services may have separate fees.
           </p>
+          <BetaRateNote />
           <Link className="trial-text-link" href="/guided-demo">
             Take a guided tour first
           </Link>

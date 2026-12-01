@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { GuidedCustomerPanel, GuidedPayment, GuidedQuickActions } from "./GuidedPosPanels";
 import styles from "./guided-demo.module.css";
 
 type MakeSaleStoryProps = {
   onComplete: () => void;
   onExit: () => void;
+  storeName: string;
+  associateName: string;
 };
 
 const ITEM_PRICE = 495_000;
@@ -30,7 +33,7 @@ const guideSteps = [
   {
     title: "Tender the balance",
     instruction:
-      "The demo Visa is selected. Tender the full balance and bring it to zero.",
+      "Choose Complete to open Checkout, then add the demo Visa payment and bring the balance to zero.",
   },
   {
     title: "Complete the sale",
@@ -46,7 +49,7 @@ function money(cents: number) {
   }).format(cents / 100);
 }
 
-export default function MakeSaleStory({ onComplete, onExit }: MakeSaleStoryProps) {
+export default function MakeSaleStory({ onComplete, onExit, storeName, associateName }: MakeSaleStoryProps) {
   const [step, setStep] = useState(0);
   const [postingSummaryOpen, setPostingSummaryOpen] = useState(false);
   const postingSummaryRef = useRef<HTMLElement>(null);
@@ -58,8 +61,6 @@ export default function MakeSaleStory({ onComplete, onExit }: MakeSaleStoryProps
   const subtotal = hasItem ? ITEM_PRICE : 0;
   const tax = Math.round((subtotal * TAX_RATE_BPS) / 10_000);
   const total = subtotal + tax;
-  const tendered = isTendered ? total : 0;
-  const balance = total - tendered;
   const currentGuide = guideSteps[Math.min(step, guideSteps.length - 1)];
 
   useEffect(() => {
@@ -109,6 +110,8 @@ export default function MakeSaleStory({ onComplete, onExit }: MakeSaleStoryProps
 
       {isReceipt ? (
         <SaleReceipt
+          storeName={storeName}
+          associateName={associateName}
           onChooseWorkflow={onExit}
           postingSummaryOpen={postingSummaryOpen}
           postingSummaryRef={postingSummaryRef}
@@ -116,52 +119,12 @@ export default function MakeSaleStory({ onComplete, onExit }: MakeSaleStoryProps
         />
       ) : (
       <div className={styles.saleWorkspace}>
-        <aside className={`${styles.salePanel} ${styles.saleClientPanel}`}>
-          <p className={styles.salePanelLabel}>CLIENT</p>
-          <button
-            className={`${styles.salePrimaryAction} ${step === 0 ? styles.guidedTarget : ""}`}
-            disabled={step !== 0}
-            onClick={() => setStep(1)}
-            type="button"
-          >
-            <span aria-hidden="true">⌕</span> Select Client
-          </button>
-          <button className={styles.saleSecondaryAction} disabled type="button">
-            <span aria-hidden="true">＋</span> Add New Client
-          </button>
-
-          <div className={styles.saleClientRule} />
-          {hasClient ? (
-            <div className={styles.saleClientDetails}>
-              <div className={styles.saleClientName}>
-                <div>
-                  <strong>Alexus Jones</strong>
-                  <span>C-10491 · (555) 013-4919</span>
-                </div>
-                <button type="button" disabled>Profile</button>
-              </div>
-              <dl>
-                <div><dt>HOUSE ACCOUNT</dt><dd>$0.00</dd></div>
-                <div><dt>LAYAWAY</dt><dd>$0.00</dd></div>
-                <div><dt>STORE CREDIT</dt><dd>$0.00</dd></div>
-              </dl>
-              <div className={styles.saleWishlist}>
-                <strong>♡ WISHLIST <span>1 ITEM</span></strong>
-                <p>Diamond anniversary band</p>
-              </div>
-            </div>
-          ) : (
-            <div className={styles.saleNoClient}>
-              <span aria-hidden="true">◎</span>
-              <p>Select a client to connect the sale.</p>
-            </div>
-          )}
-        </aside>
+      <GuidedCustomerPanel name="Alexus Jones" phone="(202) 555-0142" selected={hasClient} notes="Anniversary in December. Prefers white gold and understated settings." wishlist="Diamond anniversary band" />
 
         <section className={`${styles.salePanel} ${styles.saleCartPanel}`}>
           <header className={styles.saleCartHeader}>
             <div>
-              <p className={styles.salePanelLabel}>SALE DRAFT</p>
+
               <h1>Cart</h1>
             </div>
             <div>
@@ -215,57 +178,9 @@ export default function MakeSaleStory({ onComplete, onExit }: MakeSaleStoryProps
         </section>
 
         <aside className={styles.saleRightColumn}>
-          <section className={`${styles.salePanel} ${styles.saleQuickActions}`}>
-            <p className={styles.salePanelLabel}>QUICK ACTIONS</p>
-            <small>CART</small>
-            <div>
-              <button type="button" disabled><span>↔</span>Trade / Buy</button>
-              <button type="button" disabled><span>♢</span>Misc Charge</button>
-              <button type="button" disabled><span>♡</span>Add to Wishlist</button>
-              <button type="button" disabled><span>↶</span>Clear Draft</button>
-            </div>
-            <small>SERVICE & PICKUP</small>
-            <div>
-              <button type="button" disabled><span>⌗</span>Pickup</button>
-              <button type="button" disabled><span>▱</span>Ship to Customer</button>
-            </div>
-          </section>
+          <GuidedQuickActions />
 
-          <section className={`${styles.salePanel} ${styles.salePayment}`}>
-            <div className={styles.salePaymentHeader}>
-              <p className={styles.salePanelLabel}>PAYMENT</p>
-              <span>$ &nbsp;Visa •••• 4242</span>
-            </div>
-            <dl>
-              <div><dt>TENDERED</dt><dd>{money(tendered)}</dd></div>
-              <div><dt>BALANCE</dt><dd>{money(balance)}</dd></div>
-            </dl>
-            <button
-              className={step === 3 ? styles.guidedTarget : ""}
-              disabled={step !== 3}
-              onClick={() => setStep(4)}
-              type="button"
-            >
-              ▭ &nbsp; Tender {step === 3 ? money(total) : ""}
-            </button>
-            <button
-              className={step === 4 ? styles.guidedTarget : ""}
-              disabled={step !== 4}
-              onClick={finishSale}
-              type="button"
-            >
-              ▭ &nbsp; Complete Sale
-            </button>
-            <p>
-              {step < 3
-                ? "Add at least one line."
-                : step === 3
-                  ? "Tender the full balance."
-                  : step === 4
-                    ? "Balance is ready to post."
-                    : "Completed today: 1"}
-            </p>
-          </section>
+          <GuidedPayment customer="Alexus Jones" amount={total} enabled={hasItem} tendered={isTendered} onTender={() => setStep(4)} onComplete={finishSale} />
         </aside>
       </div>
       )}
@@ -279,7 +194,7 @@ export default function MakeSaleStory({ onComplete, onExit }: MakeSaleStoryProps
         >
           <button autoFocus className={styles.salePickerResult} onClick={() => setStep(1)} type="button">
             <span>AJ</span>
-            <p><strong>Alexus Jones</strong><small>C-10491 · (555) 013-4919 · Returning customer</small></p>
+            <p><strong>Alexus Jones</strong><small>C-10491 · (202) 555-0142 · Returning customer</small></p>
             <i>Choose →</i>
           </button>
         </PickerDialog>
@@ -308,11 +223,15 @@ export default function MakeSaleStory({ onComplete, onExit }: MakeSaleStoryProps
 }
 
 function SaleReceipt({
+  storeName,
+  associateName,
   onChooseWorkflow,
   postingSummaryOpen,
   postingSummaryRef,
   total,
 }: {
+  storeName: string;
+  associateName: string;
   onChooseWorkflow: () => void;
   postingSummaryOpen: boolean;
   postingSummaryRef: React.RefObject<HTMLElement | null>;
@@ -324,12 +243,12 @@ function SaleReceipt({
         <header>
           <div><span aria-hidden="true">L</span><strong>Linkd</strong></div>
           <p>SALE RECEIPT</p>
-          <small>Sissy’s Log Cabin · Corporate</small>
+          <small>{storeName} · Demo store</small>
         </header>
         <div className={styles.saleReceiptMeta}>
           <p><span>Sale</span><strong>S-10428</strong></p>
           <p><span>Date</span><strong>August 28, 2026 · 3:42 PM</strong></p>
-          <p><span>Associate</span><strong>William Jones</strong></p>
+          <p><span>Associate</span><strong>{associateName}</strong></p>
           <p><span>Customer</span><strong>Alexus Jones · C-10491</strong></p>
         </div>
         <div className={styles.saleReceiptLine}>

@@ -37,7 +37,7 @@ export function SiteHeader({ current, demoHref = "/suite-demo" }: SiteHeaderProp
       {primaryLinks.map((item) => <Link key={item.key} href={item.href} aria-current={current === item.key ? "location" : undefined} onClick={(event) => scrollCurrentPageHash(event, item.href, pathname)}>{item.label}</Link>)}
       <Link href={demoHref}>Guided demo</Link>
     </nav>
-    <div className="simple-header-actions"><Link className="button button-primary header-signup" href="/start">{offer.beta ? "Join the Beta" : "Start free trial"}</Link><Link className="button button-primary header-login" href="https://pos.linkd.com/">Log in</Link></div>
+    <div className="simple-header-actions"><Link className="button button-secondary header-signup" href="/start">{offer.beta ? "Join the Beta" : "Start free trial"}</Link><Link className="button button-primary header-login" href="https://pos.linkd.com/">Log in</Link></div>
   </header></div>;
 }
 
@@ -71,7 +71,7 @@ export function SiteFooter({ demoHref = "/#early-access" }: { demoHref?: string 
           <Link href="/#pricing">Pricing</Link>
           <Link href="/start">Start free trial</Link>
           <Link href="/login">Sign in</Link>
-          <FeatureLink href="/#feature-jewelry-pos">Security</FeatureLink>
+          <FeatureLink href="/legal#security">Security</FeatureLink>
           <Link
             href="/#faq"
             onClick={(event) => scrollCurrentPageHash(event, "/#faq", pathname)}
@@ -96,7 +96,7 @@ export function SiteFooter({ demoHref = "/#early-access" }: { demoHref?: string 
       </div>
       <div className="footer-bottom">
         <p>© 2026 Linkd. All rights reserved.</p>
-        <Link href="/">Back to top</Link>
+        <div className="footer-legal-links"><Link href="/legal">Legal center</Link><Link href="/legal#privacy">Privacy</Link><Link href="/legal#terms">Terms</Link><Link href="/">Back to top</Link></div>
       </div>
     </footer>
   );

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode, RefObject } from "react";
+import { GuidedCustomerPanel, GuidedPayment, GuidedQuickActions } from "./GuidedPosPanels";
 import styles from "./guided-demo.module.css";
 
 type CustomStoryProps = {
@@ -79,7 +80,7 @@ const guideSteps = [
   {
     title: "Collect the design deposit",
     instruction:
-      "Tender Eleanor’s $1,500 demo Visa deposit. The remaining balance follows the custom job.",
+      "Choose Complete to open Checkout, then add Eleanor’s $1,500 demo Visa deposit. The remaining balance follows the custom job.",
   },
   {
     title: "Create the custom job",
@@ -136,7 +137,7 @@ export default function CustomStory({
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const target = storyRef.current?.querySelector<HTMLElement>(
-        isComplete ? "[data-custom-complete]" : '[data-custom-guide-target="true"]',
+        isComplete ? "[data-custom-complete]" : '[data-custom-guide-target="true"], [data-pos-guide-target="true"]',
       );
 
       if (!target) return;
@@ -319,44 +320,11 @@ function CustomPosWorkspace({
 
   return (
     <div className={styles.saleWorkspace}>
-      <aside className={`${styles.salePanel} ${styles.saleClientPanel}`}>
-        <p className={styles.salePanelLabel}>CLIENT</p>
-        <button className={styles.salePrimaryAction} disabled type="button">
-          <span aria-hidden="true">⌕</span> Select Client
-        </button>
-        <button className={styles.saleSecondaryAction} disabled type="button">
-          <span aria-hidden="true">＋</span> Add New Client
-        </button>
-        <div className={styles.saleClientRule} />
-
-        {hasCustomer ? (
-          <div className={styles.saleClientDetails}>
-            <div className={styles.saleClientName}>
-              <div><strong>Eleanor Price</strong><span>C-31842 · (555) 013-4820</span></div>
-              <button type="button" disabled>Profile</button>
-            </div>
-            <p className={styles.repairCustomerEmail}>eleanor.price@example.com</p>
-            <dl>
-              <div><dt>HOUSE ACCOUNT</dt><dd>$0.00</dd></div>
-              <div><dt>LAYAWAY</dt><dd>$0.00</dd></div>
-              <div><dt>STORE CREDIT</dt><dd>$0.00</dd></div>
-            </dl>
-            <div className={styles.saleWishlist}>
-              <strong>◇ WISHLIST <span>1 ITEM</span></strong>
-              <p>Yellow gold bezel pendant · saved August 2026</p>
-            </div>
-          </div>
-        ) : (
-          <div className={styles.saleNoClient}>
-            <span aria-hidden="true">◎</span>
-            <p>Select a client to connect the custom project.</p>
-          </div>
-        )}
-      </aside>
+      <GuidedCustomerPanel name="Eleanor Price" phone="(202) 555-0144" selected={hasCustomer} notes="Yellow gold bezel pendant. Review the design together before production." wishlist="Yellow gold bezel pendant" />
 
       <section className={`${styles.salePanel} ${styles.saleCartPanel}`}>
         <header className={styles.saleCartHeader}>
-          <div><p className={styles.salePanelLabel}>SALE DRAFT</p><h1>Cart</h1></div>
+          <div><h1>Cart</h1></div>
           <div>
             <button disabled type="button"><span aria-hidden="true">＋</span> Add Item</button>
             <button
@@ -404,61 +372,9 @@ function CustomPosWorkspace({
       </section>
 
       <aside className={styles.saleRightColumn}>
-        <section className={`${styles.salePanel} ${styles.saleQuickActions}`}>
-          <p className={styles.salePanelLabel}>QUICK ACTIONS</p>
-          <small>CART</small>
-          <div>
-            <button type="button" disabled><span>↔</span>Trade / Buy</button>
-            <button type="button" disabled><span>♢</span>Misc Charge</button>
-            <button type="button" disabled><span>♡</span>Add to Wishlist</button>
-            <button type="button" disabled><span>↶</span>Clear Draft</button>
-          </div>
-          <small>SERVICE & PICKUP</small>
-          <div>
-            <button type="button" disabled><span>⌗</span>Pickup</button>
-            <button type="button" disabled><span>▱</span>Ship to Customer</button>
-          </div>
-        </section>
+        <GuidedQuickActions />
 
-        <section className={`${styles.salePanel} ${styles.salePayment}`}>
-          <div className={styles.salePaymentHeader}>
-            <p className={styles.salePanelLabel}>PAYMENT</p>
-            <span>$ &nbsp;Visa •••• 4242</span>
-          </div>
-          <dl>
-            <div><dt>TENDERED</dt><dd>{depositTendered ? money(deposit) : "$0.00"}</dd></div>
-            <div><dt>DUE NOW</dt><dd>{serviceInCart && !depositTendered ? money(deposit) : "$0.00"}</dd></div>
-          </dl>
-          <div className={styles.repairPickupBalance}>
-            <span>PROJECT BALANCE</span>
-            <strong>{serviceInCart ? money(remainingBalance) : "$0.00"}</strong>
-          </div>
-          <button
-            className={step === 5 ? styles.guidedTarget : ""}
-            data-custom-guide-target={step === 5 ? "true" : undefined}
-            disabled={step !== 5}
-            onClick={onTender}
-            type="button"
-          >
-            ▭ &nbsp; Tender {step === 5 ? money(deposit) : ""}
-          </button>
-          <button
-            className={step === 6 ? styles.guidedTarget : ""}
-            data-custom-guide-target={step === 6 ? "true" : undefined}
-            disabled={step !== 6}
-            onClick={onCompleteSale}
-            type="button"
-          >
-            ▭ &nbsp; Complete Sale
-          </button>
-          <p>
-            {!serviceInCart
-              ? "Add at least one line."
-              : !depositTendered
-                ? `Deposit due now · ${money(deposit)}`
-                : `${money(remainingBalance)} remains on the custom job.`}
-          </p>
-        </section>
+        <GuidedPayment customer="Eleanor Price" amount={serviceInCart ? deposit : 0} enabled={serviceInCart} tendered={depositTendered} onTender={onTender} onComplete={onCompleteSale} remaining={serviceInCart ? remainingBalance : 0} />
       </aside>
     </div>
   );

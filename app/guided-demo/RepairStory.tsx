@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode, RefObject } from "react";
+import { GuidedCustomerPanel, GuidedPayment, GuidedQuickActions } from "./GuidedPosPanels";
 import styles from "./guided-demo.module.css";
 
 type RepairStoryProps = {
@@ -71,7 +72,7 @@ const guideSteps = [
   {
     title: "Collect the deposit",
     instruction:
-      "Tender Maya’s $250 demo Visa deposit. The remaining balance follows the job to pickup.",
+      "Choose Complete to open Checkout, then add Maya’s $250 demo Visa deposit. The remaining balance follows the job to pickup.",
   },
   {
     title: "Create the repair",
@@ -120,7 +121,7 @@ export default function RepairStory({ onComplete, onExit, onBenchChange }: Repai
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const target = storyRef.current?.querySelector<HTMLElement>(
-        isComplete ? "[data-repair-complete]" : '[data-repair-guide-target="true"]',
+        isComplete ? "[data-repair-complete]" : '[data-repair-guide-target="true"], [data-pos-guide-target="true"]',
       );
 
       if (!target) return;
@@ -302,44 +303,11 @@ function RepairPosWorkspace({
 
   return (
     <div className={styles.saleWorkspace}>
-      <aside className={`${styles.salePanel} ${styles.saleClientPanel}`}>
-        <p className={styles.salePanelLabel}>CLIENT</p>
-        <button className={styles.salePrimaryAction} disabled type="button">
-          <span aria-hidden="true">⌕</span> Select Client
-        </button>
-        <button className={styles.saleSecondaryAction} disabled type="button">
-          <span aria-hidden="true">＋</span> Add New Client
-        </button>
-        <div className={styles.saleClientRule} />
-
-        {hasCustomer ? (
-          <div className={styles.saleClientDetails}>
-            <div className={styles.saleClientName}>
-              <div><strong>Maya Thompson</strong><span>C-20718 · (555) 014-6208</span></div>
-              <button type="button" disabled>Profile</button>
-            </div>
-            <p className={styles.repairCustomerEmail}>maya.thompson@example.com</p>
-            <dl>
-              <div><dt>HOUSE ACCOUNT</dt><dd>$0.00</dd></div>
-              <div><dt>LAYAWAY</dt><dd>$0.00</dd></div>
-              <div><dt>STORE CREDIT</dt><dd>$0.00</dd></div>
-            </dl>
-            <div className={styles.saleWishlist}>
-              <strong>◇ SERVICE HISTORY <span>2 REPAIRS</span></strong>
-              <p>Last repair completed March 2026</p>
-            </div>
-          </div>
-        ) : (
-          <div className={styles.saleNoClient}>
-            <span aria-hidden="true">◎</span>
-            <p>Select a client to connect the service.</p>
-          </div>
-        )}
-      </aside>
+      <GuidedCustomerPanel name="Maya Thompson" phone="(202) 555-0143" selected={hasCustomer} notes="Prefers SMS updates. Two previous repairs completed." wishlist="Diamond stud earrings" />
 
       <section className={`${styles.salePanel} ${styles.saleCartPanel}`}>
         <header className={styles.saleCartHeader}>
-          <div><p className={styles.salePanelLabel}>SALE DRAFT</p><h1>Cart</h1></div>
+          <div><h1>Cart</h1></div>
           <div>
             <button disabled type="button"><span aria-hidden="true">＋</span> Add Item</button>
             <button
@@ -389,61 +357,9 @@ function RepairPosWorkspace({
       </section>
 
       <aside className={styles.saleRightColumn}>
-        <section className={`${styles.salePanel} ${styles.saleQuickActions}`}>
-          <p className={styles.salePanelLabel}>QUICK ACTIONS</p>
-          <small>CART</small>
-          <div>
-            <button type="button" disabled><span>↔</span>Trade / Buy</button>
-            <button type="button" disabled><span>♢</span>Misc Charge</button>
-            <button type="button" disabled><span>♡</span>Add to Wishlist</button>
-            <button type="button" disabled><span>↶</span>Clear Draft</button>
-          </div>
-          <small>SERVICE & PICKUP</small>
-          <div>
-            <button type="button" disabled><span>⌗</span>Pickup</button>
-            <button type="button" disabled><span>▱</span>Ship to Customer</button>
-          </div>
-        </section>
+        <GuidedQuickActions />
 
-        <section className={`${styles.salePanel} ${styles.salePayment}`}>
-          <div className={styles.salePaymentHeader}>
-            <p className={styles.salePanelLabel}>PAYMENT</p>
-            <span>$ &nbsp;Visa •••• 4242</span>
-          </div>
-          <dl>
-            <div><dt>TENDERED</dt><dd>{depositTendered ? money(deposit) : "$0.00"}</dd></div>
-            <div><dt>DUE NOW</dt><dd>{serviceInCart && !depositTendered ? money(deposit) : "$0.00"}</dd></div>
-          </dl>
-          <div className={styles.repairPickupBalance}>
-            <span>DUE AT PICKUP</span>
-            <strong>{serviceInCart ? money(pickupBalance) : "$0.00"}</strong>
-          </div>
-          <button
-            className={step === 5 ? styles.guidedTarget : ""}
-            data-repair-guide-target={step === 5 ? "true" : undefined}
-            disabled={step !== 5}
-            onClick={onTender}
-            type="button"
-          >
-            ▭ &nbsp; Tender {step === 5 ? money(deposit) : ""}
-          </button>
-          <button
-            className={step === 6 ? styles.guidedTarget : ""}
-            data-repair-guide-target={step === 6 ? "true" : undefined}
-            disabled={step !== 6}
-            onClick={onCompleteSale}
-            type="button"
-          >
-            ▭ &nbsp; Complete Sale
-          </button>
-          <p>
-            {!serviceInCart
-              ? "Add at least one line."
-              : !depositTendered
-                ? `Deposit due now · ${money(deposit)}`
-                : `${money(pickupBalance)} will remain due at pickup.`}
-          </p>
-        </section>
+        <GuidedPayment customer="Maya Thompson" amount={serviceInCart ? deposit : 0} enabled={serviceInCart} tendered={depositTendered} onTender={onTender} onComplete={onCompleteSale} remaining={serviceInCart ? pickupBalance : 0} />
       </aside>
     </div>
   );
