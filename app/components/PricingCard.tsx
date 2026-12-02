@@ -16,7 +16,7 @@ export default function PricingCard() {
           <span>/ month / location</span>
         </div>
         <BetaRateNote />
-        <p>Start with 3 days free. Your subscription begins automatically afterward unless you cancel.</p>
+        <p>Start with 7 days free. Your subscription begins automatically afterward unless you cancel.</p>
       </div>
       <ul className="included-list">
         <li>Jewelry POS & customer management</li>
@@ -64,7 +64,7 @@ export default function PricingCard() {
         className="button button-primary"
         href={`/start?locations=${locations}`}
       >
-        Start your 3-day free trial
+        Start your 7-day free trial
       </Link>
       <p className="pricing-fine">
         Credit card required. Cancel before your trial ends to avoid a charge. Connected services and payment processing may have separate fees.

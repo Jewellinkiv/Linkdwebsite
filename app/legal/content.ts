@@ -37,9 +37,9 @@ export const legalDocuments: LegalDocument[] = [
         ],
       },
       {
-        title: "3. Three-day trial and automatic subscription",
+        title: "3. Seven-day trial and automatic subscription",
         paragraphs: [
-          "A payment card is required before trial access. When you expressly accept the recurring-payment terms at signup, your subscription starts automatically after the three-day free trial unless you cancel before the trial ends. The checkout summary identifies the number of locations, monthly total, and trial end date. Charges recur monthly until cancellation.",
+          "A payment card is required before trial access. When you expressly accept the recurring-payment terms at signup, your subscription starts automatically after the 7-day free trial unless you cancel before the trial ends. The checkout summary identifies the number of locations, monthly total, and trial end date. Charges recur monthly until cancellation.",
           "Cancel through Manage billing before the trial ends to avoid the first subscription charge. After the trial, cancellation stops future renewals; access normally continues through the paid period unless your order states otherwise. Contact support if you cannot access billing. Deleting an app or ceasing use does not cancel a subscription. Fees already incurred are non-refundable except as required by law or expressly agreed in writing.",
         ],
         links: [{ label: "Open your account to manage billing", href: "/login" }],
@@ -47,9 +47,9 @@ export const legalDocuments: LegalDocument[] = [
       {
         title: "4. Beta rate, regular pricing, and other charges",
         paragraphs: [
-          "Eligible customers joining the beta by January 8, 2027 at 11:59 p.m. Central Time may keep the $249 per month per-location base subscription rate for the lifetime of their continuous Linkd subscription. The regular rate for new subscriptions after the beta offer is $499 per month per location. The end of the beta offer does not move an eligible continuing beta subscription to the regular rate.",
-          "The retained beta rate covers the base Linkd subscription. Taxes, payment processing, messaging usage, optional products, and separately purchased services are additional where applicable and disclosed. A cancelled subscription that is later restarted is subject to the offer available when it restarts. Any different written pricing commitment in your order controls.",
-          "You authorize the payment processor to collect the charges you approved and are responsible for maintaining a valid payment method. We may limit service for overdue undisputed charges after reasonable notice where practicable. A good-faith billing dispute does not excuse undisputed amounts. Changes to regular subscription pricing will be disclosed before they affect a renewal and will not override an applicable beta-rate commitment.",
+          "The current Linkd beta subscription is $499 per month per location. The price, trial end date, and recurring charges shown at checkout apply to your enrollment. Beta pricing is not a lifetime price guarantee. Any future subscription price change will be disclosed before it affects a renewal, and you may cancel before that renewal.",
+          "Demo and reminder requests do not reserve a subscription price or start a trial. A January demo requested alongside a trial does not postpone the trial or its billing date. Taxes, payment processing, messaging usage, optional products, and separately purchased services are additional where applicable and disclosed.",
+          "You authorize the payment processor to collect the charges you approved and are responsible for maintaining a valid payment method. We may limit service for overdue undisputed charges after reasonable notice where practicable. A good-faith billing dispute does not excuse undisputed amounts. Any different written pricing commitment in your order controls.",
         ],
       },
       {
@@ -274,7 +274,7 @@ export const legalDocuments: LegalDocument[] = [
       },
       {
         title: "Paid-service trial",
-        paragraphs: ["A guided tour is distinct from the card-backed three-day trial. Starting a subscription trial requires the signup and payment steps, disclosure of the recurring price, and express acceptance of those terms. Trial access, cancellation, and automatic billing are described in the Master Terms and at checkout. Completing a demo form does not by itself authorize a card charge."],
+        paragraphs: ["A guided tour is distinct from the card-backed 7-day trial. Starting a subscription trial requires the signup and payment steps, disclosure of the recurring price, and express acceptance of those terms. Trial access, cancellation, and automatic billing are described in the Master Terms and at checkout. Completing a demo form does not by itself authorize a card charge."],
         links: [{ label: "Read trial and subscription terms", href: "#terms" }],
       },
     ],

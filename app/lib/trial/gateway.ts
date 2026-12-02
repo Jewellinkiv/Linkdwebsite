@@ -16,6 +16,7 @@ export type TrialAccount = {
   storeName: string;
   locations: number;
   monthlyLocationCents: number;
+  trialDays: number;
   trialEndsAt: string | null;
   status: "card_required" | "trialing" | "expired" | "active" | "past_due" | "canceled";
   workspaceUrl: string | null;
@@ -228,6 +229,7 @@ export function publicAccount(value: unknown, env: TrialRuntime = process.env): 
     !storeName ||
     typeof data.locations !== "number" ||
     (typeof data.monthlyLocationCents !== "number" || ![24900, 49900].includes(data.monthlyLocationCents)) ||
+    (data.trialDays != null && data.trialDays !== 3 && data.trialDays !== 7) ||
     (data.trialEndsAt !== null && (typeof data.trialEndsAt !== "string" || !Number.isFinite(Date.parse(data.trialEndsAt as string)))) ||
     (data.status !== "card_required" && data.trialEndsAt === null) ||
     !["card_required", "trialing", "expired", "active", "past_due", "canceled"].includes(
@@ -255,6 +257,7 @@ export function publicAccount(value: unknown, env: TrialRuntime = process.env): 
     storeName,
     locations: data.locations,
     monthlyLocationCents: Number(data.monthlyLocationCents),
+    trialDays: data.trialDays === 7 ? 7 : 3,
     trialEndsAt: data.trialEndsAt as string | null,
     status,
     workspaceUrl: ["trialing", "active"].includes(status)

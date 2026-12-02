@@ -82,8 +82,8 @@ test("signup pins approved terms and never trusts browser pricing or trial lengt
     ...signup,
     email: "owner@example.invalid",
     plan: "linkd-jewelry-monthly",
-    trialDays: 3,
-    monthlyLocationCents: 24900,
+    trialDays: 7,
+    monthlyLocationCents: 49900,
     currency: "usd",
   });
 });
@@ -365,18 +365,24 @@ test("signout confirms revocation before clearing browser credentials", async ()
 
 test("signup forwards only validated optional business details", () => {
   const input = { name: "Owner", storeName: "Synthetic Jeweler", email: "owner@example.test", password: "Local-Test-Password!", locations: 2, acceptTrialTerms: true };
-  assert.deepEqual(validateTrialBody("signup", { ...input, onboarding: { specialty: "bridal", annualRevenue: "1m-2m", price: 1 } }).onboarding, { specialty: "bridal", annualRevenue: "1m-2m" });
-  assert.deepEqual(validateTrialBody("signup", { ...input, onboarding: { specialty: "mixed" } }).onboarding, { specialty: "mixed" });
+  const bridal = validateTrialBody("signup", { ...input, onboarding: { specialty: "bridal", annualRevenue: "1m-2m", price: 1 } });
+  assert.ok("onboarding" in bridal);
+  assert.deepEqual(bridal.onboarding, { specialty: "bridal", annualRevenue: "1m-2m" });
+  const mixed = validateTrialBody("signup", { ...input, onboarding: { specialty: "mixed" } });
+  assert.ok("onboarding" in mixed);
+  assert.deepEqual(mixed.onboarding, { specialty: "mixed" });
   assert.throws(() => validateTrialBody("signup", { ...input, onboarding: { specialty: "unknown" } }));
   assert.throws(() => validateTrialBody("signup", { ...input, onboarding: { specialty: ["mixed"] } }));
   assert.throws(() => validateTrialBody("signup", { ...input, onboarding: { specialty: "mixed", annualRevenue: "unknown" } }));
 });
 
 
-test("beta price lasts through Friday in Central time, then closes", () => {
+test("beta enrollment closes in Central time without inventing a higher regular rate", () => {
+  assert.equal(planAt(BETA_CLOSE - 1).beta, true);
+  assert.equal(planAt(BETA_CLOSE).beta, false);
   assert.equal(planAt(BETA_START - 1).monthlyLocationCents, 49900);
-  assert.equal(planAt(BETA_START).monthlyLocationCents, 24900);
-  assert.equal(planAt(BETA_CLOSE - 1).monthlyLocationCents, 24900);
+  assert.equal(planAt(BETA_START).monthlyLocationCents, 49900);
+  assert.equal(planAt(BETA_CLOSE - 1).monthlyLocationCents, 49900);
   assert.equal(planAt(BETA_CLOSE).monthlyLocationCents, 49900);
   const closed = validateTrialBody("signup", signup, BETA_CLOSE);
   assert.ok("monthlyLocationCents" in closed);
@@ -397,4 +403,11 @@ test("pending card setup cannot expose a workspace or a running trial", () => {
   assert.equal(pending.trialEndsAt, null);
   assert.equal(pending.checkoutAvailable, true);
   assert.throws(() => publicAccount({ ...account, status: "trialing", trialEndsAt: null }));
+});
+
+test("account display uses the enrolled trial length, including legacy enrollments", () => {
+  assert.equal(publicAccount({...account, trialDays:7}).trialDays,7);
+  assert.equal(publicAccount({...account, trialDays:3}).trialDays,3);
+  assert.equal(publicAccount(account).trialDays,3);
+  assert.throws(()=>publicAccount({...account, trialDays:30}));
 });

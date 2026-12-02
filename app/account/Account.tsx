@@ -125,7 +125,7 @@ export default function Account() {
               {expired
                 ? "Trial complete"
                 : account.status === "trialing"
-                  ? "Your three-day trial"
+                  ? `Your ${account.trialDays}-day trial`
                   : account.status.replaceAll("_", " ")}
             </p>
             <h2>
@@ -164,9 +164,9 @@ export default function Account() {
             <h2>
               {account.portalAvailable
                 ? "Manage your subscription"
-                : account.status === "card_required" ? "Start your three-day free trial" : "Continue with Linkd"}
+                : account.status === "card_required" ? `Start your ${account.trialDays}-day free trial` : "Continue with Linkd"}
             </h2>
-            {account.status === "card_required" && <p>Add your card securely through Stripe. Your three free days begin after checkout, and your store stays locked until your card is confirmed.</p>}
+            {account.status === "card_required" && <p>Add your card securely through Stripe. Your {account.trialDays} free days begin after checkout, and your store stays locked until your card is confirmed.</p>}
             <p>
               {money(account.monthlyLocationCents)} per month per location. Connected services and payment
               processing may have separate fees.
@@ -192,7 +192,7 @@ export default function Account() {
                     I choose a recurring subscription at{" "}
                     {money(monthlyTotal(account.locations, account.monthlyLocationCents))}/month for{" "}
                     {account.locations}{" "}
-                    {account.locations === 1 ? "location" : "locations"}. My card is required before access. My subscription starts after three free days unless I cancel in Manage billing. I’ll review and confirm these terms in Stripe.
+                    {account.locations === 1 ? "location" : "locations"}. My card is required before access. My subscription starts after {account.trialDays} free days unless I cancel in Manage billing. I’ll review and confirm these terms in Stripe.
                   </span>
                 </label>
                 <button

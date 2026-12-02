@@ -1,5 +1,5 @@
 import vinext from "vinext";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import hostingConfig from "./.openai/hosting.json";
 import { sites } from "./build/sites-vite-plugin";
 
@@ -48,9 +48,19 @@ export default defineConfig(async () => {
       ? { watch: { useFsEvents: false, usePolling: true } }
       : undefined,
     plugins: [
+      { name: "local-review-only", configureServer(server) {
+        if (process.env.LINKD_LOCAL_PREVIEW !== "1") return;
+        server.middlewares.use((req, res, next) => {
+          if (!req.url?.startsWith("/api/")) return next();
+          res.statusCode = 503;
+          res.setHeader("Content-Type", "application/json");
+          res.end(JSON.stringify({message: "Local preview only. No request was sent and no account or payment was created."}));
+        });
+      } } satisfies Plugin,
       vinext(),
       sites(),
       cloudflare({
+        persistState: process.env.LINKD_LOCAL_PREVIEW === "1" ? false : undefined,
         viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
         config: localBindingConfig,
       }),

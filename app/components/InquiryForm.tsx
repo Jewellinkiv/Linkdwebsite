@@ -26,7 +26,8 @@ const demoFocusOptions = [
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
-export default function InquiryForm() {
+export default function InquiryForm({ initialDemoMonth = "" }: { initialDemoMonth?: string } = {}) {
+  const [demoMonth, setDemoMonth] = useState(initialDemoMonth);
   const [selected, setSelected] = useState<string[]>([
     "Payment processing",
     "Inventory flow and control",
@@ -86,7 +87,7 @@ export default function InquiryForm() {
       demoFocus: String(data.get("demoFocus") || ""),
       timeline: String(data.get("timeline") || ""),
       preferredContact: String(data.get("preferredContact") || ""),
-      preferredTiming: String(data.get("preferredTiming") || ""),
+      preferredTiming: [demoMonth, String(data.get("preferredTiming") || "")].filter(Boolean).join(" — "),
       notes: String(data.get("notes") || ""),
       website: String(data.get("website") || ""),
       sourcePath: String(data.get("sourcePath") || ""),
@@ -108,6 +109,7 @@ export default function InquiryForm() {
       }
 
       form.reset();
+      setDemoMonth(initialDemoMonth);
       setSourcePath();
       setSelected(["Payment processing", "Inventory flow and control"]);
       setSubmitState("success");
@@ -201,10 +203,20 @@ export default function InquiryForm() {
       </div>
 
       <label>
+        Preferred demo month
+        <select name="demoMonth" value={demoMonth} onChange={(event) => setDemoMonth(event.target.value)}>
+          <option value="">Choose a month (optional)</option>
+          <option value="January 2027">January 2027 — after the holiday rush</option>
+          <option value="December 2026">December 2026 — sooner works for me</option>
+          <option value="Another time">Another time — please contact me</option>
+        </select>
+      </label>
+      {demoMonth === "January 2027" && <p className="form-consent">Our team will contact you to confirm a January 2027 demo time.</p>}
+      <label>
         Preferred demo days, times and time zone
         <input name="preferredTiming" maxLength={250} placeholder="e.g. Tuesday afternoons, Central Time" />
       </label>
-      <p className="form-consent">This is a demo request, not a confirmed appointment. No credit card is needed.</p>
+      <p className="form-consent">This is a demo request, not a confirmed appointment. No credit card is needed. Requesting a demo does not start your trial or billing.</p>
 
       <details className="form-details">
         <summary>Add migration, timeline, or integration details</summary>
@@ -265,7 +277,7 @@ export default function InquiryForm() {
         type="submit"
         disabled={submitState === "submitting"}
       >
-        {submitState === "submitting" ? "Sending..." : "Book a Demo"}
+        {submitState === "submitting" ? "Sending..." : demoMonth === "January 2027" ? "Request my January demo" : "Book a Demo"}
       </button>
 
       <p className="form-consent">

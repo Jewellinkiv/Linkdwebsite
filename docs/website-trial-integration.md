@@ -1,6 +1,19 @@
 # Linkd jewelry website and trial signup
 
-## Implemented in this checkout
+## Current offer — December 2, 2026
+
+New enrollments use $499/month/location and a seven-day card-required trial.
+Billing starts after seven days unless canceled, even if the customer requests a
+January demo. `/start?demo_month=2027-01` preselects the optional demo request;
+`/schedule-demo?intent=reminder` requests a January team follow-up only.
+No lifetime-price promise or January 31 extension applies. The backend pins new
+enrollment terms and preserves historical accounts; `/account` displays the
+authoritative price and trial length. Deploy the matching API before the site.
+
+The sections below describe prior implementation history and are superseded
+where their offer, trial duration or card requirement differs from this section.
+
+## Earlier implementation
 
 - Existing main website design, branding, screenshots and page structure preserved; jewelry customer/service copy, trial CTAs and pricing added.
 - Customer context and services lead the product story. SMS, web chat, reviews, text-to-pay, CountRetail analytics and the requested integration brands are represented.
