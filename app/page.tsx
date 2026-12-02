@@ -107,11 +107,11 @@ const seoPathCards = [
 const faqItems = [
   {
     question: "How does the free trial work?",
-    answer: "Create your account and add a card securely through Stripe before accessing Linkd. Your three free days begin after checkout. Your subscription then renews monthly at your confirmed per-location rate unless you cancel in Manage billing.",
+    answer: "Create your account and add a card securely through Stripe before accessing Linkd. Your 7 free days begin after checkout. Your subscription then renews monthly at your confirmed per-location rate unless you cancel in Manage billing.",
   },
   {
     question: "What does Linkd cost?",
-    answer: "Beta enrollment through January 8, 2027 is $249 per month per location. Beta customers can keep this rate for the lifetime of their continuous Linkd subscription. Standard pricing is $499 per month per location, with secure checkout through Stripe. JewelLink, CountRetail, and JewelHire are optional integrations; their subscriptions and payment-processing fees are separate.",
+    answer: "Linkd beta pricing is $499 per month per location, with a 7-day free trial after secure checkout. A credit card is required; billing starts after seven days unless you cancel. You can also request a January demo or a January reminder. A demo or reminder request does not start a trial or billing. JewelLink, CountRetail, and JewelHire are optional integrations with separate subscriptions; payment-processing fees may also apply.",
   },
   {
     question: "What is Linkd?",
@@ -355,7 +355,7 @@ export default function Home() {
         <div className="section-copy">
           <p className="eyebrow">See Linkd in action</p>
           <h2 id="pricing-title">Experience Linkd.<br />In your store.</h2>
-          <p>Bring your team, your information, and your daily workflows together. Try Linkd free for three days, then continue for <OfferPrice /> per month per location.</p>
+          <p>Bring your team, your information, and your daily workflows together. Try Linkd free for 7 days, then continue for <OfferPrice /> per month per location.</p>
           <div className="combined-trial-links">
             <Link className="button button-secondary" href="/#early-access">Book a personal walkthrough</Link>
             <Link className="experience-tour-link" href="/suite-demo">Explore Linkd with sample data →</Link>

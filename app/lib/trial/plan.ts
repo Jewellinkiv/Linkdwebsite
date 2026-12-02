@@ -1,12 +1,12 @@
 /** Offer closes after Friday, January 8 in the store's advertised Central time. */
 export const BETA_START = Date.parse("2026-11-28T00:00:00-06:00");
 export const BETA_CLOSE = Date.parse("2027-01-09T00:00:00-06:00");
-export const LINKD_PLAN = { key: "linkd-jewelry-monthly", currency: "usd", monthlyLocationCents: 49900, trialDays: 3 } as const;
+export const LINKD_PLAN = { key: "linkd-jewelry-monthly", currency: "usd", monthlyLocationCents: 49900, trialDays: 7 } as const;
 export function planAt(now: number = Date.now()) {
   const beta = now >= BETA_START && now < BETA_CLOSE;
-  return { ...LINKD_PLAN, beta, monthlyLocationCents: beta ? 24900 : 49900 };
+  return { ...LINKD_PLAN, beta, monthlyLocationCents: LINKD_PLAN.monthlyLocationCents };
 }
-export function monthlyTotal(locations: number, cents = planAt().monthlyLocationCents) {
+export function monthlyTotal(locations: number, cents: number = planAt().monthlyLocationCents) {
   if (!Number.isSafeInteger(locations) || locations < 1 || locations > 100) throw new RangeError("Choose between 1 and 100 locations.");
   return cents * locations;
 }

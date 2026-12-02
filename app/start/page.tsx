@@ -4,15 +4,15 @@ import Link from "next/link";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
 import TrialForm from "../components/trial/TrialForm";
 export const metadata: Metadata = {
-  title: "Start your 3-day free trial",
+  title: "Start your 7-day free trial",
   description:
-    "Create your Linkd jewelry-store demo account. Three days free. Explore current per-location pricing. Credit card required.",
+    "Create your Linkd jewelry-store demo account. 7 days free. Explore current per-location pricing. Credit card required.",
   alternates: { canonical: "/start" },
 };
 export default async function StartPage({
   searchParams,
 }: {
-  searchParams: Promise<{ locations?: string }>;
+  searchParams: Promise<{ locations?: string; demo_month?: string }>;
 }) {
   const query = await searchParams;
   const candidate = Number(query.locations ?? 1);
@@ -33,25 +33,25 @@ export default async function StartPage({
             starts here.
           </h1>
           <p>
-            Get to know Linkd with a demo built around a real day in a jewelry
-            store.
+            Try Linkd with your team. Explore POS, full CRM, inventory and repairs in one connected system.
           </p>
           <ul>
             <li>Customer history, wishlists, and ready pickups</li>
             <li>Repairs, custom work, and service management</li>
             <li>Jewelry inventory and store operations</li>
-            <li>Three days to explore. Card required before access.</li>
+            <li>7 days to explore. Card required before access.</li>
           </ul>
           <p className="trial-fine">
-            <OfferPrice /> per month per location after three free days unless you cancel. Connected
+            <OfferPrice /> per month per location after 7 free days unless you cancel. Connected
             services may have separate fees.
           </p>
           <BetaRateNote />
+          <div className="trial-later"><strong>Prefer January?</strong><p>Add a January demo to your trial using the option in the form, or <Link href="/schedule-demo?intent=reminder">get a January reminder</Link> without starting a subscription.</p><Link href="/schedule-demo?demo_month=2027-01">Request a demo without a trial</Link></div>
           <Link className="trial-text-link" href="/guided-demo">
             Take a guided tour first
           </Link>
         </div>
-        <TrialForm initialLocations={locations} />
+        <TrialForm initialLocations={locations} initialJanuaryDemo={query.demo_month === "2027-01"} />
       </div>
       <footer className="trial-footer">
         Linkd · Built for jewelry stores

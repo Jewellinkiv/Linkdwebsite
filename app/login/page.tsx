@@ -21,7 +21,7 @@ export default function LoginPage() {
           <a className="button button-secondary" href="https://pos.linkd.com/login?via=jewellink">Continue with JewelLink</a>
           <p className="trial-fine">If your company has not connected Linkd yet, contact your administrator or <a href="mailto:support@jewellink.com">support</a> to connect the existing company before starting a separate trial.</p>
         </div>
-        <p>New to Linkd? <Link className="trial-text-link" href="/start">Start your 3-day free trial</Link>.</p>
+        <p>New to Linkd? <Link className="trial-text-link" href="/start">Start your 7-day free trial</Link>.</p>
       </div>
       <TrialForm mode="signin" />
     </div>

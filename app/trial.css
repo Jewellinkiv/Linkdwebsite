@@ -103,3 +103,5 @@
   .trial-layout:has(.trial-progress) .trial-copy > a { display: none; }
   .trial-layout:has(.trial-progress) .trial-columns { gap: 24px; }
 }
+
+.trial-demo-option{padding:18px;border:1px solid #c6d5e7;border-radius:12px;background:#f0f5ff;margin-bottom:24px}.trial-demo-option .trial-check{margin:0}.trial-later{padding:20px 0;margin:20px 0;border-top:1px solid #c6d5e7;border-bottom:1px solid #c6d5e7;font-size:16px;line-height:1.6}.trial-later p{margin:8px 0}.trial-later a{color:#1d49b7;text-decoration:underline}

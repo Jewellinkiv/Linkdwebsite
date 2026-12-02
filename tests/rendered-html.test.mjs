@@ -849,7 +849,7 @@ test("keeps the early-access form accessible and mobile-friendly", async () => {
   assert.match(form, /name="sourceUrl"/);
   assert.match(form, /name="referrer"/);
   assert.match(form, /function setSourcePath/);
-  assert.match(form, /form\.reset\(\);\s*setSourcePath\(\);/);
+  assert.match(form, /form\.reset\(\);\s*setDemoMonth\(initialDemoMonth\);\s*setSourcePath\(\);/);
   assert.match(form, /inputMode="email"/);
   assert.match(form, /inputMode="tel"/);
   assert.match(form, /name="interests"/);
@@ -1145,7 +1145,7 @@ test("trial pricing and signup preserve the main website brand and approved term
     assert.match(html, /premier-header/);
     assert.doesNotMatch(html, /Magnolia Jewelers|jewelry-home/);
     if (path.startsWith("/start")) {
-      assert.match(html, /\$498/);
+      assert.match(html, /\$998/);
       assert.match(html, /What makes your store special/);
       assert.match(html, /Step 1 of 3/);
       assert.match(html, /Already use Linkd or JewelLink/);
@@ -1153,7 +1153,7 @@ test("trial pricing and signup preserve the main website brand and approved term
       assert.doesNotMatch(html, /No (credit )?card required|not authorize a charge/);
     }
     if (path === "/pricing") {
-      assert.match(html, /\$249/);
+      assert.match(html, /\$499/);
       assert.doesNotMatch(html, /JewelLink LLC/);
       assert.match(html, /Card required|Credit card required/);
     }
@@ -1189,7 +1189,7 @@ test("legal center exposes every document and signup links to the published term
   }
   assert.match(html, /Linkd is a service of JewelLink LLC/);
   assert.match(html, /December 1, 2026/);
-  assert.match(html, /lifetime of their continuous Linkd subscription/);
+  assert.doesNotMatch(html, /for the lifetime of (?:their|your) continuous/);
   const signup = await (await render("/start")).text();
   assert.match(signup, /href="\/legal#terms"/);
   assert.match(signup, /href="\/legal#privacy"/);
@@ -1248,4 +1248,35 @@ test("schedule-demo page offers an honest scheduling request", async () => {
   assert.match(html, /not a confirmed appointment/);
   assert.match(html, /No credit card/);
   assert.match(html, /https:\/\/linkd.com\/schedule-demo/);
+});
+
+test("January reminders and trial demos route distinct follow-up requests without requiring a phone", async () => {
+  const originalFetch = globalThis.fetch;
+  const env = { POSTMARK_SERVER_TOKEN: "test", POSTMARK_FROM_EMAIL: "Linkd <no-reply@linkd.com>" };
+  const previous = Object.fromEntries(Object.keys(env).map(key => [key, process.env[key]]));
+  Object.assign(process.env, env);
+  let delivered;
+  globalThis.fetch = async (url, init) => {
+    assert.equal(String(url), "https://api.postmarkapp.com/email");
+    delivered = JSON.parse(init.body);
+    return Response.json({ MessageID: "synthetic", ErrorCode: 0 });
+  };
+  const body = {name: "Synthetic", email: "test@example.invalid", company: "Synthetic Store", preferredTiming: "January 2027"};
+  try {
+    for (const requestType of ["reminder", "trial-demo"]) {
+      const result = await request("/api/inquiry", { method: "POST", headers: {"content-type":"application/json"}, body: JSON.stringify({...body, requestType}) }, env);
+      assert.equal(result.status, 200);
+      assert.equal(delivered.To, "support@jewellink.com");
+      assert.match(delivered.Subject, requestType === "reminder" ? /reminder request.*email in January/ : /demo request.*checkout not confirmed/);
+      assert.match((await result.json()).message, requestType === "reminder" ? /email you in January 2027/ : /confirm your demo time/);
+    }
+    const invalid = await request("/api/inquiry", { method: "POST", headers: {"content-type":"application/json"}, body: JSON.stringify({...body, requestType:"reminder", email:"invalid"}) }, env);
+    assert.equal(invalid.status, 400);
+    globalThis.fetch = async () => Response.json({Message:"Unavailable"}, {status:503});
+    const failed = await request("/api/inquiry", { method: "POST", headers: {"content-type":"application/json"}, body: JSON.stringify({...body, requestType:"reminder"}) }, env);
+    assert.equal(failed.status, 502);
+  } finally {
+    globalThis.fetch = originalFetch;
+    for (const [key, value] of Object.entries(previous)) { if (value === undefined) delete process.env[key]; else process.env[key] = value; }
+  }
 });

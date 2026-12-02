@@ -3,6 +3,7 @@ import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useOffer, BetaRateNote } from "../BetaOffer";
 import { monthlyTotal, money } from "../../lib/trial/plan";
+import { sendJanuaryRequest } from "../../lib/januaryRequest";
 import { signupAndCheckout, SignupCheckoutError } from "../../lib/trial/signupCheckout";
 
 const specialties = [
@@ -19,10 +20,12 @@ const revenues = [
   ["2m-5m", "$2–5 million"], ["over-5m", "$5 million+"],
 ];
 
-export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
-  mode?: "signup" | "signin"; initialLocations?: number;
+export default function TrialForm({ mode = "signup", initialLocations = 1, initialJanuaryDemo = false }: {
+  mode?: "signup" | "signin"; initialLocations?: number; initialJanuaryDemo?: boolean;
 }) {
   const offer = useOffer();
+  const [januaryDemo, setJanuaryDemo] = useState(initialJanuaryDemo);
+  const demoRequestSent = useRef(false);
   const [step, setStep] = useState(1);
   const [specialty, setSpecialty] = useState("");
   const [revenue, setRevenue] = useState("");
@@ -58,6 +61,10 @@ export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
         acceptTrialTerms: values.get("acceptTrialTerms") === "on", website: values.get("website"),
       } : { email: values.get("email"), password: values.get("password"), verificationCode: values.get("verificationCode") || undefined };
       if (signup) {
+        if (januaryDemo && !demoRequestSent.current) {
+          await sendJanuaryRequest({ requestType: "trial-demo", name: values.get("name"), email: values.get("email"), company: values.get("storeName"), locations: String(locations), website: values.get("website"), sourceUrl: window.location.href });
+          demoRequestSent.current = true;
+        }
         checkoutKey.current ??= crypto.randomUUID();
         const destination = await signupAndCheckout(payload, { signup: key.current, checkout: checkoutKey.current });
         window.location.assign(destination);
@@ -92,6 +99,7 @@ export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
         </li>)}
       </ol>
     </>}
+    {signup && <div className="trial-demo-option"><label className="trial-check"><input type="checkbox" checked={januaryDemo} disabled={pending || demoRequestSent.current} onChange={event => setJanuaryDemo(event.target.checked)} /><span><strong>Also request a January demo</strong><br />Start my trial now and arrange a personal walkthrough in January 2027.</span></label>{januaryDemo && <p className="trial-fine">Your trial starts after checkout. Billing begins after 7 days unless you cancel; the January demo does not delay billing. Our team will contact you to confirm a time.</p>}{demoRequestSent.current && <p className="trial-fine" role="status">Your January demo request was sent. Continue to finish your trial signup.</p>}</div>}
     <p className="trial-step-caption">{signup ? `Step ${step} of 3 · Credit card required` : "Trial & subscription account"}</p>
     <h2 ref={title} tabIndex={-1}>{!signup ? "Welcome back" : step === 1 ? "What makes your store special?" : step === 2 ? "Tell us about your business" : "Let’s create your account"}</h2>
     {error && <div className="trial-error" role="alert">{error}{accountCreated && <> <Link href="/account">Continue from your account</Link>.</>}{conflict && <> <Link href="/login">Choose your sign-in option</Link> to continue with your existing account.</>}</div>}
@@ -130,11 +138,11 @@ export default function TrialForm({ mode = "signup", initialLocations = 1 }: {
       {!signup && <label>Authenticator code <span className="trial-optional">If two-step verification is enabled</span><input name="verificationCode" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} placeholder="6-digit code" /></label>}
       {signup && <>
         <label className="trial-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-        <label className="trial-check"><input type="checkbox" name="acceptTrialTerms" required /><span>I agree to the <Link href="/legal#terms" target="_blank" rel="noopener noreferrer">Linkd Terms</Link> and acknowledge the <Link href="/legal#privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>. I agree to add a card before accessing Linkd. After three free days, my card will be charged {money(monthlyTotal(locations, offer.monthlyLocationCents))}/month for {locations} {locations === 1 ? "location" : "locations"} ({money(offer.monthlyLocationCents)}/month each), renewing monthly until I cancel. I can cancel in Manage billing before the trial ends to avoid a charge.</span></label>
+        <label className="trial-check"><input type="checkbox" name="acceptTrialTerms" required /><span>I agree to the <Link href="/legal#terms" target="_blank" rel="noopener noreferrer">Linkd Terms</Link> and acknowledge the <Link href="/legal#privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>. I agree to add a card before accessing Linkd. After 7 free days, my card will be charged {money(monthlyTotal(locations, offer.monthlyLocationCents))}/month for {locations} {locations === 1 ? "location" : "locations"} ({money(offer.monthlyLocationCents)}/month each), renewing monthly until I cancel. I can cancel in Manage billing before the trial ends to avoid a charge.</span></label>
       </>}
     </fieldset>
     {signup && <BetaRateNote />}
-    {signup && <div className="trial-total"><span>3 days free, then {locations} {locations === 1 ? "location" : "locations"}</span><strong>{money(monthlyTotal(locations, offer.monthlyLocationCents))}/month</strong><small>Card required. Cancel before the trial ends to avoid a charge.</small></div>}
+    {signup && <div className="trial-total"><span>7 days free, then {locations} {locations === 1 ? "location" : "locations"}</span><strong>{money(monthlyTotal(locations, offer.monthlyLocationCents))}/month</strong><small>Card required. Cancel before the trial ends to avoid a charge.</small></div>}
     <div className="trial-form-actions">
       {signup && step > 1 && !accountCreated && <button className="trial-back" type="button" disabled={pending} onClick={() => goTo(step - 1)}>Back</button>}
       {!accountCreated && <button className="button button-primary" type="submit" disabled={pending}>{pending ? signup ? "Opening secure checkout…" : "Signing in…" : !signup ? "Sign in" : step < 3 ? "Continue" : "Continue to secure checkout"}</button>}
