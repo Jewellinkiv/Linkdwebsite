@@ -1,4 +1,5 @@
 "use client";
+import { trackAcceptedLead } from "../../integrations/meta-pixel.mjs";
 
 import { getAttribution } from "../../integrations/attribution.mjs";
 
@@ -111,6 +112,7 @@ export default function InquiryForm({ initialDemoMonth = "" }: { initialDemoMont
         throw new Error(result.message || "Unable to send request.");
       }
 
+      trackAcceptedLead(response);
       salesForceId.current = null;
       form.reset();
       setDemoMonth(initialDemoMonth);

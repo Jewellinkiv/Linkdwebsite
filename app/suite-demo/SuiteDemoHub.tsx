@@ -1,4 +1,5 @@
 "use client";
+import { trackAcceptedLead } from "../../integrations/meta-pixel.mjs";
 
 import { getAttribution } from "../../integrations/attribution.mjs";
 import DeviceFrame from "../components/DeviceFrame";
@@ -333,6 +334,7 @@ export default function SuiteDemoHub() {
         return;
       }
 
+      trackAcceptedLead(response);
       salesForceId.current = null;
       setProfile(result.profile);
       window.localStorage.setItem(
