@@ -1,4 +1,5 @@
 "use client";
+import { getAttribution } from "../../../integrations/attribution.mjs";
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useOffer, BetaRateNote } from "../BetaOffer";
@@ -56,6 +57,7 @@ export default function TrialForm({ mode = "signup", initialLocations = 1, initi
     setConflict(false);
     try {
       const payload = signup ? {
+        sourceUrl: window.location.href, tracking: getAttribution(),
         name: values.get("name"), storeName: values.get("storeName"),
         email: values.get("email"), password: values.get("password"), locations,
         onboarding: { specialty, ...(revenue ? { annualRevenue: revenue } : {}) },
