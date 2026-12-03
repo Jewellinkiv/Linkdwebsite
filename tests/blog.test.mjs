@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { isPublished, publishedArticles } from "../app/lib/blog/publishing.mjs";
 const dir = new URL("../content/blog/", import.meta.url);
-const articles = (await Promise.all((await readdir(dir)).filter(file => file.endsWith(".json")).map(async file => JSON.parse(await readFile(new URL(file, dir), "utf8"))))).sort((a,b) => Date.parse(a.publishAt) - Date.parse(b.publishAt));
+const allArticles = (await Promise.all((await readdir(dir)).filter(file => file.endsWith(".json")).map(async file => JSON.parse(await readFile(new URL(file, dir), "utf8"))))).sort((a,b) => Date.parse(a.publishAt) - Date.parse(b.publishAt));
+const articles = allArticles.filter(a=>a.series!=='JewelLink Journal Winter 2027');
+const holiday = allArticles.filter(a=>a.series==='JewelLink Journal Winter 2027');
 const first = articles[0];
 
 test("editorial series has 30 complete, distinct guides with valid links and Central release times", async () => {
@@ -91,7 +93,7 @@ test("same built worker releases articles at request time across pages, homepage
     assert.ok(!(await request("/blog?category=Repairs")).text.includes(`/blog/${first.slug}`));
   });
   await atTime("2027-03-11T15:00:00Z",async()=>{
-    assert.equal(((await request("/blog/feed.xml")).text.match(/<item>/g)||[]).length,30);
+    assert.equal(((await request("/blog/feed.xml")).text.match(/<item>/g)||[]).length,allArticles.length);
     for(const article of articles) {
       const result=await request(`/blog/${article.slug}`);
       assert.equal(result.response.status,200,article.slug);
@@ -117,4 +119,19 @@ test("public Pages artifacts contain no future article bodies and sitemap is rou
     }
   }
   await scan(new URL("../dist/pages/",import.meta.url));
+});
+
+
+test("holiday article keeps the Journal photo, source credit, checklist and discovery links",async()=>{
+ assert.equal(holiday.length,1);assert.equal(new Set(allArticles.map(a=>a.slug)).size,allArticles.length);
+ for(const a of holiday){
+  assert.equal(a.status,'published');assert.ok(a.journalPhoto);assert.ok(a.body.split(/\s+/).length>=600);
+  assert.doesNotMatch(a.body,/Sissy|Log Cabin|AAMINA|ISRAEL ROMERO|Lorem ipsum/i);
+  assert.match(a.sourceCredit,/William Jones IV/);assert.ok(a.body.includes(a.sourceCredit));
+  assert.ok((await stat(new URL(`../public${a.image}`,import.meta.url))).size>1000);
+  await atTime(a.publishAt,async()=>{
+   const {response,text}=await request('/blog/'+a.slug);assert.equal(response.status,200);assert.ok(text.includes(a.image));assert.ok(text.includes(a.imageAlt));assert.ok(text.includes('Check every holiday promise'));assert.ok(text.includes('request-journal'));
+   for(const path of ['/sitemap.xml','/blog/feed.xml'])assert.ok((await request(path)).text.includes(a.slug));
+  });
+ }
 });
