@@ -2,7 +2,7 @@ export const PIXEL_ID = '1129846359674735';
 export const CONSENT_KEY = 'linkd-advertising-choice-v1';
 const publicPaths = /^\/(?:$|pricing\/?$|schedule-demo\/?$|guided-demo\/?$|suite-demo\/?$|jewelry-pos\/?$|inventory\/?$|repairs\/?$|payments\/?$|accounting\/?$|integrations\/?$|ecosystem\/?$|multi-store\/?$|security\/?$|blog(?:\/[-a-z0-9]+)?\/?$)/;
 export function safePixelPage(value) {
-  try { const u=new URL(value); return u.protocol==='https:'&&['linkd.com','www.linkd.com'].includes(u.hostname)&&publicPaths.test(u.pathname)&&!u.hash&&[...u.searchParams.keys()].every(k=>/^utm_(source|medium|campaign|content|term)$/.test(k)||k==='fbclid'); } catch { return false; }
+  try { const u=new URL(value); return u.protocol==='https:'&&['linkd.com','www.linkd.com'].includes(u.hostname)&&publicPaths.test(u.pathname)&&(!u.hash||/^#(top|main-content|pricing|product|platform|integrations|ecosystem|services|journal|faq|film|feature-(jewelry-pos|crm|inventory|repairs))$/.test(u.hash))&&[...u.searchParams.entries()].every(([k,v])=>/^utm_(source|medium|campaign|content|term)$/.test(k)||k==='fbclid'||(k==='intent'&&v==='onboarding')||(k==='demo_month'&&/^202[67]-(0[1-9]|1[0-2])$/.test(v))); } catch { return false; }
 }
 export function advertisingAllowed() {
   if(typeof window==='undefined'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return false;
