@@ -10,6 +10,8 @@ export type Article = {
   body: string;
   publishAt: string;
   updatedAt?: string;
+  journalPhoto?: boolean;
+  imageAlt?: string;
   status: "draft" | "scheduled" | "published";
   author: string;
   preview: "pos" | "crm" | "inventory" | "repairs" | "countretail" | "jewelhire";

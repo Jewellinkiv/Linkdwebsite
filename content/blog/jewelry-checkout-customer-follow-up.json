@@ -1,0 +1,37 @@
+{
+  "brand": "Linkd",
+  "slug": "jewelry-checkout-customer-follow-up",
+  "title": "Connect holiday checkout to the customer’s next visit—and every promise",
+  "category": "POS workflow",
+  "sourcePdfPages": [
+    13,
+    58
+  ],
+  "photo": "measure-000.jpg",
+  "subject": "Before the final rush: check every customer promise.",
+  "preheader": "A practical holiday checklist for checkout, follow-up, services, and pickup.",
+  "emailIntro": "A completed sale is only one part of a holiday visit. Repairs, special orders, follow-up messages, and promised pickups still need a clear owner.\n\nBefore the final rush, connect checkout to what happens next. Use this guide and its holiday checklist to review open commitments, confirm dates and balances, and make sure every customer promise has a next action.",
+  "body": "A jewelry sale can end with more than a receipt. The customer may need a sizing update, an appraisal, a second appointment, or a reminder about a piece they considered. If that next step lives only in the associate’s memory, the relationship becomes harder to continue.\n\nThe JewelLink Journal’s connected-counter section brings the customer record and the sale into the same operating conversation. The practical lesson is to finish the transaction accurately and make the next commitment explicit.\n\n## Confirm the person before the purchase\n\nSelect the right customer record before relying on its history. Similar names, shared household numbers, and gift purchases require care. Ask enough to confirm identity without reading private details aloud to other customers.\n\nAt fictional Alder & Finch Jewelers, a returning customer purchases earrings and asks whether a necklace from an earlier visit is still available. The wishlist provides context, but the associate still checks the exact item and its current status.\n\n## Review the entire visit at the counter\n\nLinkd brings customer context, the cart, services, balances, and payment into the POS workflow. Review the actual items and any service work before completing the sale. A photograph helps with recognition; an item identifier distinguishes the specific piece being sold.\n\nIf the conversation pauses, Hold/Resume can help the associate return to the sale. On resuming, confirm the customer and cart again. A held sale should not become a reason to skip the final review.\n\n## Separate payment from the next promise\n\nCompleting payment does not complete a future repair, appointment, or customer update. Record those commitments separately, with an owner and realistic timing. Avoid promising automatic synchronization or messaging without checking the store’s configured workflow.\n\n- Confirm the customer and purchased items.\n- Review the total and payment arrangement.\n- Explain any remaining service or pickup step.\n- Assign the follow-up and confirm how the customer prefers to be contacted.\n\n## Make the next associate’s job easier\n\nA useful handoff names the reason for contact. “Customer liked a necklace” is less useful than “Confirm availability of the shorter-chain option before Friday’s appointment.” Keep the note factual and update it when the customer changes direction.\n\n[Explore Linkd](https://linkd.com/) for the operational workspace and [JewelLink](https://www.jewellink.com/) for clienteling and follow-up. The relationship between those roles matters more than repeating the same details in two places; confirm how your store handles ownership and record updates.\n\nFor tomorrow’s practice, choose one sale with a service or wishlist question. Follow it through checkout and ask another associate to explain the next action from the record alone. If they cannot, improve the handoff before adding more steps.\n\n## Check every holiday promise before the final rush\n\nKeep a short open-commitments review for repairs, special orders, layaways, and planned pickups. Confirm the customer, the specific item or job, the owner, and the next action. Distinguish an estimated date from a confirmed promise. If timing changes, assign the customer update and record the result in the appropriate conversation or service record.\n\n- Confirm the item or job can be matched to the customer's record.\n- Review the promised date and current status with the responsible teammate.\n- Check balances and required payment steps before pickup.\n- Confirm the customer's contact preference and who will send the update.\n- Practice the handoff from the counter to the service or fulfillment owner.\n- Review unresolved commitments before closing, rather than waiting for the customer to call.\n\n[JewelLink](https://www.jewellink.com/) supports the ongoing conversation, while [JewelHire](https://jewelhire.com/) can support onboarding the teammates responsible for these handoffs. A checklist is useful only when someone owns the next action and the record reflects what actually happened.\n\n## Get the full Journal\n\n[Download the JewelLink Journal PDF](https://www.jewellink.com/assets/journal/jewellink-journal-winter-2027.pdf), or [request a physical copy for your store](https://www.jewellink.com/talks/#request-journal). Our team will confirm availability and delivery for physical copies.\n\n## About this article\n\nAdapted from William Jones IV’s JewelLink Journal, Winter 2027 Special Innovation Issue. This web adaptation develops the operating lesson for Linkd readers. Store examples are fictional.",
+  "status": "published",
+  "author": "Linkd Editorial Team",
+  "sourceCredit": "Adapted from William Jones IV’s JewelLink Journal, Winter 2027 Special Innovation Issue.",
+  "edition": 7,
+  "description": "Connect jewelry checkout with customer follow-up, review holiday service and pickup promises, and give every open commitment a clear owner.",
+  "answer": "The last moments at the counter can protect everything that happened during the visit. Confirm the customer, review the sale, and make sure the next promise has an owner.",
+  "canonicalUrl": "https://linkd.com/blog/jewelry-checkout-customer-follow-up/",
+  "publishAt": "2026-12-03T11:50:00-06:00",
+  "proposedEmailAt": "2026-12-18T10:00:00-06:00",
+  "proposedDatesOnly": false,
+  "audience": "All subscribed contacts",
+  "series": "JewelLink Journal Winter 2027",
+  "image": "/assets/blog/jewelry-checkout-customer-follow-up.png",
+  "imageAlt": "Close-up of a customer wearing a diamond ring, from the JewelLink Journal.",
+  "preview": "pos",
+  "emailSendAt": "2026-12-18T10:00:00-06:00",
+  "holidaySequence": 5,
+  "consolidatedEditions": [
+    7,
+    10
+  ],
+  "journalPhoto": true
+}
