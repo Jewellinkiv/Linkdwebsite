@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import AdvertisingChoice from "./components/AdvertisingChoice";
 import CampaignAttribution from "./components/CampaignAttribution";
 import { OfferProvider } from "./components/BetaOffer";
 import type { Metadata, Viewport } from "next";
@@ -145,7 +146,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} ${integrationFont.variable} ${editorialFont.variable} antialiased`}
       >
-        <Suspense fallback={null}><CampaignAttribution /></Suspense>
+        <Suspense fallback={null}><CampaignAttribution /><AdvertisingChoice /></Suspense>
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>

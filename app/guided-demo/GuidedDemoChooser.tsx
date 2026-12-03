@@ -1,4 +1,5 @@
 "use client";
+import { trackAcceptedLead } from "../../integrations/meta-pixel.mjs";
 
 import { getAttribution } from "../../integrations/attribution.mjs";
 
@@ -254,6 +255,7 @@ export default function GuidedDemoChooser({
         setLeadStatus("Please retry. Your details could not be confirmed.");
         return;
       }
+      trackAcceptedLead(response);
       salesForceId.current = null;
       setProfile(nextProfile);
     } catch {

@@ -1,3 +1,4 @@
+import { trackAcceptedLead } from "../../integrations/meta-pixel.mjs";
 import { getAttribution } from "../../integrations/attribution.mjs";
 type JanuaryRequest = {
   submissionId?: string;
@@ -21,5 +22,6 @@ export async function sendJanuaryRequest(input: JanuaryRequest, send: typeof fet
   });
   const result = await response.json() as { message?: string };
   if (!response.ok) throw new Error(result.message || "We couldn’t save your January request. Please try again.");
+  trackAcceptedLead(response);
   return result.message || "Your January request was sent.";
 }

@@ -214,8 +214,12 @@ export function withSalesForce(handler, options) {
     if (options.skipEvent && data.event === options.skipEvent) return response;
     const env = options.getEnv ? await options.getEnv() : args[0].env || {};
     try {
-      await deliverIntake(env, options.brand, normalizeIntake(data, options));
-      return response;
+      const payload = normalizeIntake(data, options);
+      const delivered = await deliverIntake(env, options.brand, payload);
+      if (!delivered.enabled) return response;
+      const tracked = new Response(response.body, response);
+      tracked.headers.set("X-Linkd-Lead-ID", payload.submissionId);
+      return tracked;
     } catch {
       return new Response(
         JSON.stringify({

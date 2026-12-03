@@ -12,7 +12,7 @@
     "generate:og": "node scripts/generate-og.mjs",
     "generate:marketing-frames": "node scripts/generate-marketing-frames.mjs",
     "optimize:assets": "node scripts/optimize-assets.mjs",
-    "test": "npm run build:pages && node --test tests/rendered-html.test.mjs tests/blog.test.mjs tests/attribution.test.mjs sales-force.test.mjs && npm run test:trial",
+    "test": "npm run build:pages && node --test tests/rendered-html.test.mjs tests/blog.test.mjs tests/attribution.test.mjs tests/meta-pixel.test.mjs sales-force.test.mjs && npm run test:trial",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "test:trial": "node --experimental-strip-types --test tests/trial-gateway.test.ts tests/signup-checkout.test.ts tests/january-request.test.ts",
     "build:pages": "npm run build && node scripts/package-pages.mjs",

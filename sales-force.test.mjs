@@ -48,3 +48,16 @@ test('redirect responses cannot send contact data to another destination', async
  }));
  assert.ok(calls<=3);
 });
+test('conversion receipt is returned only after CRM acknowledgement', async () => {
+ const original=globalThis.fetch;
+ const req=()=>new Request('https://linkd.com/api/inquiry',{method:'POST',body:JSON.stringify({submissionId:'confirmed-lead',name:'QA',email:'qa@example.test'})});
+ try {
+  globalThis.fetch=async()=>Response.json({id:'record'});
+  const enabled=withSalesForce(async()=>Response.json({ok:true}),{brand:'linkd',form:'Demo',getEnv:async()=>env});
+  const result=await enabled(req());assert.equal(result.headers.get('X-Linkd-Lead-ID'),'confirmed-lead');assert.deepEqual(await result.json(),{ok:true});
+  const disabled=withSalesForce(async()=>Response.json({ok:true}),{brand:'linkd',form:'Demo',getEnv:async()=>({})});
+  assert.equal((await disabled(req())).headers.get('X-Linkd-Lead-ID'),null);
+  globalThis.fetch=async()=>new Response(null,{status:503});
+  const failed=await enabled(req());assert.equal(failed.status,503);assert.equal(failed.headers.get('X-Linkd-Lead-ID'),null);
+ }finally{globalThis.fetch=original}
+});

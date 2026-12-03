@@ -135,7 +135,7 @@ export const legalDocuments: LegalDocument[] = [
       },
       {
         title: "4. Cookies, storage, and choices",
-        paragraphs: ["The website uses session cookies and browser storage for functions such as account access, demo sessions, and tour progress. Blocking or clearing them may reset progress or prevent sign-in. Your browser provides storage controls. Additional tracking or advertising activity, if introduced, requires appropriate disclosure and any legally required choice before use; this policy is not blanket consent to future tracking."],
+        paragraphs: ["The website uses session cookies and browser storage for functions such as account access, demo sessions, and tour progress. Blocking or clearing them may reset progress or prevent sign-in. Your browser provides storage controls. With your permission, the public marketing website uses the Meta Pixel to share page visits and successful inquiry events with Meta for Facebook and Instagram ad measurement. Meta may receive browser and device information, IP address, page URL and cookie identifiers. We do not send form answers, passwords or payment details through this pixel, and it is not installed on account, login or trial-signup pages. Choose Allow advertising cookies or No thanks in the website notice; use Privacy choices to change your choice. Global Privacy Control and Do Not Track signals prevent this advertising tracking. Declining does not prevent inquiries or access to the website."],
       },
       {
         title: "5. Retention, security, and transfers",
