@@ -1,8 +1,9 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { sendJanuaryRequest } from "../lib/januaryRequest";
 
 export default function JanuaryReminderForm({ onboarding = false }: { onboarding?: boolean }) {
+  const salesForceId = useRef<string | null>(null);
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -11,7 +12,7 @@ export default function JanuaryReminderForm({ onboarding = false }: { onboarding
     const data = new FormData(event.currentTarget);
     setStatus("pending");
     try {
-      setMessage(await sendJanuaryRequest({ requestType: onboarding ? "onboarding" : "reminder", name: data.get("name"), email: data.get("email"), company: data.get("company"), website: data.get("website"), sourceUrl: window.location.href }));
+      setMessage(await sendJanuaryRequest({ submissionId: salesForceId.current ||= crypto.randomUUID(), requestType: onboarding ? "onboarding" : "reminder", name: data.get("name"), email: data.get("email"), company: data.get("company"), website: data.get("website"), sourceUrl: window.location.href }));
       setStatus("success");
     } catch (error) { setStatus("error"); setMessage(error instanceof Error ? error.message : "Please try again."); }
   }
