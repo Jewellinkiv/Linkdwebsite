@@ -62,6 +62,44 @@ const rejectsStatus = (promise: Promise<unknown>, status: number) =>
     (e: unknown) => e instanceof TrialError && e.status === status,
   );
 
+const salesEnv = { ...env, SALES_FORCE_ENABLED: "true", SALES_FORCE_SIGNING_KEY: "test-only-signing-secret-32-characters" };
+test("validated signup interest reaches sales before provisioning without passwords or false trial claims", async () => {
+  const leads: Record<string, unknown>[] = [];
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const calls: string[] = [];
+    await trialRequest("signup", req("signup", { ...signup,
+      sourceUrl: "https://linkd.com/start?token=private",
+      tracking: {utm_source:"instagram",utm_campaign:"launch",password:"private"},
+    }), salesEnv, async (url, init) => {
+      calls.push(String(url));
+      if (String(url).startsWith("https://sales.linkd.com/")) {
+        const lead = JSON.parse(String(init?.body)); leads.push(lead);
+        assert.equal(lead.email, signup.email);
+        assert.equal(lead.company, signup.storeName);
+        assert.equal(lead.tracking.utm_source, "instagram");
+        assert.match(lead.form, /checkout not confirmed/);
+        assert.doesNotMatch(String(init?.body), /synthetic-test-password|private|password|acceptTrialTerms/);
+        return Response.json({ok:true,id:"same-lead",duplicate:attempt>0});
+      }
+      return success(url,init);
+    });
+    assert.deepEqual(calls,["https://sales.linkd.com/api/webhooks/websites/linkd",`${env.LINKD_TRIAL_API_URL}/signup`]);
+  }
+  assert.equal(leads[0].submissionId, leads[1].submissionId);
+});
+test("a failed sales handoff prevents provisioning and invalid signup never enters sales", async () => {
+  let upstream=0, sales=0;
+  const unavailable: typeof fetch = async url => {
+    if(String(url).startsWith("https://sales.linkd.com/")){sales++;return new Response(null,{status:503});}
+    upstream++;return success(url);
+  };
+  await rejectsStatus(trialRequest("signup",req("signup",signup),salesEnv,unavailable),503);
+  assert.equal(sales,3);assert.equal(upstream,0);
+  sales=0;
+  await rejectsStatus(trialRequest("signup",req("signup",{...signup,acceptTrialTerms:false}),salesEnv,unavailable),400);
+  assert.equal(sales,0);assert.equal(upstream,0);
+});
+
 test("pricing uses integer cents and rejects invalid location counts", () => {
   assert.equal(monthlyTotal(1, 24900), 24900);
   assert.equal(monthlyTotal(2, 24900), 49800);

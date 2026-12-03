@@ -1,4 +1,5 @@
 import { LINKD_PLAN, monthlyTotal, planAt } from "./plan.ts";
+import { deliverIntake, normalizeIntake } from "../../../integrations/sales-force.mjs";
 
 export const TRIAL_COOKIE = "linkd_trial_session";
 const MAX_BODY = 16_384;
@@ -338,6 +339,25 @@ export async function trialRequest(
     !/^[a-f0-9-]{36}$/i.test(idempotency ?? "")
   )
     throw new TrialError(400, "Please reload the form and try again.");
+  if (action === "signup") {
+    // Save the submitted interest before provisioning. This is deliberately a
+    // signup REQUEST, not proof that an account, card-backed trial or payment
+    // exists. A stable key makes retries safe on both sides of this handoff.
+    const submitted = record(input);
+    const validated = record(body);
+    try {
+      await deliverIntake(env, "linkd", normalizeIntake({
+        submissionId: `trial-signup:${idempotency}`,
+        name: validated.name, email: validated.email, company: validated.storeName,
+        locations: validated.locations, requestType: "trial-signup-request",
+        sourceUrl: submitted.sourceUrl || "https://linkd.com/start",
+        tracking: submitted.tracking,
+        message: "Validated trial signup request submitted. Account creation, card setup, trial activation and payment are NOT confirmed by this lead. Follow up on setup and onboarding.",
+      }, { brand: "linkd", form: "Trial signup request — checkout not confirmed", page: "/start" }), fetcher);
+    } catch {
+      throw new TrialError(503, "We couldn’t confirm your signup request. Please retry with the same form.");
+    }
+  }
   let response: Response;
   try {
     response = await fetcher(`${config.url}/${action}`, {
