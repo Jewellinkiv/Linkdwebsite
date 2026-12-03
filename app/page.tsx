@@ -1,5 +1,4 @@
 import LatestArticles from "./components/LatestArticles";
-import { OfferPrice } from "./components/BetaOffer";
 import UsaDevelopmentBadge from "./components/UsaDevelopmentBadge";
 import DeviceFrame from "./components/DeviceFrame";
 import ProductSlider from "./components/ProductSlider";
@@ -354,11 +353,11 @@ export default function Home() {
       <section className="trial-pricing-section combined-trial-section" id="pricing" aria-labelledby="pricing-title">
         <div className="section-copy">
           <p className="eyebrow">See Linkd in action</p>
-          <h2 id="pricing-title">Experience Linkd.<br />In your store.</h2>
-          <p>Bring your team, your information, and your daily workflows together. Try Linkd free for 7 days, then continue for <OfferPrice /> per month per location.</p>
+          <h2 id="pricing-title">Your next chapter.<br />A team beside you.</h2>
+          <p>Get to know the system bringing your store’s daily work together. When you’re ready, we’ll help you plan your migration, prepare your team and find the right time to get started.</p>
           <div className="combined-trial-links">
-            <Link className="button button-secondary" href="/#early-access">Book a personal walkthrough</Link>
-            <Link className="experience-tour-link" href="/suite-demo">Explore Linkd with sample data →</Link>
+            <Link className="button button-secondary" href="/schedule-demo?demo_month=2027-01">Meet Linkd in a personal demo</Link>
+            <Link className="experience-tour-link" href="/suite-demo">Explore Linkd with sample data</Link>
           </div>
         </div>
         <PricingCard />

@@ -141,8 +141,8 @@ export default function TrialForm({ mode = "signup", initialLocations = 1, initi
         <label className="trial-check"><input type="checkbox" name="acceptTrialTerms" required /><span>I agree to the <Link href="/legal#terms" target="_blank" rel="noopener noreferrer">Linkd Terms</Link> and acknowledge the <Link href="/legal#privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>. I agree to add a card before accessing Linkd. After 7 free days, my card will be charged {money(monthlyTotal(locations, offer.monthlyLocationCents))}/month for {locations} {locations === 1 ? "location" : "locations"} ({money(offer.monthlyLocationCents)}/month each), renewing monthly until I cancel. I can cancel in Manage billing before the trial ends to avoid a charge.</span></label>
       </>}
     </fieldset>
-    {signup && <BetaRateNote />}
-    {signup && <div className="trial-total"><span>7 days free, then {locations} {locations === 1 ? "location" : "locations"}</span><strong>{money(monthlyTotal(locations, offer.monthlyLocationCents))}/month</strong><small>Card required. Cancel before the trial ends to avoid a charge.</small></div>}
+    {signup && step === 3 && <BetaRateNote />}
+    {signup && <div className={step === 3 ? "trial-total" : "trial-summary"}><span>7 days free, then {locations} {locations === 1 ? "location" : "locations"}</span><strong>{money(monthlyTotal(locations, offer.monthlyLocationCents))}/month</strong><small>Card required. Cancel before the trial ends to avoid a charge.</small></div>}
     <div className="trial-form-actions">
       {signup && step > 1 && !accountCreated && <button className="trial-back" type="button" disabled={pending} onClick={() => goTo(step - 1)}>Back</button>}
       {!accountCreated && <button className="button button-primary" type="submit" disabled={pending}>{pending ? signup ? "Opening secure checkout…" : "Signing in…" : !signup ? "Sign in" : step < 3 ? "Continue" : "Continue to secure checkout"}</button>}

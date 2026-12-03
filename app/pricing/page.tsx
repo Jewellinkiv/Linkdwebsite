@@ -1,4 +1,3 @@
-import { OfferPrice } from "../components/BetaOffer";
 import type { Metadata } from "next";
 import PricingCard from "../components/PricingCard";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
@@ -13,12 +12,12 @@ export default function PricingPage() {
     <section className="trial-content trial-pricing-section">
       <div className="trial-copy">
         <p className="eyebrow">Built specifically for jewelry stores</p>
-        <h1>One store or many. One clear price.</h1>
-        <p>Explore Linkd with a 7-day demo account. Credit card required. After 7 free days, your subscription starts automatically unless you cancel.</p>
+        <h1>One connected store. A personal start.</h1>
+        <p>Meet the POS, full CRM, inventory and repair tools bringing your daily work together. Explore first, then plan your next chapter with our team.</p>
         <div className="trial-steps">
           <p><strong>Your jewelry workflows, together</strong><span>Customers, sales, repairs, inventory, balances, and reporting.</span></p>
-          <p><strong>Pay for your locations</strong><span><OfferPrice /> per month per location. Use the calculator to see your monthly total.</span></p>
-          <p><strong>A clear start to your subscription</strong><span>Add your card in Stripe. Billing begins after 7 free days unless you cancel.</span></p>
+          <p><strong>White-glove guidance</strong><span>Personal support with onboarding, migration planning and preparing your team.</span></p>
+          <p><strong>Your timeline, planned together</strong><span>Save your place now, decide in January, or get to know Linkd with a demo.</span></p>
         </div>
         <p>JewelLink, CountRetail, and JewelHire are optional integrations with separate subscriptions. Payment processing and other connected services may have separate fees.</p>
       </div>

@@ -10,20 +10,22 @@ export default function PricingCard() {
   return (
     <div className="trial-pricing-card">
       <div>
-        <p className="eyebrow">{offer.beta ? "Beta pricing · Join by January 8" : "Linkd for jewelers"}</p>
-        <div className="price-figure">
-          {money(offer.monthlyLocationCents)}
-          <span>/ month / location</span>
-        </div>
-        <BetaRateNote />
-        <p>Start with 7 days free. Your subscription begins automatically afterward unless you cancel.</p>
+        <p className="eyebrow">{offer.beta ? "Your invitation to Linkd" : "Linkd for jewelers"}</p>
+        <h3 className="onboarding-title">Save your place.<br />Decide in January.</h3>
+        <p>Join the priority onboarding list for white-glove guidance on migration, team setup and your start timeline.</p>
       </div>
       <ul className="included-list">
-        <li>Jewelry POS & customer management</li>
-        <li>Repairs, services & custom work</li>
-        <li>Inventory & multi-store operations</li>
-        <li>Reporting, balances & accounting workflows</li>
+        <li>Personal onboarding guidance</li>
+        <li>Migration planning for your store</li>
+        <li>Priority scheduling with our team</li>
+        <li>Time to explore before you decide</li>
       </ul>
+      <Link className="button button-primary" href="/schedule-demo?intent=onboarding">Save my onboarding spot</Link>
+      <p className="pricing-fine">No card or commitment. Our team will confirm your plan and timing.</p>
+      <p><Link href="/schedule-demo?demo_month=2027-01">Just want a demo? Meet Linkd in January.</Link></p>
+      <details className="pricing-details"><summary>Trial & pricing details</summary>
+      <p>Explore Linkd free for 7 days, then {money(offer.monthlyLocationCents)}/month/location unless you cancel.</p>
+      <BetaRateNote />
       <div className="location-calculator">
         <label htmlFor="pricing-locations">Your locations</label>
         <div>
@@ -60,14 +62,15 @@ export default function PricingCard() {
           <span>/ month after trial</span>
         </output>
       </div>
+      </details>
       <Link
-        className="button button-primary"
+        className="button button-secondary"
         href={`/start?locations=${locations}`}
       >
         Start your 7-day free trial
       </Link>
       <p className="pricing-fine">
-        Credit card required. Cancel before your trial ends to avoid a charge. Connected services and payment processing may have separate fees.
+        Trial: 7 days free, then {money(offer.monthlyLocationCents)}/month/location. Credit card required; renews monthly unless canceled. Connected services and payment processing may have separate fees.
       </p>
     </div>
   );

@@ -59,7 +59,7 @@ export async function POST(request: Request) {
     return jsonResponse({ message: "Thanks." });
   }
 
-  const requestType = payload.requestType === "reminder" || payload.requestType === "trial-demo" ? payload.requestType : "demo";
+  const requestType = payload.requestType === "onboarding" || payload.requestType === "reminder" || payload.requestType === "trial-demo" ? payload.requestType : "demo";
   const inquiry = {
     requestType,
     name: field(payload.name),
@@ -145,7 +145,7 @@ export async function POST(request: Request) {
   }
 
   return jsonResponse({
-    message: requestType === "reminder" ? "Thanks. Our team will email you in January 2027. No trial or subscription has been started." : "Thanks. The Linkd team has your request and will contact you to confirm your demo time.",
+    message: requestType === "onboarding" ? "Thanks. Your priority onboarding request is with the Linkd team. We’ll contact you in January 2027 to plan migration and confirm your start timeline. No trial or subscription has been started." : requestType === "reminder" ? "Thanks. Our team will email you in January 2027. No trial or subscription has been started." : "Thanks. The Linkd team has your request and will contact you to confirm your demo time.",
   });
 }
 
@@ -178,7 +178,7 @@ function isEmail(value: string) {
 }
 
 function requestLabel(type: string) {
-  return type === "reminder" ? "January 2027 reminder request — email in January" : type === "trial-demo" ? "January 2027 demo request with trial signup (checkout not confirmed)" : "demo request";
+  return type === "onboarding" ? "priority onboarding request — January 2027 migration and start planning" : type === "reminder" ? "January 2027 reminder request — email in January" : type === "trial-demo" ? "January 2027 demo request with trial signup (checkout not confirmed)" : "demo request";
 }
 
 function buildTextEmail(inquiry: SanitizedInquiry) {
