@@ -38,7 +38,7 @@ export function SiteHeader({ current, demoHref = "/suite-demo" }: SiteHeaderProp
       {primaryLinks.map((item) => <Link key={item.key} href={item.href} aria-current={current === item.key ? "location" : undefined} onClick={(event) => scrollCurrentPageHash(event, item.href, pathname)}>{item.label}</Link>)}
       <Link href={demoHref}>Guided demo</Link>
     </nav>
-    <div className="simple-header-actions"><Link className="button button-secondary header-signup" href="/start">{offer.beta ? "Join the Beta" : "Start free trial"}</Link><Link className="button button-primary header-login" href="https://pos.linkd.com/">Log in</Link></div>
+    <div className="simple-header-actions"><Link className="button button-secondary header-signup" href={offer.beta ? "/schedule-demo?intent=onboarding" : "/start"}>{offer.beta ? "Save your spot" : "Start free trial"}</Link><Link className="button button-primary header-login" href="https://pos.linkd.com/">Log in</Link></div>
   </header></div>;
 }
 

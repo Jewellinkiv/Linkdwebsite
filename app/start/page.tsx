@@ -1,4 +1,4 @@
-import { OfferPrice, BetaRateNote } from "../components/BetaOffer";
+import { OfferPrice } from "../components/BetaOffer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
@@ -45,8 +45,7 @@ export default async function StartPage({
             <OfferPrice /> per month per location after 7 free days unless you cancel. Connected
             services may have separate fees.
           </p>
-          <BetaRateNote />
-          <div className="trial-later"><strong>Prefer January?</strong><p>Add a January demo to your trial using the option in the form, or <Link href="/schedule-demo?intent=reminder">get a January reminder</Link> without starting a subscription.</p><Link href="/schedule-demo?demo_month=2027-01">Request a demo without a trial</Link></div>
+          <div className="trial-later"><strong>Explore now. Plan your next chapter.</strong><p>Prefer to decide after the holidays? <Link href="/schedule-demo?intent=onboarding">Save your onboarding spot</Link> for white-glove migration planning in January, without starting a subscription.</p><Link href="/schedule-demo?demo_month=2027-01">Request a demo without a trial</Link></div>
           <Link className="trial-text-link" href="/guided-demo">
             Take a guided tour first
           </Link>

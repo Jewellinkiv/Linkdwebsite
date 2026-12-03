@@ -105,3 +105,11 @@
 }
 
 .trial-demo-option{padding:18px;border:1px solid #c6d5e7;border-radius:12px;background:#f0f5ff;margin-bottom:24px}.trial-demo-option .trial-check{margin:0}.trial-later{padding:20px 0;margin:20px 0;border-top:1px solid #c6d5e7;border-bottom:1px solid #c6d5e7;font-size:16px;line-height:1.6}.trial-later p{margin:8px 0}.trial-later a{color:#1d49b7;text-decoration:underline}
+
+/* Keep the invitation prominent and trial terms readable before checkout. */
+.trial-pricing-card .onboarding-title { font-size: 2rem; line-height: 1.2; letter-spacing: -.03em; color: var(--premier-ink); margin: 16px 0; }
+.pricing-details { border-top: 1px solid var(--premier-line); padding: 18px 0; margin: 20px 0 4px; }
+.pricing-details summary { cursor: pointer; font-size: 1rem; font-weight: 650; }
+.trial-summary { margin: 20px 0; font-size: .875rem; line-height: 1.7; }
+.trial-summary strong { margin-left: 8px; font-weight: 500; }
+.trial-summary small { display: block; font-size: inherit; }

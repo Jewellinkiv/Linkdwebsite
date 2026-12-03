@@ -1263,12 +1263,12 @@ test("January reminders and trial demos route distinct follow-up requests withou
   };
   const body = {name: "Synthetic", email: "test@example.invalid", company: "Synthetic Store", preferredTiming: "January 2027"};
   try {
-    for (const requestType of ["reminder", "trial-demo"]) {
+    for (const requestType of ["reminder", "trial-demo", "onboarding"]) {
       const result = await request("/api/inquiry", { method: "POST", headers: {"content-type":"application/json"}, body: JSON.stringify({...body, requestType}) }, env);
       assert.equal(result.status, 200);
       assert.equal(delivered.To, "support@jewellink.com");
-      assert.match(delivered.Subject, requestType === "reminder" ? /reminder request.*email in January/ : /demo request.*checkout not confirmed/);
-      assert.match((await result.json()).message, requestType === "reminder" ? /email you in January 2027/ : /confirm your demo time/);
+      assert.match(delivered.Subject, requestType === "onboarding" ? /priority onboarding request.*migration and start planning/ : requestType === "reminder" ? /reminder request.*email in January/ : /demo request.*checkout not confirmed/);
+      assert.match((await result.json()).message, requestType === "onboarding" ? /priority onboarding request.*No trial or subscription/s : requestType === "reminder" ? /email you in January 2027/ : /confirm your demo time/);
     }
     const invalid = await request("/api/inquiry", { method: "POST", headers: {"content-type":"application/json"}, body: JSON.stringify({...body, requestType:"reminder", email:"invalid"}) }, env);
     assert.equal(invalid.status, 400);
