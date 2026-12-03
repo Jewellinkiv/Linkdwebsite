@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {safePixelPage,CONSENT_KEY,trackPage,trackAcceptedLead,chooseAdvertising} from '../integrations/meta-pixel.mjs';
 test('Meta tracking excludes credentials, account pages and tokenized URLs',()=>{
- for(const path of ['/','/pricing','/schedule-demo?utm_source=instagram&fbclid=click','/blog/jewelry-crm'])assert.equal(safePixelPage('https://linkd.com'+path),true,path);
+ for(const path of ['/','/pricing','/schedule-demo?utm_source=instagram&fbclid=click','/blog/jewelry-crm','/schedule-demo?intent=onboarding','/schedule-demo?demo_month=2027-01','/#pricing'])assert.equal(safePixelPage('https://linkd.com'+path),true,path);
  for(const path of ['/account','/login','/start','/suite-demo?resumeToken=secret','/?email=owner@example.com','/#secret','/api/trial/session'])assert.equal(safePixelPage('https://linkd.com'+path),false,path);
  assert.equal(safePixelPage('https://linkd.com.evil.test/'),false);
 });
