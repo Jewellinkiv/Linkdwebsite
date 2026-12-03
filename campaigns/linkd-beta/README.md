@@ -11,6 +11,8 @@ Draft: https://us21.admin.mailchimp.com/campaigns/edit?id=12758642
 - Optional product tour, January demo, seven-day trial and January reminder.
 - Trial disclosure remains visible near the trial link: card required, $499/month/location after seven days, monthly renewal unless canceled. A later demo does not delay billing.
 - No lifetime-price promise or unsupported performance claim. Full CRM included; connected services may have separate subscriptions.
-- State: unsent draft. Only separately authorized tests may be sent.
+- State: Mailchimp accepted the approved blast for sending on December 3, 2026 at 9:02 a.m. Central to 21,145 subscribed contacts. Campaign success page confirmed the email is on its way to inboxes; delivery is still processing.
+
+Final layout: product photo, blue trial button, video, trial explainer/terms, then feature sections.
 
 Source: `email.html`. Existing logo, screenshot and trailer assets are preserved.
