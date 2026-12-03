@@ -1,3 +1,4 @@
+import { withSalesForce } from "../../../integrations/sales-force.mjs";
 import { NextResponse } from "next/server";
 
 const POSTMARK_ENDPOINT = "https://api.postmarkapp.com/email";
@@ -46,7 +47,7 @@ type SanitizedInquiry = {
   interests: string[];
 };
 
-export async function POST(request: Request) {
+async function originalPOST(request: Request) {
   let payload: InquiryPayload;
 
   try {
@@ -252,3 +253,5 @@ function escapeHtml(value: string) {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
 }
+
+export const POST = withSalesForce(originalPOST, { brand: "linkd", form: (data) => ({ onboarding: "Priority onboarding request", reminder: "January reminder request", "trial-demo": "January demo with trial signup" }[String(data.requestType)] || "Demo request"), page: "/schedule-demo", getEnv: async () => ({ ...process.env, ...await loadRuntimeEnv() }) });

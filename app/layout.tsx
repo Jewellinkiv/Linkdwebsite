@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import CampaignAttribution from "./components/CampaignAttribution";
 import { OfferProvider } from "./components/BetaOffer";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Manrope, Inter, Newsreader } from "next/font/google";
@@ -143,6 +145,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} ${integrationFont.variable} ${editorialFont.variable} antialiased`}
       >
+        <Suspense fallback={null}><CampaignAttribution /></Suspense>
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>

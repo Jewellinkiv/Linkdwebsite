@@ -1,5 +1,7 @@
 "use client";
 
+import { getAttribution } from "../../integrations/attribution.mjs";
+
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
 const interestOptions = [
@@ -27,6 +29,7 @@ const demoFocusOptions = [
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
 export default function InquiryForm({ initialDemoMonth = "" }: { initialDemoMonth?: string } = {}) {
+  const salesForceId = useRef<string | null>(null);
   const [demoMonth, setDemoMonth] = useState(initialDemoMonth);
   const [selected, setSelected] = useState<string[]>([
     "Payment processing",
@@ -100,7 +103,7 @@ export default function InquiryForm({ initialDemoMonth = "" }: { initialDemoMont
       const response = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, tracking: getAttribution(), submissionId: salesForceId.current ||= crypto.randomUUID() }),
       });
       const result = (await response.json()) as { message?: string };
 
@@ -108,6 +111,7 @@ export default function InquiryForm({ initialDemoMonth = "" }: { initialDemoMont
         throw new Error(result.message || "Unable to send request.");
       }
 
+      salesForceId.current = null;
       form.reset();
       setDemoMonth(initialDemoMonth);
       setSourcePath();

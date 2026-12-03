@@ -1,4 +1,6 @@
 "use client";
+
+import { getAttribution } from "../../integrations/attribution.mjs";
 import DeviceFrame from "../components/DeviceFrame";
 
 import Image from "next/image";
@@ -127,6 +129,7 @@ const storySlides = [
 ] as const;
 
 export default function SuiteDemoHub() {
+  const salesForceId = useRef<string | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [sessionChecked, setSessionChecked] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -303,6 +306,8 @@ export default function SuiteDemoHub() {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
+          tracking: getAttribution(),
+          submissionId: salesForceId.current ||= crypto.randomUUID(),
           name: String(form.get("name") || "").trim(),
           storeName: String(form.get("storeName") || "").trim(),
           email: String(form.get("email") || "").trim(),
@@ -328,6 +333,7 @@ export default function SuiteDemoHub() {
         return;
       }
 
+      salesForceId.current = null;
       setProfile(result.profile);
       window.localStorage.setItem(
         SUITE_ACCESS_STORAGE_KEY,

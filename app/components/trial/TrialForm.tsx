@@ -25,6 +25,7 @@ export default function TrialForm({ mode = "signup", initialLocations = 1, initi
 }) {
   const offer = useOffer();
   const [januaryDemo, setJanuaryDemo] = useState(initialJanuaryDemo);
+  const demoRequestId = useRef<string | null>(null);
   const demoRequestSent = useRef(false);
   const [step, setStep] = useState(1);
   const [specialty, setSpecialty] = useState("");
@@ -62,7 +63,7 @@ export default function TrialForm({ mode = "signup", initialLocations = 1, initi
       } : { email: values.get("email"), password: values.get("password"), verificationCode: values.get("verificationCode") || undefined };
       if (signup) {
         if (januaryDemo && !demoRequestSent.current) {
-          await sendJanuaryRequest({ requestType: "trial-demo", name: values.get("name"), email: values.get("email"), company: values.get("storeName"), locations: String(locations), website: values.get("website"), sourceUrl: window.location.href });
+          await sendJanuaryRequest({ submissionId: demoRequestId.current ||= crypto.randomUUID(), requestType: "trial-demo", name: values.get("name"), email: values.get("email"), company: values.get("storeName"), locations: String(locations), website: values.get("website"), sourceUrl: window.location.href });
           demoRequestSent.current = true;
         }
         checkoutKey.current ??= crypto.randomUUID();
