@@ -61,3 +61,22 @@ test('conversion receipt is returned only after CRM acknowledgement', async () =
   const failed=await enabled(req());assert.equal(failed.status,503);assert.equal(failed.headers.get('X-Linkd-Lead-ID'),null);
  }finally{globalThis.fetch=original}
 });
+test('server Lead and browser receipt share one ID; Meta failure does not lose the accepted inquiry', async () => {
+ const original=globalThis.fetch, calls=[];
+ try {
+  globalThis.fetch=async(url,init)=>{
+   calls.push(String(url));
+   if(String(url).startsWith('https://graph.facebook.com/')) {
+    const e=JSON.parse(init.body).data[0]; assert.equal(e.event_name,'Lead');assert.equal(e.event_id,'confirmed-lead');
+    assert.equal(e.event_source_url,'https://linkd.com/schedule-demo');
+    assert.doesNotMatch(init.body,/qa@example|password|QA/);
+    return Response.json({error:'unavailable'},{status:503});
+   }
+   return Response.json({id:'record'});
+  };
+  const wrapped=withSalesForce(async()=>Response.json({ok:true}),{brand:'linkd',form:'Demo',page:'/schedule-demo',getEnv:async()=>({...env,META_CONVERSIONS_ACCESS_TOKEN:'test-only'})});
+  const result=await wrapped(new Request('https://linkd.com/api/inquiry',{method:'POST',headers:{cookie:'linkd-advertising-choice-v1=allow','user-agent':'Test browser','cf-connecting-ip':'192.0.2.1'},body:JSON.stringify({submissionId:'confirmed-lead',name:'QA',email:'qa@example.test'})}));
+  assert.equal(result.status,200);assert.equal(result.headers.get('X-Linkd-Lead-ID'),'confirmed-lead');
+  assert.deepEqual(calls,['https://sales.linkd.com/api/webhooks/websites/linkd','https://graph.facebook.com/v25.0/1129846359674735/events']);
+ } finally {globalThis.fetch=original;}
+});
