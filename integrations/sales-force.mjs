@@ -1,3 +1,4 @@
+import { sendMetaEvent } from './meta-conversions.mjs';
 /** Server-only adapter for existing validated marketing form handlers.
  * Enable after deploying Sales Force: SALES_FORCE_ENABLED=true and a brand-specific
  * SALES_FORCE_SIGNING_KEY. Never expose these values in browser JavaScript.
@@ -162,7 +163,7 @@ export async function deliverIntake(env, brand, payload, send = fetch) {
       if (result.ok) return { enabled: true };
       if (result.status < 500 && result.status !== 429)
         throw new Error("Sales Force rejected the submission");
-    } catch (error) {
+    } catch {
       if (attempt === 2)
         throw new Error("Sales Force could not confirm receipt");
     }
@@ -217,6 +218,10 @@ export function withSalesForce(handler, options) {
       const payload = normalizeIntake(data, options);
       const delivered = await deliverIntake(env, options.brand, payload);
       if (!delivered.enabled) return response;
+      if (options.brand === 'linkd') await sendMetaEvent(request, env, {
+        name: 'Lead', id: payload.submissionId,
+        url: `https://linkd.com${options.page || '/'}`,
+      });
       const tracked = new Response(response.body, response);
       tracked.headers.set("X-Linkd-Lead-ID", payload.submissionId);
       return tracked;

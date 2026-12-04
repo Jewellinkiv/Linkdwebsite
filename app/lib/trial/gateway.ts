@@ -1,6 +1,8 @@
 import { LINKD_PLAN, monthlyTotal, planAt } from "./plan.ts";
 import { deliverIntake, normalizeIntake } from "../../../integrations/sales-force.mjs";
 
+import { sendMetaEvent } from "../../../integrations/meta-conversions.mjs";
+
 export const TRIAL_COOKIE = "linkd_trial_session";
 const MAX_BODY = 16_384;
 const MAX_RESPONSE = 32_768;
@@ -346,7 +348,7 @@ export async function trialRequest(
     const submitted = record(input);
     const validated = record(body);
     try {
-      await deliverIntake(env, "linkd", normalizeIntake({
+      const receipt = await deliverIntake(env, "linkd", normalizeIntake({
         submissionId: `trial-signup:${idempotency}`,
         name: validated.name, email: validated.email, company: validated.storeName,
         locations: validated.locations, requestType: "trial-signup-request",
@@ -354,6 +356,9 @@ export async function trialRequest(
         tracking: submitted.tracking,
         message: "Validated trial signup request submitted. Account creation, card setup, trial activation and payment are NOT confirmed by this lead. Follow up on setup and onboarding.",
       }, { brand: "linkd", form: "Trial signup request — checkout not confirmed", page: "/start" }), fetcher);
+      if (receipt.enabled) await sendMetaEvent(request, env, {
+        name: "Lead", id: `trial-signup:${idempotency}`, url: "https://linkd.com/start",
+      }, fetcher);
     } catch {
       throw new TrialError(503, "We couldn’t confirm your signup request. Please retry with the same form.");
     }

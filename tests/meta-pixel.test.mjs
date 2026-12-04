@@ -6,6 +6,25 @@ test('Meta tracking excludes credentials, account pages and tokenized URLs',()=>
  for(const path of ['/account','/login','/start','/suite-demo?resumeToken=secret','/?email=owner@example.com','/#secret','/api/trial/session'])assert.equal(safePixelPage('https://linkd.com'+path),false,path);
  assert.equal(safePixelPage('https://linkd.com.evil.test/'),false);
 });
+test('browser and server PageViews share an ID; an SDK error cannot break a successful form',async()=>{
+ const oldFetch=globalThis.fetch, posted=[];
+ const store=new Map([[CONSENT_KEY,'allow']]);
+ globalThis.localStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+ globalThis.window={location:{href:'https://linkd.com/pricing?utm_source=instagram'}};globalThis.location=window.location;
+ globalThis.document={referrer:'',createElement:()=>({}),head:{appendChild(){}},cookie:''};
+ Object.defineProperty(globalThis,'navigator',{configurable:true,value:{globalPrivacyControl:false,doNotTrack:null}});
+ globalThis.fetch=async(url,options)=>{posted.push({url,...JSON.parse(options.body)});return new Response(null,{status:204});};
+ try {
+  trackPage(); trackPage();
+  assert.equal(posted.length,1);assert.equal(posted[0].url,window.location.href);
+  const page=window.fbq.queue.find(a=>a[2]==='PageView');assert.equal(page[4].eventID,posted[0].id);
+  assert.match(document.cookie,/linkd-advertising-choice-v1=allow/);
+  window.fbq=()=>{throw new Error('SDK failure');};
+  assert.doesNotThrow(()=>trackAcceptedLead(new Response('{}',{headers:{'X-Linkd-Lead-ID':'sdk-failure-lead'}})));
+  assert.doesNotThrow(()=>chooseAdvertising('decline'));
+  assert.match(document.cookie,/Max-Age=0/);
+ } finally {globalThis.fetch=oldFetch;}
+});
 test('Meta events require visitor choice and confirmed CRM receipt; retries deduplicate',()=>{
  const store=new Map(),scripts=[];
  globalThis.localStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};

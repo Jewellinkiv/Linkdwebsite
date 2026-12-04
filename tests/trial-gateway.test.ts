@@ -63,6 +63,36 @@ const rejectsStatus = (promise: Promise<unknown>, status: number) =>
   );
 
 const salesEnv = { ...env, SALES_FORCE_ENABLED: "true", SALES_FORCE_SIGNING_KEY: "test-only-signing-secret-32-characters" };
+test("consented signup sends a deduplicated Lead after CRM acceptance, before provisioning", async () => {
+  const calls: string[] = [];
+  await trialRequest("signup", req("signup", signup, {
+    cookie: "linkd-advertising-choice-v1=allow", "user-agent": "Test browser", "cf-connecting-ip": "192.0.2.1",
+  }), { ...salesEnv, META_CONVERSIONS_ACCESS_TOKEN: "test-only" }, async (url, init) => {
+    calls.push(String(url));
+    if (String(url).startsWith("https://sales.linkd.com/")) return Response.json({ id: "test-record" });
+    if (String(url).startsWith("https://graph.facebook.com/")) {
+      const data = JSON.parse(String(init?.body)).data[0];
+      assert.equal(data.event_name, "Lead");
+      assert.equal(data.event_id, "trial-signup:12345678-1234-4234-a234-123456789abc");
+      assert.equal(data.event_source_url, "https://linkd.com/start");
+      assert.doesNotMatch(String(init?.body), /owner@example|password|Synthetic|Demo Owner|StartTrial/);
+      // Advertising failure must not block account provisioning.
+      return Response.json({ error: "Unavailable" }, { status: 503 });
+    }
+    return success(url, init);
+  });
+  assert.deepEqual(calls, ["https://sales.linkd.com/api/webhooks/websites/linkd", "https://graph.facebook.com/v25.0/1129846359674735/events", env.LINKD_TRIAL_API_URL + "/signup"]);
+});
+test("CRM rejection cannot produce an advertising conversion or provision an account", async () => {
+  const calls: string[] = [];
+  await rejectsStatus(trialRequest("signup", req("signup", signup, {
+    cookie: "linkd-advertising-choice-v1=allow", "user-agent": "Test browser", "cf-connecting-ip": "192.0.2.1",
+  }), { ...salesEnv, META_CONVERSIONS_ACCESS_TOKEN: "test-only" }, async (url) => {
+    calls.push(String(url)); return new Response(null, { status: 503 });
+  }), 503);
+  assert.ok(calls.length > 0);
+  assert.ok(calls.every(url => url === "https://sales.linkd.com/api/webhooks/websites/linkd"));
+});
 test("validated signup interest reaches sales before provisioning without passwords or false trial claims", async () => {
   const leads: Record<string, unknown>[] = [];
   for (let attempt = 0; attempt < 2; attempt++) {
