@@ -1,12 +1,11 @@
 "use client";
-import { trackAcceptedLead } from "../../integrations/meta-pixel.mjs";
+import { trackEngagement } from "../../integrations/meta-pixel.mjs";
 
-import { getAttribution } from "../../integrations/attribution.mjs";
 import DeviceFrame from "../components/DeviceFrame";
 
 import Image from "next/image";
 import Link from "next/link";
-import { FormEvent, Fragment, KeyboardEvent, TouchEvent, useEffect, useRef, useState } from "react";
+import { Fragment, KeyboardEvent, TouchEvent, useEffect, useRef, useState } from "react";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import styles from "./suite-demo.module.css";
 
@@ -130,11 +129,7 @@ const storySlides = [
 ] as const;
 
 export default function SuiteDemoHub() {
-  const salesForceId = useRef<string | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [sessionChecked, setSessionChecked] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [status, setStatus] = useState("");
   const [activeSlide, setActiveSlide] = useState(0);
   const [linkdProgress, setLinkdProgress] = useState<LinkdProgress>({
     completedIds: [],
@@ -142,9 +137,8 @@ export default function SuiteDemoHub() {
   });
   const [suiteProgress, setSuiteProgress] = useState<SuiteProgress>({});
   const touchStart = useRef<number | null>(null);
-  const formHeadingRef = useRef<HTMLHeadingElement>(null);
   const activeStory = storySlides[activeSlide];
-  const unlocked = Boolean(profile);
+
 
   useEffect(() => {
     const readLinkdProgress = () => {
@@ -231,6 +225,7 @@ export default function SuiteDemoHub() {
   }, []);
 
   const rememberTourLaunch = (target: typeof products[number]["target"]) => {
+    trackEngagement("ViewContent", target);
     if (target === "linkd") return;
     const previous = suiteProgress[target];
     const next = {
@@ -243,7 +238,6 @@ export default function SuiteDemoHub() {
 
   useEffect(() => {
     let cancelled = false;
-    const accessRequired = new URLSearchParams(window.location.search).get("access") === "required";
 
     const readDurableAccess = () => {
       try {
@@ -281,79 +275,14 @@ export default function SuiteDemoHub() {
         if (cancelled) return;
         if (result.ok && result.profile) {
           setProfile(result.profile);
-        } else if (!(await restoreDurableAccess()) && accessRequired) {
-          setStatus("Enter your details once to open every guided product tour.");
-        }
+        } else { await restoreDurableAccess(); }
       })
-      .catch(() => undefined)
-      .finally(() => {
-        if (!cancelled) setSessionChecked(true);
-      });
+      .catch(() => undefined);
 
     return () => {
       cancelled = true;
     };
   }, []);
-
-  async function unlockTours(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitting(true);
-    setStatus("");
-    const form = new FormData(event.currentTarget);
-    const params = new URLSearchParams(window.location.search);
-
-    try {
-      const response = await fetch("/api/suite-demo-access", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          tracking: getAttribution(),
-          submissionId: salesForceId.current ||= crypto.randomUUID(),
-          name: String(form.get("name") || "").trim(),
-          storeName: String(form.get("storeName") || "").trim(),
-          email: String(form.get("email") || "").trim(),
-          website: String(form.get("website") || ""),
-          sourcePath: `${window.location.pathname}${window.location.search}`,
-          sourceUrl: window.location.href,
-          referrer: document.referrer,
-          utmSource: params.get("utm_source") || "",
-          utmMedium: params.get("utm_medium") || "",
-          utmCampaign: params.get("utm_campaign") || "",
-          utmContent: params.get("utm_content") || "",
-        }),
-      });
-      const result = (await response.json()) as {
-        ok?: boolean;
-        message?: string;
-        profile?: Profile;
-        resumeToken?: string;
-      };
-
-      if (!response.ok || !result.ok || !result.profile || !result.resumeToken) {
-        setStatus(result.message || "Please check your details and try again.");
-        return;
-      }
-
-      trackAcceptedLead(response);
-      salesForceId.current = null;
-      setProfile(result.profile);
-      window.localStorage.setItem(
-        SUITE_ACCESS_STORAGE_KEY,
-        JSON.stringify({ profile: result.profile, resumeToken: result.resumeToken }),
-      );
-      setStatus("Your guided product tours are open.");
-      window.history.replaceState({}, "", window.location.pathname);
-    } catch {
-      setStatus("Suite access is temporarily unavailable. Please try again.");
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
-  function focusAccessForm() {
-    document.getElementById("suite-access")?.scrollIntoView({ behavior: "smooth" });
-    window.setTimeout(() => formHeadingRef.current?.focus(), 450);
-  }
 
   function selectSlide(index: number) {
     const count = storySlides.length;
@@ -388,72 +317,23 @@ export default function SuiteDemoHub() {
     <main className={`premier-page ${styles.suitePage}`}>
       <SiteHeader demoHref="#suite-access" />
 
-      <section className={`${styles.hero} ${unlocked ? styles.heroUnlocked : ""}`}>
+      <section className={`${styles.hero} ${styles.heroUnlocked}`}>
         <aside
-          className={`${styles.accessPanel} ${unlocked ? styles.accessPanelUnlocked : ""}`}
+          className={`${styles.accessPanel} ${styles.accessPanelUnlocked}`}
           id="suite-access"
         >
-          {unlocked ? (
-            <div className={styles.unlockedPanel}>
-              <h1>Welcome, {profile?.name}.</h1>
-              <p>
-                Choose Linkd POS and ERP, or explore JewelLink CRM, CountRetail
-                Analytics, and JewelHire Hiring in the JewelLink System.
-              </p>
-              <div className={styles.unlockedActions}>
-                <a className="button button-primary" href="#tour-heading">
-                  Choose a guided tour
-                </a>
-                <small>Your access and progress stay available in this browser when you return.</small>
-              </div>
+          <div className={styles.unlockedPanel}>
+            <p className={styles.panelEyebrow}>{profile ? `Welcome back, ${profile.name}.` : "Your jewelry store. Connected."}</p>
+            <h1>Choose the product you want to see.</h1>
+            <p>Explore Linkd POS, CRM, repairs, and inventory with guided sample data. Already using JewelLink? See how your next system can fit together.</p>
+            <div className={styles.unlockedActions}>
+              <Link className="button button-primary" href="/guided-demo" onClick={() => rememberTourLaunch("linkd")}>
+                Try the Linkd demo
+              </Link>
+              <a className="button button-secondary" href="#tour-heading">Explore every product</a>
+              <small>No form. No credit card. Your tour progress stays in this browser.</small>
             </div>
-          ) : (
-            <>
-              <p className={styles.panelEyebrow}>Guided tour access</p>
-              <h1 ref={formHeadingRef} tabIndex={-1}>Choose the product you want to see.</h1>
-              <p>Enter your details once, then explore Linkd or any JewelLink System walkthrough without another form.</p>
-              <form className={styles.accessForm} onSubmit={unlockTours}>
-                <fieldset disabled={submitting}>
-                  <label>
-                    <span>Your name</span>
-                    <input name="name" autoComplete="name" placeholder="Murphy Jones" required />
-                  </label>
-                  <label>
-                    <span>Jewelry store</span>
-                    <input
-                      name="storeName"
-                      autoComplete="organization"
-                      placeholder="Murphy Jewelers"
-                      required
-                    />
-                  </label>
-                  <label>
-                    <span>Work email</span>
-                    <input
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      inputMode="email"
-                      placeholder="murphy@murphyjewelers.com"
-                      required
-                    />
-                  </label>
-                  <label className={styles.honeypot} aria-hidden="true">
-                    <span>Website</span>
-                    <input name="website" tabIndex={-1} autoComplete="off" />
-                  </label>
-                  <button className="button button-primary" type="submit">
-                    {submitting ? "Opening your tours…" : "Open the guided tours"}
-                  </button>
-                </fieldset>
-              </form>
-              <p className={styles.formStatus} aria-live="polite">{status}</p>
-              <small><Link href="/legal#demo">Demo information</Link> · <Link href="/legal#privacy">Privacy</Link></small>
-              <small>
-                {sessionChecked ? "One submission. No installation. Guided sample data only." : "Checking existing tour access…"}
-              </small>
-            </>
-          )}
+          </div>
         </aside>
       </section>
 
@@ -462,9 +342,7 @@ export default function SuiteDemoHub() {
           <p className="eyebrow">One introduction. Choose your product.</p>
           <h2 id="tour-heading">Explore Linkd or the JewelLink System.</h2>
           <p>
-            {unlocked
-              ? "Every tour is open. Start anywhere and return for the others."
-              : "Preview every product now. Enter your details once to start any tour."}
+            Every tour is open. Start anywhere and return for the others.
           </p>
         </div>
 
@@ -514,7 +392,7 @@ export default function SuiteDemoHub() {
                 </div>
               ) : null}
             <article
-              className={`${styles.tourCard} ${product.target === "linkd" ? styles.linkdTourCard : ""} ${styles[product.accent]} ${unlocked ? styles.tourCardUnlocked : ""}`}
+              className={`${styles.tourCard} ${product.target === "linkd" ? styles.linkdTourCard : ""} ${styles[product.accent]} ${styles.tourCardUnlocked}`}
             >
               <div className={styles.cardVisual}>
                 {product.target === "jewelhire" || product.target === "countretail" ? <DeviceFrame preview={product.target} /> : product.target === "jewellink" ? <Image src="/assets/integrations/jewellink-product-suite.webp" alt="JewelLink with fictional demo customers and staff" width={1686} height={933} unoptimized /> : <DeviceFrame><Image
@@ -535,18 +413,12 @@ export default function SuiteDemoHub() {
                 <p>{product.description}</p>
                 <footer>
                   <span>{detail}</span>
-                  {unlocked ? (
-                    <a
-                      href={`/api/suite-demo-launch?target=${product.target}`}
-                      onClick={() => rememberTourLaunch(product.target)}
-                    >
-                      {tourAction} <span aria-hidden="true">→</span>
-                    </a>
-                  ) : (
-                    <button type="button" onClick={focusAccessForm}>
-                      Enter details to start <span aria-hidden="true">→</span>
-                    </button>
-                  )}
+                  <a
+                    href={product.target === "linkd" ? "/guided-demo" : `/api/suite-demo-launch?target=${product.target}`}
+                    onClick={() => rememberTourLaunch(product.target)}
+                  >
+                    {tourAction} <span aria-hidden="true">→</span>
+                  </a>
                 </footer>
               </div>
             </article>
@@ -627,15 +499,13 @@ export default function SuiteDemoHub() {
       </section>
 
       <section className={styles.finalCta}>
-        <p className="eyebrow">One short form. Every guided tour.</p>
-        <h2>{unlocked ? "Your guided tours are waiting." : "Explore every product without starting over."}</h2>
+        <p className="eyebrow">See it first. Talk when you are ready.</p>
+        <h2>Want to see how it fits your store?</h2>
         <p>
           Explore POS and store management, customer relationships, store
           analytics, and hiring at your own pace.
         </p>
-        <a className="button button-primary" href={unlocked ? "#tour-heading" : "#suite-access"}>
-          {unlocked ? "Choose a tour" : "Open the guided tours"}
-        </a>
+        <Link className="button button-primary" href="/schedule-demo">Talk with our team</Link>
       </section>
 
       <SiteFooter demoHref="#suite-access" />

@@ -1,4 +1,5 @@
 // Server only. Never import this module from a client component.
+import { engagementData, ENGAGEMENT_EVENTS } from './engagement-events.mjs';
 import { PIXEL_ID, CONSENT_KEY, safePixelPage } from './meta-pixel.mjs';
 
 function cookie(request, name) {
@@ -14,7 +15,9 @@ export function serverAdvertisingAllowed(request) {
 
 export async function sendMetaEvent(request, env, event, send = fetch) {
   if (!env.META_CONVERSIONS_ACCESS_TOKEN || !serverAdvertisingAllowed(request)) return { status: 'skipped' };
-  if (!['PageView', 'Lead'].includes(event.name) || !/^[a-zA-Z0-9:-]{1,200}$/.test(event.id || '')) return { status: 'invalid' };
+  if (!['PageView', 'Lead', ...ENGAGEMENT_EVENTS].includes(event.name) || !/^[a-zA-Z0-9:-]{1,200}$/.test(event.id || '')) return { status: 'invalid' };
+  const customData = ENGAGEMENT_EVENTS.includes(event.name) ? engagementData(event.name, event.content) : {};
+  if (!customData) return { status: 'invalid' };
   let url;
   try { url = new URL(event.url); } catch { return { status: 'invalid' }; }
   // The signup event is supplied only by the validated server signup handler.
@@ -33,7 +36,8 @@ export async function sendMetaEvent(request, env, event, send = fetch) {
   if (!ua || !(userData.client_ip_address || userData.fbp || userData.fbc)) return { status: 'unmatched' };
   const payload = { data: [{ event_name: event.name, event_id: event.id,
     event_time: Math.floor(Date.now() / 1000), action_source: 'website',
-    event_source_url: url.origin + url.pathname, user_data: userData }] };
+    event_source_url: url.origin + url.pathname, user_data: userData,
+    ...(Object.keys(customData).length ? { custom_data: customData } : {}) }] };
   try {
     const response = await send(`https://graph.facebook.com/v25.0/${PIXEL_ID}/events`, {
       method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(4000),
@@ -52,7 +56,7 @@ export async function sendMetaEvent(request, env, event, send = fetch) {
   }
 }
 
-export async function pageViewRequest(request, env, send = fetch) {
+async function publicEventRequest(request, env, send, engagement = false) {
   const origin = new URL(request.url).origin;
   const headers = { 'Cache-Control': 'no-store' };
   if (request.method !== 'POST' || !['https://linkd.com', 'https://www.linkd.com'].includes(origin)
@@ -73,6 +77,10 @@ export async function pageViewRequest(request, env, send = fetch) {
     }
     data = JSON.parse(text + decoder.decode());
   } catch { return new Response(null, { status: 400, headers }); }
-  const result = await sendMetaEvent(request, env, { name: 'PageView', id: data?.id, url: data?.url }, send);
+  if (engagement && !engagementData(data?.name, data?.content)) return new Response(null, { status: 400, headers });
+  const result = await sendMetaEvent(request, env, { name: engagement ? data.name : 'PageView', id: data?.id, url: data?.url, ...(engagement ? {content: data.content} : {}) }, send);
   return new Response(null, { status: result.status === 'invalid' ? 400 : result.status === 'failed' ? 502 : 204, headers });
 }
+
+export function pageViewRequest(request, env, send = fetch) { return publicEventRequest(request, env, send); }
+export function engagementRequest(request, env, send = fetch) { return publicEventRequest(request, env, send, true); }
