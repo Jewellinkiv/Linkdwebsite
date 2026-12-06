@@ -1,11 +1,10 @@
 "use client";
-import { trackAcceptedLead } from "../../integrations/meta-pixel.mjs";
+import { trackEngagement } from "../../integrations/meta-pixel.mjs";
 
-import { getAttribution } from "../../integrations/attribution.mjs";
 
 import Image from "next/image";
 import Link from "next/link";
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import CustomStory from "./CustomStory";
 import CustomerStory from "./CustomerStory";
 import InvoiceAiStory from "./InvoiceAiStory";
@@ -163,10 +162,8 @@ function firstName(name: string) {
 
 export default function GuidedDemoChooser({
   initialProfile = null,
-  suiteAccess = false,
 }: GuidedDemoChooserProps) {
-  const salesForceId = useRef<string | null>(null);
-  const [profile, setProfile] = useState<DemoProfile | null>(initialProfile);
+  const profile = initialProfile;
   const [selectedId, setSelectedId] = useState(workflows[0].id);
   const [confirmedId, setConfirmedId] = useState<string | null>(null);
   const [activeWorkflow, setActiveWorkflow] = useState<string | null>(null);
@@ -175,7 +172,6 @@ export default function GuidedDemoChooser({
   const [exploredIds, setExploredIds] = useState<string[]>([]);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
   const [progressLoaded, setProgressLoaded] = useState(false);
-  const [leadStatus, setLeadStatus] = useState("");
 
   const selectedWorkflow = useMemo(
     () => workflows.find((workflow) => workflow.id === selectedId) ?? workflows[0],
@@ -224,59 +220,8 @@ export default function GuidedDemoChooser({
     );
   }, [completedIds, exploredIds, progressLoaded]);
 
-  async function enterDemo(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const nextProfile = {
-      name: String(form.get("name") || "").trim(),
-      storeName: String(form.get("storeName") || "").trim(),
-      email: String(form.get("email") || "").trim(),
-    };
-
-    if (!nextProfile.name || !nextProfile.storeName || !nextProfile.email) return;
-
-    try {
-      const response = await fetch("/api/demo-access", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          tracking: getAttribution(),
-          submissionId: salesForceId.current ||= crypto.randomUUID(),
-          ...nextProfile,
-          website: String(form.get("website") || ""),
-          sourcePath: `${window.location.pathname}${window.location.search}`,
-          sourceUrl: window.location.href,
-          referrer: document.referrer,
-        }),
-        keepalive: true,
-      });
-
-      if (!response.ok) {
-        setLeadStatus("Please retry. Your details could not be confirmed.");
-        return;
-      }
-      trackAcceptedLead(response);
-      salesForceId.current = null;
-      setProfile(nextProfile);
-    } catch {
-      setLeadStatus("Please retry. Your details could not be confirmed.");
-    }
-  }
-
-  function changeProfile() {
-    setProfile(null);
-    setActiveWorkflow(null);
-    setServiceWorkspaceActive(false);
-    setOwnerArea("Reports");
-    setExploredIds([]);
-    setCompletedIds([]);
-    setSelectedId(workflows[0].id);
-    setConfirmedId(null);
-    setLeadStatus("");
-    window.localStorage.removeItem(PROGRESS_STORAGE_KEY);
-  }
-
   function markExplored(workflowId: string) {
+    trackEngagement("ViewContent", workflowId);
     setExploredIds((current) => current.includes(workflowId) ? current : [...current, workflowId]);
   }
 
@@ -303,6 +248,7 @@ export default function GuidedDemoChooser({
   }
 
   function completeWorkflow(workflowId: string) {
+    trackEngagement("LinkdDemoComplete", workflowId);
     markExplored(workflowId);
     setCompletedIds((current) =>
       current.includes(workflowId) ? current : [...current, workflowId],
@@ -441,20 +387,13 @@ export default function GuidedDemoChooser({
                 <span>{profile?.storeName || "Interactive product tour"}</span>
               </div>
             </div>
-            <p className={styles.leadStatus} aria-live="polite">{leadStatus}</p>
-            {suiteAccess ? (
-              <Link className={styles.outlineButton} href="/suite-demo#tour-heading">
-                Back to all suite tours
-              </Link>
-            ) : (
-              <button
-                className={styles.outlineButton}
-                type="button"
-                onClick={changeProfile}
-              >
-                Change demo details
-              </button>
-            )}
+            <p>No signup needed. Explore with sample data.</p>
+            <Link className={styles.outlineButton} href="/schedule-demo">
+              Talk through your store with us
+            </Link>
+            <Link className={styles.outlineButton} href="/suite-demo#tour-heading">
+              Explore all product tours
+            </Link>
             <div className={styles.divider} />
             <div className={styles.progressHeading}>
               <span>WORKFLOWS EXPLORED</span>
@@ -621,75 +560,6 @@ export default function GuidedDemoChooser({
       </div>
       )}
 
-      {!profile ? (
-        <div className={styles.gateBackdrop} role="presentation">
-          <section
-            aria-labelledby="demo-gate-title"
-            aria-modal="true"
-            className={styles.gateCard}
-            role="dialog"
-          >
-            <div className={styles.gateBrand}>
-              <span className={styles.gateMark}>L</span>
-              <span>LINKD GUIDED DEMO</span>
-            </div>
-            <p className={styles.gateEyebrow}>GUIDED DEMO ACCESS</p>
-            <h2 id="demo-gate-title">Create your demo store.</h2>
-            <p className={styles.gateIntro}>
-              Enter your details to open interactive Linkd workflows using sample data.
-            </p>
-
-            <form onSubmit={enterDemo}>
-              <input
-                className={styles.hiddenField}
-                name="website"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-              />
-              <div className={styles.gateFields}>
-                <label>
-                  Your name
-                  <input
-                    name="name"
-                    autoComplete="name"
-                    placeholder="Murphy Jones"
-                    autoFocus
-                    required
-                  />
-                </label>
-                <label>
-                  Store name
-                  <input
-                    name="storeName"
-                    autoComplete="organization"
-                    placeholder="Murphy Jewelers"
-                    required
-                  />
-                </label>
-                <label className={styles.emailField}>
-                  Email
-                  <input
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    placeholder="murphy@murphyjewelers.com"
-                    required
-                  />
-                </label>
-              </div>
-              <button className={styles.gateButton} type="submit">
-                Enter the guided demo <span aria-hidden="true">→</span>
-              </button>
-            </form>
-
-            <p className={styles.consentCopy}>
-              By continuing, you agree that Linkd may contact you about this demo. No live store data is used. <Link href="/legal#demo">Demo information</Link> · <Link href="/legal#privacy">Privacy</Link>.
-            </p>
-          </section>
-        </div>
-      ) : null}
     </main>
   );
 }

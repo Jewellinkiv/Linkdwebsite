@@ -174,6 +174,8 @@ test("server-renders the guided Linkd workflow chooser", async () => {
   );
 
   assert.match(html, /Guided Demo/i);
+  assert.doesNotMatch(html, /aria-modal="true"|Create your demo store/i);
+  assert.match(html, /No signup needed/i);
   assert.match(html, /Sample data/i);
   assert.match(html, /Make a sale/i);
   assert.match(html, /Repair intake/i);
@@ -183,9 +185,9 @@ test("server-renders the guided Linkd workflow chooser", async () => {
   assert.match(html, /Know the customer/i);
   assert.match(html, /Run the day as an owner/i);
   assert.match(html, /security exception/i);
-  assert.match(html, /name="name"/i);
-  assert.match(html, /name="storeName"/i);
-  assert.match(html, /name="email"/i);
+  assert.doesNotMatch(html, /name="name"/i);
+  assert.doesNotMatch(html, /name="storeName"/i);
+  assert.doesNotMatch(html, /name="email"/i);
   assert.doesNotMatch(html, /name="phone"|name="locations"/i);
   assert.doesNotMatch(html, /Open with sample demo details/i);
   assert.match(chooser, /linkd-guided-demo-progress-v1/);
@@ -215,62 +217,21 @@ test("validates guided-demo access without caching responses", async () => {
   assert.match(result.message, /valid email/i);
 });
 
-test("server-renders one access gate for Linkd and JewelLink System tours", async () => {
+test("opens every suite tour without requesting contact information", async () => {
   const response = await render("/suite-demo");
   assert.equal(response.status, 200);
   const html = await response.text();
-  const sitemap = await readFile(
-    new URL("../content/site-sitemap.xml", import.meta.url),
-    "utf8",
-  );
-  const source = await readFile(
-    new URL("../app/suite-demo/SuiteDemoHub.tsx", import.meta.url),
-    "utf8",
-  );
-  const styles = await readFile(
-    new URL("../app/suite-demo/suite-demo.module.css", import.meta.url),
-    "utf8",
-  );
-
-  assert.doesNotMatch(html, /One introduction\. Four guided experiences\./i);
   assert.match(html, /Choose the product you want to see/i);
-  assert.match(html, /<h1[^>]*>Choose the product you want to see\.<\/h1>/i);
-  assert.match(html, /name="name"/i);
-  assert.match(html, /name="storeName"/i);
-  assert.match(html, /name="email"/i);
-  assert.match(html, /Open the guided tours/i);
-  assert.match(html, /Linkd/i);
-  assert.match(html, /JewelLink/i);
-  assert.match(html, /CountRetail/i);
-  assert.match(html, /JewelHire/i);
-  assert.match(html, /POS and store management/i);
-  assert.match(html, /Works independently/i);
-  assert.match(html, /When connected/i);
-  assert.match(html, /Explore Linkd or the JewelLink System/i);
-  assert.match(html, /Cloud POS and ERP/i);
-  assert.match(html, /The JewelLink System/i);
-  assert.ok(html.indexOf("Explore Linkd or the JewelLink System") < html.indexOf("JewelLink System story"));
-  assert.match(source, /Welcome, \{profile\?\.name\}/);
-  assert.match(source, /Choose Linkd POS and ERP/);
-  assert.match(source, /JewelHire Hiring in the JewelLink System/);
-  assert.doesNotMatch(source, /<SiteHeader current="ecosystem"/);
-  assert.doesNotMatch(source, /Suite access unlocked/);
-  assert.doesNotMatch(source, /unlockMark/);
-  assert.match(source, /accessPanelUnlocked/);
-  assert.match(styles, /\.accessPanelUnlocked\s*\{[^}]*max-width: 760px/s);
-  assert.match(styles, /\.unlockedActions > a\s*\{[^}]*width: auto/s);
-  assert.match(styles, /border: 2px solid var\(--card-border\)/);
-  assert.match(styles, /border-radius: 999px/);
-  assert.doesNotMatch(html, /noindex/i);
-  assert.match(sitemap, /https:\/\/linkd\.com\/suite-demo/);
-  assert.match(source, /linkd-guided-demo-progress-v1/);
-  assert.match(source, /Continue guided tour/);
-  assert.match(source, /linkd-suite-demo-access-v1/);
-  assert.match(source, /linkd-suite-product-progress-v1/);
-  assert.match(source, /rememberTourLaunch/);
-  assert.match(source, /productProgress\.complete/);
-  assert.match(source, /resumeToken/);
-  assert.match(source, /stay available in this browser when you return/);
+  assert.match(html, /No form. No credit card/i);
+  assert.doesNotMatch(html, /<form|name="email"|Enter details to start/i);
+  assert.match(html, /href="\/guided-demo"/);
+  for (const target of ["jewellink", "countretail", "jewelhire"]) {
+    assert.ok(html.includes(`/api/suite-demo-launch?target=${target}`));
+  }
+  assert.match(html, /Talk with our team/);
+  const launch = await request("/api/suite-demo-launch?target=linkd");
+  assert.equal(launch.status, 303);
+  assert.equal(new URL(launch.headers.get("location")).pathname, "/guided-demo");
 });
 
 test("validates suite-demo leads and keeps responses uncached", async () => {
@@ -365,6 +326,16 @@ test("one suite submission launches and verifies every product without PII in UR
     assert.match(direct.headers.get("location"), /\/guided-demo$/);
 
     for (const target of ["jewellink", "countretail", "jewelhire"]) {
+      const guest = await request(`/api/suite-demo-launch?target=${target}`, { redirect: "manual" }, env);
+      assert.equal(guest.status, 303);
+      const guestPass = new URL(guest.headers.get("location")).searchParams.get("pass");
+      const guestVerification = await request("/api/suite-demo-verify", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ pass: guestPass, target }),
+      }, env);
+      assert.deepEqual(await guestVerification.json(), {
+        ok: true, profile: { name: "Guest", storeName: "Your Jewelry Store" },
+      });
       const launch = await request(`/api/suite-demo-launch?target=${target}`, {
         headers: { cookie: cookiePair },
         redirect: "manual",

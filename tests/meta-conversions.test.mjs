@@ -61,3 +61,20 @@ test('a rejected or unavailable Meta service does not reject the lead', async ()
   for (const send of [async()=>{throw Error('network')}, async()=>Response.json({error:{message:'Rejected'}},{status:400}), async()=>Response.json({events_received:0})])
     assert.equal((await sendMetaEvent(request(),env,{...event,name:'Lead'},send)).status,'failed');
 });
+
+test('engagement cannot manufacture leads or transmit arbitrary contact data', async () => {
+  const { engagementRequest } = await import('../integrations/meta-conversions.mjs');
+  const sent = [];
+  const send = async (_, init) => { sent.push(JSON.parse(init.body).data[0]); return Response.json({ events_received: 1 }); };
+  for (const body of [
+    { name: 'Lead' }, { name: 'Purchase' }, { name: 'ViewContent', content: 'owner@example.com' },
+    { name: 'LinkdVideoStart', content: 'private' },
+  ]) assert.equal((await engagementRequest(request({}, { id: 'engagement-1', url: 'https://linkd.com/guided-demo', ...body }), env, send)).status, 400);
+  assert.equal(sent.length, 0);
+  assert.equal((await engagementRequest(request({}, { id: 'engagement-2', url: 'https://linkd.com/guided-demo', name: 'ViewContent', content: 'make-a-sale', email: 'private@example.com' }), env, send)).status, 204);
+  assert.equal(sent[0].event_name, 'ViewContent');
+  assert.deepEqual(sent[0].custom_data, {content_name: 'make-a-sale', content_category: 'guided_demo'});
+  assert.doesNotMatch(JSON.stringify(sent), /private@example/);
+  assert.equal((await engagementRequest(request({cookie:''}, { id: 'engagement-3', url: 'https://linkd.com/guided-demo', name: 'LinkdDemoComplete', content: 'make-a-sale' }), env, send)).status, 204);
+  assert.equal(sent.length, 1);
+});

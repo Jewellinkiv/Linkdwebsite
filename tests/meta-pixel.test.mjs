@@ -43,3 +43,28 @@ test('Meta events require visitor choice and confirmed CRM receipt; retries dedu
  chooseAdvertising('decline');trackAcceptedLead(new Response('{}',{headers:{'X-Linkd-Lead-ID':'qa-event-2'}}));assert.equal(queue.filter(a=>a[2]==='Lead').length,1);
  navigator.globalPrivacyControl=true;chooseAdvertising('allow');window.location.href='https://linkd.com/pricing';trackPage();assert.equal(queue.filter(a=>a[2]==='PageView').length,1);
 });
+
+test('engagement deduplicates browser/server copies and transient retries reuse IDs', async () => {
+ const {trackEngagement,deliverBrowserEvent} = await import('../integrations/meta-pixel.mjs');
+ const oldFetch=globalThis.fetch, posted=[];
+ const store=new Map([[CONSENT_KEY,'allow']]);
+ globalThis.localStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+ globalThis.window={location:{href:'https://linkd.com/guided-demo'}};
+ globalThis.document={referrer:'',createElement:()=>({}),head:{appendChild(){}},cookie:''};
+ Object.defineProperty(globalThis,'navigator',{configurable:true,value:{globalPrivacyControl:false,doNotTrack:null}});
+ globalThis.fetch=async(url, options)=>{posted.push({endpoint:url,...JSON.parse(options.body)});return new Response(null,{status:204});};
+ try {
+  trackEngagement('ViewContent','make-a-sale');trackEngagement('ViewContent','make-a-sale');
+  trackEngagement('Lead');trackEngagement('ViewContent','private@example.com');
+  assert.equal(posted.length,1);
+  assert.equal(posted[0].endpoint,'/api/meta/engagement');
+  const browserEvent=window.fbq.queue.find(a=>a[2]==='ViewContent');
+  assert.equal(browserEvent[4].eventID,posted[0].id);
+  chooseAdvertising('decline');trackEngagement('LinkdDemoComplete','make-a-sale');assert.equal(posted.length,1);
+  store.set(CONSENT_KEY,'allow');
+  const retries=[];
+  globalThis.fetch=async(_,options)=>{retries.push(JSON.parse(options.body));return new Response(null,{status:retries.length===1?502:204});};
+  await deliverBrowserEvent('/api/meta/page-view',{id:'same-id',url:window.location.href});
+  assert.equal(retries.length,2);assert.equal(retries[0].id,retries[1].id);
+ } finally {globalThis.fetch=oldFetch;}
+});

@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackEngagement } from "../../integrations/meta-pixel.mjs";
 import styles from "./ProductFilm.module.css";
 
 export default function ProductFilm() {
+  const watched = useRef(0);
+  const previousTime = useRef(0);
   const videoRef = useRef<HTMLVideoElement>(null);
   const visible = useRef(false);
   const pausedByViewer = useRef(false);
@@ -49,7 +52,18 @@ export default function ProductFilm() {
     <div className={styles.frame}>
       <video ref={videoRef} width={1920} height={1080} playsInline muted={muted} loop controls preload="none"
         poster="/assets/video/linkd-trailer-v5-demo-poster.webp" aria-label="Linkd product tour" aria-describedby="film-description"
-        onPlay={() => { pausedByViewer.current = false; }}
+        onPlay={() => { pausedByViewer.current = false; previousTime.current = videoRef.current?.currentTime ?? 0; }}
+        onTimeUpdate={() => {
+          const video = videoRef.current;
+          if (!video) return;
+          const delta = video.currentTime - previousTime.current;
+          previousTime.current = video.currentTime;
+          if (visible.current && !document.hidden && !video.paused && delta > 0 && delta < 2) {
+            watched.current += delta;
+            trackEngagement("LinkdVideoStart");
+            if (watched.current >= 15) trackEngagement("LinkdVideo15Seconds");
+          }
+        }}
         onPause={() => {
           if (visible.current && !document.hidden && !reducedMotion.current) pausedByViewer.current = true;
         }}

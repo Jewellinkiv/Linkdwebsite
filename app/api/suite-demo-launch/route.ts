@@ -26,20 +26,16 @@ export async function GET(request: Request) {
     return NextResponse.redirect(suiteUrl, 303);
   }
 
-  const secret = await getSuiteDemoSecret();
-  const profile = await openSuiteDemoToken({
-    audience: SUITE_SESSION_AUDIENCE,
-    secret,
-    token: readCookie(request, SUITE_DEMO_COOKIE),
-  });
-
-  if (!profile) {
-    return NextResponse.redirect(suiteUrl, 303);
-  }
-
   if (target === "linkd") {
     return NextResponse.redirect(new URL("/guided-demo", requestUrl), 303);
   }
+
+  const secret = await getSuiteDemoSecret();
+  const profile = (await openSuiteDemoToken({
+    audience: SUITE_SESSION_AUDIENCE,
+    secret,
+    token: readCookie(request, SUITE_DEMO_COOKIE),
+  })) ?? { name: "Guest", storeName: "Your Jewelry Store" };
 
   const pass = await sealSuiteDemoToken({
     audience: target,
