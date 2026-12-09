@@ -155,6 +155,7 @@ export default function RootLayout({
           {/* eslint-disable-next-line react-hooks/purity */}
           <OfferProvider initialNow={Date.now()}>{children}</OfferProvider>
         </div>
+        <script src="https://pos.linkd.com/command-webchat.js?v=20261209" defer />
       </body>
     </html>
   );
