@@ -78,3 +78,18 @@ test('engagement cannot manufacture leads or transmit arbitrary contact data', a
   assert.equal((await engagementRequest(request({cookie:''}, { id: 'engagement-3', url: 'https://linkd.com/guided-demo', name: 'LinkdDemoComplete', content: 'make-a-sale' }), env, send)).status, 204);
   assert.equal(sent.length, 1);
 });
+
+test('demo engagement remains distinct from a lead and exposes delivery status', async () => {
+ const {engagementRequest}=await import('../integrations/meta-conversions.mjs');
+ const received=[];
+ const send=async(_,init)=>{received.push(JSON.parse(init.body).data[0]);return Response.json({events_received:1});};
+ const body={id:'engaged-demo-qa',url:'https://linkd.com/guided-demo',name:'LinkdDemoEngaged',content:'customer-story'};
+ const accepted=await engagementRequest(request({},body),env,send);
+ assert.equal(accepted.status,204); assert.equal(accepted.headers.get('X-Linkd-Meta-Status'),'accepted');
+ assert.equal(received[0].event_name,'LinkdDemoEngaged'); assert.equal(received[0].custom_data.content_name,'customer-story');
+ const declined=await engagementRequest(request({cookie:''},body),env,send);
+ assert.equal(declined.headers.get('X-Linkd-Meta-Status'),'skipped'); assert.equal(received.length,1);
+ const unavailable=await engagementRequest(request({},body),{},send);
+ assert.equal(unavailable.headers.get('X-Linkd-Meta-Status'),'skipped'); assert.equal(received.length,1);
+ assert.equal((await engagementRequest(request({}, {...body,content:'person@example.com'}),env,send)).status,400);
+});

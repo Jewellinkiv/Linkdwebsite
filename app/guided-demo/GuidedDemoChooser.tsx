@@ -1,5 +1,5 @@
 "use client";
-import { trackEngagement } from "../../integrations/meta-pixel.mjs";
+import { advertisingAllowed, trackEngagement } from "../../integrations/meta-pixel.mjs";
 
 
 import Image from "next/image";
@@ -220,6 +220,30 @@ export default function GuidedDemoChooser({
     );
   }, [completedIds, exploredIds, progressLoaded]);
 
+  useEffect(() => {
+    if (!activeWorkflow) return;
+    let visibleSeconds = 0;
+    let interacted = false;
+    const interaction = (event: Event) => {
+      if (advertisingAllowed() && event.target instanceof Element &&
+          event.target.closest('[data-guided-workflow] button, [data-guided-workflow] input, [data-guided-workflow] select')) {
+        interacted = true;
+      }
+    };
+    const timer = window.setInterval(() => {
+      if (!advertisingAllowed()) { visibleSeconds = 0; interacted = false; return; }
+      if (!document.hidden && document.hasFocus()) visibleSeconds++;
+      if (visibleSeconds >= 30 && interacted) trackEngagement("LinkdDemoEngaged", activeWorkflow);
+    }, 1000);
+    document.addEventListener("click", interaction);
+    document.addEventListener("input", interaction);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("click", interaction);
+      document.removeEventListener("input", interaction);
+    };
+  }, [activeWorkflow]);
+
   function markExplored(workflowId: string) {
     trackEngagement("ViewContent", workflowId);
     setExploredIds((current) => current.includes(workflowId) ? current : [...current, workflowId]);
@@ -248,6 +272,7 @@ export default function GuidedDemoChooser({
   }
 
   function completeWorkflow(workflowId: string) {
+    trackEngagement("LinkdDemoEngaged", workflowId);
     trackEngagement("LinkdDemoComplete", workflowId);
     markExplored(workflowId);
     setCompletedIds((current) =>
@@ -326,6 +351,7 @@ export default function GuidedDemoChooser({
         <strong>{profile?.storeName || "Your Jewelry Store"}</strong>
       </div>
 
+      <div data-guided-workflow={activeWorkflow || undefined}>
       {activeWorkflow === "make-a-sale" ? (
         <MakeSaleStory
           storeName={profile?.storeName || "Murphy Jewelers"}
@@ -560,6 +586,7 @@ export default function GuidedDemoChooser({
       </div>
       )}
 
+      </div>
     </main>
   );
 }
