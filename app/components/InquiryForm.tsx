@@ -131,6 +131,7 @@ export default function InquiryForm({ initialDemoMonth = "" }: { initialDemoMont
   }
 
   return (
+    <>
     <form
       className="inquiry-form"
       onSubmit={handleSubmit}
@@ -299,6 +300,9 @@ export default function InquiryForm({ initialDemoMonth = "" }: { initialDemoMont
       >
         {statusCopy}
       </p>
+      <p className="form-consent"><a href="/contact-team/index.html">Chat with our team and manage text sign-up</a></p>
     </form>
+    <div data-command-signup />
+    </>
   );
 }
