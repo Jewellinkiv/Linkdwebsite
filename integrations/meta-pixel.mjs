@@ -9,7 +9,16 @@ export function advertisingAllowed() {
   if(typeof window==='undefined'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return false;
   try{return localStorage.getItem(CONSENT_KEY)==='allow';}catch{return false;}
 }
-function eligible(){return advertisingAllowed()&&safePixelPage(window.location.href)&&(!document.referrer||safePixelPage(document.referrer)||!document.referrer.includes('linkd.com'));}
+export function safePixelReferrer(value) {
+  if (!value) return true;
+  try {
+    const url = new URL(value);
+    // External link shims can contain our URL in their query. Compare the
+    // hostname, not the whole string, while retaining private-page protection.
+    return !['linkd.com', 'www.linkd.com'].includes(url.hostname) || safePixelPage(value);
+  } catch { return false; }
+}
+function eligible(){return advertisingAllowed()&&safePixelPage(window.location.href)&&safePixelReferrer(document.referrer);}
 function pixel(){
   if(!eligible())return null;
   if(!window.fbq){

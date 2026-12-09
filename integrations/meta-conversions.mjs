@@ -62,7 +62,7 @@ async function publicEventRequest(request, env, send, engagement = false) {
   if (request.method !== 'POST' || !['https://linkd.com', 'https://www.linkd.com'].includes(origin)
       || request.headers.get('origin') !== origin || request.headers.get('sec-fetch-site') === 'cross-site')
     return new Response(null, { status: 403, headers });
-  if (!serverAdvertisingAllowed(request)) return new Response(null, { status: 204, headers });
+  if (!serverAdvertisingAllowed(request)) return new Response(null, { status: 204, headers: {...headers, 'X-Linkd-Meta-Status': 'skipped'} });
   if (!request.headers.get('content-type')?.startsWith('application/json')) return new Response(null, { status: 415, headers });
   let data;
   try {
@@ -79,7 +79,7 @@ async function publicEventRequest(request, env, send, engagement = false) {
   } catch { return new Response(null, { status: 400, headers }); }
   if (engagement && !engagementData(data?.name, data?.content)) return new Response(null, { status: 400, headers });
   const result = await sendMetaEvent(request, env, { name: engagement ? data.name : 'PageView', id: data?.id, url: data?.url, ...(engagement ? {content: data.content} : {}) }, send);
-  return new Response(null, { status: result.status === 'invalid' ? 400 : result.status === 'failed' ? 502 : 204, headers });
+  return new Response(null, { status: result.status === 'invalid' ? 400 : result.status === 'failed' ? 502 : 204, headers: {...headers, 'X-Linkd-Meta-Status': result.status} });
 }
 
 export function pageViewRequest(request, env, send = fetch) { return publicEventRequest(request, env, send); }

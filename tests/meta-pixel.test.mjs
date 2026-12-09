@@ -68,3 +68,21 @@ test('engagement deduplicates browser/server copies and transient retries reuse 
   assert.equal(retries.length,2);assert.equal(retries[0].id,retries[1].id);
  } finally {globalThis.fetch=oldFetch;}
 });
+
+test('Facebook link-shim referrers do not suppress consented ad visits', async () => {
+ const {safePixelReferrer} = await import('../integrations/meta-pixel.mjs');
+ for (const ref of ['', 'https://www.facebook.com/', 'https://l.facebook.com/l.php?u=https%3A%2F%2Flinkd.com%2Fguided-demo', 'https://l.instagram.com/?u=https://linkd.com/guided-demo', 'https://linkd.com/pricing']) assert.equal(safePixelReferrer(ref), true, ref);
+ for (const ref of ['https://linkd.com/account', 'https://www.linkd.com/start?token=private', 'https://linkd.com/suite-demo?resumeToken=private', 'invalid']) assert.equal(safePixelReferrer(ref), false, ref);
+ const oldFetch=globalThis.fetch, posted=[];
+ const store=new Map([[CONSENT_KEY,'allow']]);
+ globalThis.localStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+ globalThis.window={location:{href:'https://linkd.com/guided-demo?utm_campaign=shim_regression&fbclid=click'}};
+ globalThis.document={referrer:'https://l.facebook.com/l.php?u=https://linkd.com/guided-demo',createElement:()=>({}),head:{appendChild(){}},cookie:''};
+ Object.defineProperty(globalThis,'navigator',{configurable:true,value:{globalPrivacyControl:false,doNotTrack:null}});
+ globalThis.fetch=async(_,options)=>{posted.push(JSON.parse(options.body));return new Response(null,{status:204});};
+ try {
+  trackPage(); assert.equal(posted.length,1);
+  assert.equal(window.fbq.queue.filter(a=>a[2]==='PageView').length,1);
+  navigator.doNotTrack='1'; window.location.href='https://linkd.com/guided-demo?utm_campaign=blocked'; trackPage(); assert.equal(posted.length,1);
+ } finally { globalThis.fetch=oldFetch; }
+});
