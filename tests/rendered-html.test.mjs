@@ -1259,3 +1259,98 @@ test("January reminders and trial demos route distinct follow-up requests withou
     for (const [key, value] of Object.entries(previous)) { if (value === undefined) delete process.env[key]; else process.env[key] = value; }
   }
 });
+
+test("CFO walkthrough links preserve the intended focus in the request form", async () => {
+  const cfo = await render("/cfo");
+  assert.equal(cfo.status, 200);
+  const page = await cfo.text();
+  assert.match(page, /href="\/schedule-demo\?focus=cfo"/);
+  assert.match(page, /Demo data/);
+  assert.doesNotMatch(page, /src="[^"]*screenshots\/linkd-cfo/);
+  const formResponse = await render("/schedule-demo?focus=cfo");
+  assert.equal(formResponse.status, 200);
+  const html = await formResponse.text();
+  assert.match(html, /Request my CFO walkthrough/);
+  assert.match(html, /<option[^>]*selected=""[^>]*>Linkd CFO<\/option>/);
+  assert.match(html, /<input[^>]*name="interests"[^>]*checked=""[^>]*value="Linkd CFO"/);
+  assert.match(html, /name="email"/);
+  assert.match(html, /name="phone"/);
+  assert.match(html, /name="company"/);
+});
+
+test("CFO leads retain their intent and campaign through email and signed CRM acceptance", async () => {
+  const originalFetch = globalThis.fetch;
+  const env = {
+    POSTMARK_SERVER_TOKEN: "cfo-test-only",
+    POSTMARK_FROM_EMAIL: "Linkd <no-reply@linkd.com>",
+    SALES_FORCE_ENABLED: "true",
+    SALES_FORCE_SIGNING_KEY: "cfo-test-signing-key-at-least-32-characters",
+  };
+  const previous = Object.fromEntries(Object.keys(env).map(key => [key, process.env[key]]));
+  Object.assign(process.env, env);
+  let mail, intake, calls = [], crmAvailable = true, mailAvailable = true;
+  globalThis.fetch = async (input, init) => {
+    const url = String(input);
+    calls.push(url);
+    if (url === "https://api.postmarkapp.com/email") {
+      mail = JSON.parse(init.body);
+      return Response.json({ ErrorCode: mailAvailable ? 0 : 10 }, { status: mailAvailable ? 200 : 503 });
+    }
+    assert.equal(url, "https://sales.linkd.com/api/webhooks/websites/linkd");
+    assert.equal(init.redirect, "manual");
+    assert.match(init.headers["X-Linkd-Signature"], /^t=\d+,v1=[a-f0-9]{64}$/);
+    intake = JSON.parse(init.body);
+    return Response.json({ id: "synthetic-cfo-lead" }, { status: crmAvailable ? 200 : 503 });
+  };
+  const payload = {
+    submissionId: "synthetic-cfo-request",
+    name: "Fictional Owner", email: "owner@example.invalid", phone: "202-555-0123",
+    company: "Fictional Jewelers", locations: "1 location", demoFocus: "Linkd CFO",
+    interests: ["Linkd CFO"], preferredTiming: "Tuesday afternoons, Central",
+    sourcePath: "/schedule-demo?focus=cfo", sourceUrl: "https://linkd.com/schedule-demo?focus=cfo",
+    referrer: "https://linkd.com/cfo", tracking: { utm_source: "instagram", utm_medium: "paid_social", utm_campaign: "cfo-owner-box" },
+  };
+  const submit = (data = payload) => request("/api/inquiry", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data),
+  }, env);
+  try {
+    const accepted = await submit();
+    assert.equal(accepted.status, 200);
+    assert.equal(accepted.headers.get("X-Linkd-Lead-ID"), payload.submissionId);
+    assert.match(accepted.headers.get("cache-control"), /no-store/);
+    assert.match((await accepted.json()).message, /confirm your demo time/);
+    assert.equal(mail.To, "support@jewellink.com");
+    assert.equal(mail.ReplyTo, payload.email);
+    assert.equal(mail.Subject, "Linkd CFO walkthrough request: Fictional Jewelers");
+    assert.match(mail.TextBody, /Demo focus: Linkd CFO/);
+    assert.match(mail.TextBody, /Tuesday afternoons, Central/);
+    assert.equal(intake.form, "Linkd CFO walkthrough request");
+    assert.equal(intake.fields.demoFocus, "Linkd CFO");
+    assert.equal(intake.fields.interests, "Linkd CFO");
+    assert.equal(intake.fields.referrer, "https://linkd.com/cfo");
+    assert.equal(intake.tracking.utm_campaign, "cfo-owner-box");
+    assert.equal(intake.submissionId, payload.submissionId);
+    assert.equal(calls.length, 2);
+
+    calls = [];
+    assert.equal((await submit({ ...payload, email: "invalid" })).status, 400);
+    assert.equal((await submit({ ...payload, website: "spam" })).headers.get("X-Linkd-Lead-ID"), null);
+    assert.equal(calls.length, 0, "Invalid and honeypot submissions never reach delivery providers");
+
+    crmAvailable = false;
+    const failedCrm = await submit();
+    assert.equal(failedCrm.status, 503);
+    assert.equal(failedCrm.headers.get("X-Linkd-Lead-ID"), null);
+    crmAvailable = true;
+    assert.equal((await submit()).headers.get("X-Linkd-Lead-ID"), payload.submissionId, "Retry preserves the deduplication ID");
+
+    calls = []; mailAvailable = false;
+    assert.equal((await submit()).status, 502);
+    assert.deepEqual(calls, ["https://api.postmarkapp.com/email"]);
+  } finally {
+    globalThis.fetch = originalFetch;
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
+  }
+});

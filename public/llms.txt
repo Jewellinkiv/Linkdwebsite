@@ -6,6 +6,7 @@ accounting preparation.
 
 ## Linkd Positioning
 
+- Linkd CFO: the Owner’s Box for jewelry retailers, focused on year-round profitability, break-even analysis, sales associate ROI, operating-margin trends, and expense management. It brings together the latest available information from configured sources; freshness and coverage vary by source.
 - Linkd: POS and store management for payments, balances, services, inventory, reporting, and integrations.
 
 ## JewelLink System
@@ -23,6 +24,8 @@ retailer chooses to connect them.
 The homepage product slider switches features in place. Previous product URLs redirect to their matching slide.
 
 - Home: https://linkd.com/
+- Linkd CFO: https://linkd.com/cfo
+- Linkd CFO example (fictional data): https://cfo.linkd.com/retail/example
 - CRM: https://linkd.com/#feature-crm
 - Pricing: https://linkd.com/pricing
 - Trial: https://linkd.com/start
