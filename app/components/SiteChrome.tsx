@@ -73,7 +73,7 @@ export function SiteFooter({ demoHref = "/schedule-demo" }: { demoHref?: string 
           <Link href="/blog">Blog & guides</Link>
           <Link href="/start">Start free trial</Link>
           <Link href="/login">Sign in</Link>
-          <FeatureLink href="/legal#security">Security</FeatureLink>
+          <FeatureLink href="https://legal.linkd.com/#security">Security</FeatureLink>
           <Link
             href="/#faq"
             onClick={(event) => scrollCurrentPageHash(event, "/#faq", pathname)}
@@ -97,7 +97,7 @@ export function SiteFooter({ demoHref = "/schedule-demo" }: { demoHref?: string 
       </div>
       <div className="footer-bottom">
         <p>© 2026 Linkd. All rights reserved.</p>
-        <div className="footer-legal-links"><Link href="/legal">Legal center</Link><Link href="/legal#privacy">Privacy</Link><Link href="/legal#terms">Terms</Link><Link href="/">Back to top</Link></div>
+        <div className="footer-legal-links"><Link href="https://legal.linkd.com/">Legal center</Link><Link href="https://legal.linkd.com/#privacy">Privacy</Link><Link href="https://legal.linkd.com/#terms">Terms</Link><Link href="/">Back to top</Link></div>
       </div>
     </footer>
   );

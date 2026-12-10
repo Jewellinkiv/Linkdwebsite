@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+a { color: inherit; }
+.skipLink { position: absolute; left: 16px; top: -100px; z-index: 20; background: white; padding: 14px; }
+.skipLink:focus { top: 10px; }
+.siteHeader { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 82px; padding: 16px max(24px, calc((100vw - 1160px) / 2)); background: #fff; border-bottom: 1px solid #dbe4f0; }
+.brand { display: flex; align-items: center; gap: 24px; text-decoration: none; }
+.brandCrop { display: block; position: relative; width: 116px; height: 40px; overflow: hidden; }
+.brandCrop img { position: absolute; width: 140px; height: auto; max-width: none; left: -12px; top: -22px; }
+.brandLabel { padding-left: 24px; border-left: 1px solid #dbe4f0; color: #596d8a; font-size: .875rem; font-weight: 600; }
+.siteHeader nav { display: flex; align-items: center; gap: 24px; font-size: .875rem; font-weight: 650; }
+.siteHeader nav a { text-decoration: none; }
+.siteHeader nav a:hover { color: #2558ac; }
+.eyebrow { font-size: .875rem; }
+.heroMeta, .documentTop, .documentNav > p, .documentNav > a, .sidebarNote, .relatedLinks a, .backToDocuments { font-size: .875rem; }
+.provision p, .provision li, .description { font-size: 1rem; }
+.sidebar { top: 108px; max-height: calc(100vh - 130px); overflow-y: auto; }
+.document, .provision, .hero h1 { scroll-margin-top: 110px; }
+.documentNav { padding: 18px 10px 10px; }
+.documentNav > a { min-height: 40px; padding: 9px 12px; }
+.documentNav > a:target { background: #edf3ff; }
+.siteFooter { background: #10213d; color: #d3dfef; padding: 48px max(24px, calc((100vw - 1160px) / 2)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; }
+.siteFooter strong { font-size: 2rem; color: #fff; }
+.siteFooter p { line-height: 1.8; font-size: .875rem; }
+.siteFooter nav { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; font-size: .875rem; }
+.copyright { width: 100%; border-top: 1px solid #365070; padding-top: 22px; margin: 0; }
+@media (max-width: 900px) { .brandLabel { display: none; } .siteHeader { padding-inline: 24px; } .siteHeader nav { gap: 16px; } .documentNav > a { font-size: .875rem; } }
+@media (max-width: 700px) {
+  .siteHeader { position: relative; flex-wrap: wrap; padding: 12px 20px 18px; gap: 12px; }
+  .brandLabel { display: block; }
+  .siteHeader nav { width: 100%; gap: 12px 20px; flex-wrap: wrap; font-size: .875rem; }
+  .siteHeader nav a { padding-block: 6px; }
+  .hero { padding: 42px 23px; }
+  .hero h1 { font-size: 2.5rem; }
+  .heroMeta, .documentTop, .documentNav > a { font-size: .875rem; }
+  .heroMeta { display: grid; gap: 16px; }
+  .sidebar { max-height: none; overflow: visible; }
+  .documentNav > a { min-height: 44px; }
+  .document, .provision, .hero h1 { scroll-margin-top: 24px; }
+  .document { padding: 28px 22px; }
+  .documentTop { line-height: 1.6; }
+  .provision p, .provision li, .description { font-size: 1rem; }
+  .provision h3 { font-size: 1.05rem; }
+  .emphasis { padding-left: 14px; }
+  .siteFooter nav { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  .siteHeader, .siteFooter, .skipLink, .sidebar, .heroMeta, .backToDocuments { display: none; }
+  .page > main { display: block; }
+  .page, .document { background: white; color: black; }
+  .hero { padding: 0 0 24px; }
+  .provision p, .provision li { color: black; }
+  .document, .provision { scroll-margin-top: 0; }
+  a { text-decoration: none; }
+}

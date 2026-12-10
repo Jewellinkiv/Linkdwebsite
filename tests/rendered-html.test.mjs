@@ -1154,16 +1154,22 @@ test("legal center exposes every document and signup links to the published term
   const response = await render("/legal");
   assert.equal(response.status, 200);
   const html = await response.text();
-  for (const id of ["terms", "privacy", "dpa", "sms-mms", "acceptable-use", "ai-features", "demo", "google-api-limited-use", "subprocessors", "security", "contact"]) {
+  for (const id of ["terms", "pos-responsibilities", "privacy", "dpa", "sms-mms", "acceptable-use", "ai-features", "demo", "google-api-limited-use", "subprocessors", "security", "contact"]) {
     assert.match(html, new RegExp(`id="${id}"`));
     assert.match(html, new RegExp(`href="#${id}"`));
   }
   assert.match(html, /Linkd is a service of JewelLink LLC/);
-  assert.match(html, /December 1, 2026/);
+  assert.match(html, /December 10, 2026/);
+  for (const id of ["verify-your-numbers", "retailer-tax-responsibility", "retailer-accounting-responsibility", "retailer-hold-harmless", "indemnity-and-liability"]) {
+    assert.match(html, new RegExp(`id="${id}"`));
+  }
+  assert.match(html, /RETAILER IS RESPONSIBLE FOR INDEPENDENTLY VERIFYING/);
+  assert.match(html, /defend, indemnify, and hold harmless/);
   assert.doesNotMatch(html, /for the lifetime of (?:their|your) continuous/);
   const signup = await (await render("/start")).text();
-  assert.match(signup, /href="\/legal#terms"/);
-  assert.match(signup, /href="\/legal#privacy"/);
+  assert.match(signup, /href="https:\/\/legal\.linkd\.com\/#terms"/);
+  assert.match(signup, /href="https:\/\/legal\.linkd\.com\/#privacy"/);
+  assert.match(signup, /href="https:\/\/legal\.linkd\.com\/#pos-responsibilities"/);
 });
 
 
