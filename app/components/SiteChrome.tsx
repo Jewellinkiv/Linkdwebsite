@@ -8,6 +8,7 @@ import type { MouseEvent as ReactMouseEvent, ReactNode } from "react";
 type SiteHeaderProps = { current?: string; demoHref?: string };
 const primaryLinks = [
   { href: "/#feature-jewelry-pos", label: "Explore Linkd", key: "platform" },
+  { href: "/cfo", label: "Linkd CFO", key: "cfo" },
   { href: "/#pricing", label: "Pricing", key: "pricing" },
   { href: "/#integrations", label: "Integrations", key: "integrations" },
   { href: "/blog", label: "Journal", key: "blog" },
@@ -59,6 +60,7 @@ export function SiteFooter({ demoHref = "/schedule-demo" }: { demoHref?: string 
       <div className="footer-columns">
         <nav aria-label="Platform">
           <strong>Platform</strong>
+          <Link href="/cfo">Linkd CFO</Link>
           <FeatureLink href="/#feature-jewelry-pos">Payments</FeatureLink>
           <FeatureLink href="/#feature-jewelry-pos">Receivables</FeatureLink>
           <FeatureLink href="/#feature-repairs">Services</FeatureLink>

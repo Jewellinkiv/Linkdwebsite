@@ -129,3 +129,7 @@
  .main-product-slider .product-slide-description { grid-row:8; }
  .main-product-slider .product-slide-highlights { grid-row:9; }
 }
+
+/* Keep the CFO destination visible alongside the existing product navigation. */
+@media (min-width: 901px) { .simple-nav { gap: clamp(12px,1.7vw,28px); } }
+.simple-nav a[aria-current="location"] { color: #2456a0; text-decoration: underline; text-underline-offset: 7px; }

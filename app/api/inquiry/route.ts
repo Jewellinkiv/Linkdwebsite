@@ -110,7 +110,7 @@ async function originalPOST(request: Request) {
     );
   }
 
-  const subject = `Linkd ${requestLabel(inquiry.requestType)}: ${inquiry.company}`;
+  const subject = `Linkd ${requestLabel(inquiry.requestType, inquiry.demoFocus)}: ${inquiry.company}`;
   const htmlBody = buildHtmlEmail(inquiry);
   const textBody = buildTextEmail(inquiry);
 
@@ -178,13 +178,14 @@ function isEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-function requestLabel(type: string) {
+function requestLabel(type: string, demoFocus = "") {
+  if (type === "demo" && demoFocus === "Linkd CFO") return "CFO walkthrough request";
   return type === "onboarding" ? "priority onboarding request — January 2027 migration and start planning" : type === "reminder" ? "January 2027 reminder request — email in January" : type === "trial-demo" ? "January 2027 demo request with trial signup (checkout not confirmed)" : "demo request";
 }
 
 function buildTextEmail(inquiry: SanitizedInquiry) {
   return [
-    `New Linkd ${requestLabel(inquiry.requestType)}`,
+    `New Linkd ${requestLabel(inquiry.requestType, inquiry.demoFocus)}`,
     "",
     `Name: ${inquiry.name}`,
     `Email: ${inquiry.email}`,
@@ -208,7 +209,7 @@ function buildTextEmail(inquiry: SanitizedInquiry) {
 
 function buildHtmlEmail(inquiry: SanitizedInquiry) {
   const rows = [
-    ["Request", requestLabel(inquiry.requestType)],
+    ["Request", requestLabel(inquiry.requestType, inquiry.demoFocus)],
     ["Name", inquiry.name],
     ["Email", inquiry.email],
     ["Phone", inquiry.phone],
@@ -228,7 +229,7 @@ function buildHtmlEmail(inquiry: SanitizedInquiry) {
 
   return `
     <div style="font-family:Arial,sans-serif;color:#121826;line-height:1.5">
-      <h1 style="font-size:22px;margin:0 0 16px">New Linkd ${escapeHtml(requestLabel(inquiry.requestType))}</h1>
+      <h1 style="font-size:22px;margin:0 0 16px">New Linkd ${escapeHtml(requestLabel(inquiry.requestType, inquiry.demoFocus))}</h1>
       <table style="border-collapse:collapse;width:100%;max-width:680px">
         ${rows
           .map(
@@ -254,4 +255,4 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#039;");
 }
 
-export const POST = withSalesForce(originalPOST, { brand: "linkd", form: (data) => ({ onboarding: "Priority onboarding request", reminder: "January reminder request", "trial-demo": "January demo with trial signup" }[String(data.requestType)] || "Demo request"), page: "/schedule-demo", getEnv: async () => ({ ...process.env, ...await loadRuntimeEnv() }) });
+export const POST = withSalesForce(originalPOST, { brand: "linkd", form: (data) => ({ onboarding: "Priority onboarding request", reminder: "January reminder request", "trial-demo": "January demo with trial signup" }[String(data.requestType)] || (data.demoFocus === "Linkd CFO" ? "Linkd CFO walkthrough request" : "Demo request")), page: "/schedule-demo", getEnv: async () => ({ ...process.env, ...await loadRuntimeEnv() }) });

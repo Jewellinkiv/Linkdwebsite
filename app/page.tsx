@@ -1,3 +1,4 @@
+import CfoSection from "./components/CfoSection";
 import LatestArticles from "./components/LatestArticles";
 import UsaDevelopmentBadge from "./components/UsaDevelopmentBadge";
 import DeviceFrame from "./components/DeviceFrame";
@@ -51,6 +52,7 @@ const advertisingVisuals = [
 ];
 
 const seoPathCards = [
+  { href: "/cfo", label: "Linkd CFO", title: "The Owner’s Box for jewelry retailers", copy: "Manage year-round profitability with break-even analysis, associate ROI, operating-margin trends, and expense management." },
   {
     href: "/#feature-jewelry-pos",
     label: "Payments",
@@ -331,6 +333,8 @@ export default function Home() {
       </section>
 
       <CustomerJourney />
+
+      <CfoSection />
 
       <section className="section-white connected-section" id="product" aria-labelledby="connected-title">
         <div className="section-copy">

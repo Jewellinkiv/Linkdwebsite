@@ -6,6 +6,7 @@ import { getAttribution } from "../../integrations/attribution.mjs";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
 const interestOptions = [
+  "Linkd CFO",
   "Payment processing",
   "Receivables and accounts",
   "Repairs and services",
@@ -18,6 +19,7 @@ const interestOptions = [
 
 const demoFocusOptions = [
   "Full Linkd system",
+  "Linkd CFO",
   "POS and checkout",
   "CRM, bridal and timepiece wishlists",
   "Payment processing",
@@ -29,10 +31,11 @@ const demoFocusOptions = [
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
-export default function InquiryForm({ initialDemoMonth = "" }: { initialDemoMonth?: string } = {}) {
+export default function InquiryForm({ initialDemoMonth = "", initialDemoFocus = "Full Linkd system" }: { initialDemoMonth?: string; initialDemoFocus?: string } = {}) {
+  const cfoInquiry = initialDemoFocus === "Linkd CFO";
   const salesForceId = useRef<string | null>(null);
   const [demoMonth, setDemoMonth] = useState(initialDemoMonth);
-  const [selected, setSelected] = useState<string[]>([
+  const [selected, setSelected] = useState<string[]>(initialDemoFocus === "Linkd CFO" ? ["Linkd CFO"] : [
     "Payment processing",
     "Inventory flow and control",
   ]);
@@ -117,7 +120,7 @@ export default function InquiryForm({ initialDemoMonth = "" }: { initialDemoMont
       form.reset();
       setDemoMonth(initialDemoMonth);
       setSourcePath();
-      setSelected(["Payment processing", "Inventory flow and control"]);
+      setSelected(initialDemoFocus === "Linkd CFO" ? ["Linkd CFO"] : ["Payment processing", "Inventory flow and control"]);
       setSubmitState("success");
       setMessage(result.message || "Your request was sent.");
     } catch (error) {
@@ -149,10 +152,10 @@ export default function InquiryForm({ initialDemoMonth = "" }: { initialDemoMont
       <input name="sourceUrl" type="hidden" ref={sourceUrlRef} readOnly />
       <input name="referrer" type="hidden" ref={referrerRef} readOnly />
       <div className="form-heading">
-        <span>Schedule a demo</span>
+        <span>{cfoInquiry ? "Request a CFO walkthrough" : "Schedule a demo"}</span>
         <h3>Start with the essentials.</h3>
         <p id="inquiry-form-intro">
-          Tell us about your store. Our team will contact you to confirm a time and tailor the demo to your workflows.
+          {cfoInquiry ? "Tell us about your store. Our team will contact you to arrange a Linkd CFO walkthrough focused on profitability, expenses, and your reporting needs." : "Tell us about your store. Our team will contact you to confirm a time and tailor the demo to your workflows."}
         </p>
       </div>
 
@@ -201,7 +204,7 @@ export default function InquiryForm({ initialDemoMonth = "" }: { initialDemoMont
         </label>
         <label>
           Main focus
-          <select name="demoFocus" defaultValue="Full Linkd system">
+          <select name="demoFocus" defaultValue={initialDemoFocus}>
             {demoFocusOptions.map((option) => (
               <option key={option}>{option}</option>
             ))}
@@ -284,7 +287,7 @@ export default function InquiryForm({ initialDemoMonth = "" }: { initialDemoMont
         type="submit"
         disabled={submitState === "submitting"}
       >
-        {submitState === "submitting" ? "Sending..." : demoMonth === "January 2027" ? "Request my January demo" : "Book a Demo"}
+        {submitState === "submitting" ? "Sending..." : cfoInquiry ? "Request my CFO walkthrough" : demoMonth === "January 2027" ? "Request my January demo" : "Book a Demo"}
       </button>
 
       <p className="form-consent">
