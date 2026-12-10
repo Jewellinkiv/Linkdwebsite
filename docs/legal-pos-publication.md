@@ -1,4 +1,4 @@
-# Linkd POS legal publication — December 10, 2026
+# Linkd POS and CFO legal publication — December 10, 2026
 
 Production legal center: https://legal.linkd.com/
 
@@ -22,7 +22,7 @@ This publication is implemented contractual copy, not an attorney opinion or evi
 
 ## Shared source and deployment
 
-`app/legal/content.ts` and `app/legal/pos-responsibilities.ts` supply both the existing `/legal` route and the standalone static legal site. `scripts/build-legal.mjs` renders the documents, checks cross-document anchors, escapes plain text, and makes main-site links absolute. Standalone delivery uses no application JavaScript, advertising scripts, or form submission.
+`app/legal/content.ts`, `app/legal/pos-responsibilities.ts`, and `app/legal/cfo-responsibilities.ts` supply both the existing `/legal` route and the standalone static legal site. `scripts/build-legal.mjs` renders the documents, checks cross-document anchors, escapes plain text, and makes main-site links absolute. Standalone delivery uses no application JavaScript, advertising scripts, or form submission.
 
 Cloudflare Pages project: `linkd-legal`, account `47dc3695e3d0a3571e085c842cb64156`, production branch `main`. Custom domain `legal.linkd.com` uses a DNS-only CNAME to `linkd-legal.pages.dev`; Pages supplies HTTPS. Existing website and POS records are independent.
 
@@ -40,3 +40,11 @@ npm run deploy:pages -- --commit-hash "$(git rev-parse HEAD)"
 ```
 
 Keep prior wording in Git history. The prior published source is available at commit `2a27afd` and the new publication carries the December 10, 2026 version date. Roll back the appropriate Pages deployment for hosting problems, and coordinate any legal-version correction with the applicable notice and acceptance requirements.
+
+## CFO expansion — revision 2
+
+The CFO addendum covers separately accessed and bundled financial intelligence. It distinguishes software from a professional or fiduciary engagement and assigns customer review of source coverage, reporting basis, financial reconciliation, forecasts, liquidity assumptions, accounting outputs, AI/OCR, provider data, authorized actions, alerts, and report sharing. Its release and hold-harmless provision identifies customer-controlled causes and concrete financial losses, with third-party claims governed by the Master Terms' indemnity procedure. The master warranty exclusions and aggregate cap now expressly cover CFO; bundled fees count once. Privacy and DPA descriptions include financial records and planning inputs. Applicable mandatory consumer rights and express contractual obligations remain intact.
+
+Implementation was checked against the CFO repository at `feedd2b`, including its distinct owner and retail workspaces, accounting snapshots, cash-flow planning, source integrations, and report delivery. This wording does not represent that every integration or action is available to every customer. The [SEC/NASAA/FINRA AI investor alert](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/artificial-intelligence-fraud) also supports independent review of AI-generated financial information; it does not determine the legal status of this product.
+
+The signup acknowledgment links the CFO addendum alongside the POS terms. A separate CFO application change adds terms and privacy links to the owner login and retailer sidebar. Those links provide notice and access; they do not themselves collect assent, backfill acceptance records, or amend existing customer contracts. Counsel should assess enforceability and the appropriate notice and acceptance process. The prior POS-only publication remains at `8bfe393`.

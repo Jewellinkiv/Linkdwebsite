@@ -6,7 +6,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Legal Center",
-  description: "Linkd terms, privacy, data processing, messaging policies, and security resources. Linkd is a service of JewelLink LLC.",
+  description: "Linkd POS and CFO terms, financial responsibilities, privacy, data processing, messaging policies, and security resources. Linkd is a service of JewelLink LLC.",
   alternates: { canonical: legalOrigin },
   openGraph: {
     title: "Linkd Legal Center",
@@ -24,7 +24,7 @@ export default function LegalPage() {
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Linkd legal center</p>
           <h1 id="legal-title">Legal terms for<br />your retail business.</h1>
-          <p className={styles.intro}>Agreements, retailer responsibilities, privacy practices, and data protection resources for Linkd point of sale and store management. Linkd is a service of JewelLink LLC.</p>
+          <p className={styles.intro}>Agreements, retailer responsibilities, privacy practices, and data protection resources for Linkd point of sale, CFO financial intelligence, and store management. Linkd is a service of JewelLink LLC.</p>
           <div className={styles.heroMeta}><span>Published {legalVersion}</span><a href="#contact">Contact our team <span aria-hidden="true">↗</span></a></div>
         </div>
       </section>

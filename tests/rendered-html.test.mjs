@@ -1154,15 +1154,16 @@ test("legal center exposes every document and signup links to the published term
   const response = await render("/legal");
   assert.equal(response.status, 200);
   const html = await response.text();
-  for (const id of ["terms", "pos-responsibilities", "privacy", "dpa", "sms-mms", "acceptable-use", "ai-features", "demo", "google-api-limited-use", "subprocessors", "security", "contact"]) {
+  for (const id of ["terms", "pos-responsibilities", "cfo-responsibilities", "privacy", "dpa", "sms-mms", "acceptable-use", "ai-features", "demo", "google-api-limited-use", "subprocessors", "security", "contact"]) {
     assert.match(html, new RegExp(`id="${id}"`));
     assert.match(html, new RegExp(`href="#${id}"`));
   }
   assert.match(html, /Linkd is a service of JewelLink LLC/);
   assert.match(html, /December 10, 2026/);
-  for (const id of ["verify-your-numbers", "retailer-tax-responsibility", "retailer-accounting-responsibility", "retailer-hold-harmless", "indemnity-and-liability"]) {
+  for (const id of ["verify-your-numbers", "retailer-tax-responsibility", "retailer-accounting-responsibility", "retailer-hold-harmless", "indemnity-and-liability", "cfo-hold-harmless", "cfo-forecast-limitations"]) {
     assert.match(html, new RegExp(`id="${id}"`));
   }
+  assert.match(html, /THE NAME CFO DOES NOT APPOINT LINKD AS YOUR CHIEF FINANCIAL OFFICER/);
   assert.match(html, /RETAILER IS RESPONSIBLE FOR INDEPENDENTLY VERIFYING/);
   assert.match(html, /defend, indemnify, and hold harmless/);
   assert.doesNotMatch(html, /for the lifetime of (?:their|your) continuous/);
@@ -1170,6 +1171,7 @@ test("legal center exposes every document and signup links to the published term
   assert.match(signup, /href="https:\/\/legal\.linkd\.com\/#terms"/);
   assert.match(signup, /href="https:\/\/legal\.linkd\.com\/#privacy"/);
   assert.match(signup, /href="https:\/\/legal\.linkd\.com\/#pos-responsibilities"/);
+  assert.match(signup, /href="https:\/\/legal\.linkd\.com\/#cfo-responsibilities"/);
 });
 
 
