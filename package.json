@@ -20,7 +20,9 @@
     "blog:calendar": "node scripts/blog-calendar.mjs",
     "blog:images": "node scripts/generate-blog-images.mjs",
     "test:blog": "node --test tests/blog.test.mjs",
-    "dev:preview": "LINKD_LOCAL_PREVIEW=1 npm run dev -- --host 127.0.0.1 --port 4178"
+    "dev:preview": "LINKD_LOCAL_PREVIEW=1 npm run dev -- --host 127.0.0.1 --port 4178",
+    "build:legal": "node scripts/build-legal.mjs",
+    "deploy:legal": "npm run build:legal && cd dist/legal && wrangler pages deploy . --project-name linkd-legal --branch main"
   },
   "dependencies": {
     "next": "16.2.6",

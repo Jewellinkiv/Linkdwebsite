@@ -1,4 +1,8 @@
+import { posResponsibilities } from "./pos-responsibilities";
+
 export type LegalSection = {
+  id?: string;
+  emphasis?: boolean;
   title: string;
   paragraphs?: string[];
   items?: string[];
@@ -13,7 +17,8 @@ export type LegalDocument = {
   sections: LegalSection[];
 };
 
-export const legalVersion = "December 1, 2026";
+export const legalVersion = "December 10, 2026";
+export const legalOrigin = "https://legal.linkd.com";
 
 export const legalDocuments: LegalDocument[] = [
   {
@@ -27,7 +32,9 @@ export const legalDocuments: LegalDocument[] = [
         paragraphs: [
           "Linkd is a service of JewelLink LLC (we, us, or Linkd). These terms govern the Linkd software and services ordered by the business accepting them (you or Retailer), including jewelry point of sale, customer management, inventory, repairs, reporting, and enabled integrations. The person accepting represents that they can bind that business.",
           "These terms apply when accepted through registration, checkout, or an order that incorporates them. Publication alone does not retroactively amend an existing agreement. An executed order or separately negotiated agreement controls a conflict concerning its subject matter. The Data Processing Addendum controls a conflict concerning personal data processed for you. Separate products, including JewelLink, CountRetail, and JewelHire, may require their own subscriptions and terms.",
+          "The POS Accuracy, Tax, and Accounting Responsibilities below are incorporated into these Master Terms. They describe your duty to verify results, the allocation of retailer-controlled risks, and the release, hold-harmless, and indemnity provisions applicable to those risks. Review them before accepting or relying on the services.",
         ],
+        links: [{ label: "POS accuracy, tax, accounting, and hold-harmless terms", href: "#pos-responsibilities" }],
       },
       {
         title: "2. Accounts and permitted use",
@@ -84,18 +91,25 @@ export const legalDocuments: LegalDocument[] = [
       },
       {
         title: "9. Warranties and responsibility for decisions",
+        id: "warranty-disclaimer",
+        emphasis: true,
         paragraphs: [
-          "Except for express commitments in your agreement and rights that cannot be excluded by law, the services are provided as is and as available. We disclaim implied warranties of merchantability, fitness for a particular purpose, title, and non-infringement to the extent permitted by law. We do not promise uninterrupted operation, perfect accuracy, any particular revenue result, or prevention of every loss or security incident.",
-          "You are responsible for reviewing business decisions and maintaining records required for tax, accounting, appraisal, warranty, lending, and consumer-protection purposes. Linkd does not provide legal, tax, investment, lending, or professional accounting advice. These provisions do not exclude an express contractual duty or liability that applicable law does not allow a party to exclude.",
+          "TO THE MAXIMUM EXTENT PERMITTED BY LAW, EXCEPT FOR EXPRESS COMMITMENTS IN YOUR AGREEMENT, THE SERVICES ARE PROVIDED AS IS AND AS AVAILABLE. LINKD DISCLAIMS ALL OTHER WARRANTIES, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. We do not warrant that calculations, tax settings, accounting entries, reports, integrations, or AI outputs are complete, current, error-free, or suitable for a particular filing or business decision, or that the services will be uninterrupted or prevent every loss, fraud, or security incident.",
+          "You must independently review, validate, reconcile, correct, and approve your numbers and outputs before relying on them. Linkd supplies software, not an audit, tax opinion, bookkeeping engagement, or legal, investment, lending, or professional accounting advice. A successful import, sync, posted entry, completed closeout, or support interaction is not certification that your books, tax returns, balances, or reports are correct. The POS Responsibilities explain these obligations in detail. No disclaimer overrides an express contractual duty or a right or liability that applicable law does not permit a party to exclude.",
         ],
       },
       {
         title: "10. Claims and limits of liability",
+        id: "indemnity-and-liability",
+        emphasis: true,
         paragraphs: [
-          "You will defend and indemnify JewelLink LLC against third-party claims arising from unlawful Retailer Data, your unauthorized communications, your infringement of third-party rights, or your material violation of these terms, except to the extent caused by our breach or misconduct. We will give reasonably prompt notice, reasonable assistance, and control of the defense to qualified counsel; a settlement cannot impose admissions or non-monetary obligations on us without our consent.",
+          "To the maximum extent permitted by law, you will defend, indemnify, and hold harmless JewelLink LLC, its affiliates, and their officers, directors, employees, contractors, agents, and service providers (Linkd Parties) from third-party claims, demands, regulatory proceedings, losses, damages, liabilities, judgments, settlements, and reasonable costs and attorneys' fees to the extent arising from your unlawful or inaccurate Retailer Data; your stores, products, services, employees, or customer disputes; your tax, accounting, payment, recordkeeping, or verification obligations under the POS Responsibilities; your unauthorized communications or connected systems; infringement of third-party rights; or your breach of these terms or applicable law. Fines, penalties, and interest are included only to the extent lawfully indemnifiable. This indemnity does not apply to the extent caused by a Linkd Party's breach of an express contractual duty, gross negligence, fraud, or willful misconduct, or to liability that cannot lawfully be shifted.",
+          "We will give reasonably prompt notice of an indemnified claim; a delay reduces your obligation only to the extent it materially prejudices the defense. You will use qualified counsel reasonably acceptable to us and control the defense, with our reasonable cooperation at your expense. We may participate using our own counsel at our expense. You may not settle a claim without our prior written consent if it admits fault by a Linkd Party, requires a payment or other obligation from a Linkd Party, restricts its operations, or fails to provide it a complete release. These obligations survive termination.",
           "We will defend you against a third-party claim that the Linkd software, as supplied and used as authorized, infringes a United States patent, copyright, or trademark, and pay a final award or approved settlement. This does not cover your content, unauthorized modifications, third-party products, or combinations not supplied by us. We may obtain rights, modify or replace the affected service, or terminate the affected portion and refund prepaid unused fees.",
-          "To the extent permitted by law, neither party is liable for indirect, incidental, special, punitive, or consequential damages, including lost profits or business opportunity. Our aggregate liability arising from the agreement is limited to the fees you paid for the affected Linkd services during the twelve months before the event giving rise to the claim. These limits do not limit liability that cannot lawfully be limited, including fraud or willful misconduct where applicable law prohibits limitation.",
+          "TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE LINKD PARTIES WILL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL DAMAGES; LOST PROFITS, REVENUE, BUSINESS, GOODWILL, OR ANTICIPATED SAVINGS; BUSINESS INTERRUPTION; OR LOSS OF DATA OR THE COST OF SUBSTITUTE SERVICES, arising from the services or these terms, even if advised of the possibility. Retailer remains responsible for taxes and other amounts it legally owes independent of any software error. Tax penalties, interest, correction costs, chargebacks, and accounting discrepancies attributable to your failure to fulfill the POS Responsibilities are allocated as stated in those responsibilities.",
+          "The Linkd Parties' combined aggregate liability for all claims arising out of or relating to the services or this agreement will not exceed the fees you actually paid to Linkd for the affected services during the twelve months immediately before the event giving rise to the claim. Payment processing amounts, collected taxes, customer transaction proceeds, and fees paid to unrelated providers are not Linkd service fees. This is a single aggregate cap, not a separate cap for each claim, claimant, location, or legal theory. It applies to contract, tort (including ordinary negligence), statutory, and other claims to the extent permitted by law. Your payment and indemnity obligations are not limited by this cap. Nothing in these terms excludes or limits liability for gross negligence, fraud, willful misconduct, or liability that cannot lawfully be excluded or limited.",
         ],
+        links: [{ label: "Retailer release and hold-harmless provision", href: "#retailer-hold-harmless" }],
       },
       {
         title: "11. Disputes and general provisions",
@@ -106,6 +120,7 @@ export const legalDocuments: LegalDocument[] = [
       },
     ],
   },
+  posResponsibilities,
   {
     id: "privacy",
     label: "Privacy policy",
