@@ -1,4 +1,5 @@
 // Server only. Never import this module from a client component.
+import { dimensions, recordMeasurement } from './site-measurement.mjs';
 import { engagementData, ENGAGEMENT_EVENTS } from './engagement-events.mjs';
 import { PIXEL_ID, CONSENT_KEY, safePixelPage } from './meta-pixel.mjs';
 
@@ -79,6 +80,7 @@ async function publicEventRequest(request, env, send, engagement = false) {
   } catch { return new Response(null, { status: 400, headers }); }
   if (engagement && !engagementData(data?.name, data?.content)) return new Response(null, { status: 400, headers });
   const result = await sendMetaEvent(request, env, { name: engagement ? data.name : 'PageView', id: data?.id, url: data?.url, ...(engagement ? {content: data.content} : {}) }, send);
+  if (!engagement) await recordMeasurement(env, dimensions(data?.url), `meta_page_${result.status}`);
   return new Response(null, { status: result.status === 'invalid' ? 400 : result.status === 'failed' ? 502 : 204, headers: {...headers, 'X-Linkd-Meta-Status': result.status} });
 }
 

@@ -139,6 +139,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <script src="/site-measurement.js?v=20261211" defer />
         <link rel="icon" href="/favicon.png?v=linkd-20261128" type="image/png" sizes="128x128" />
         <link rel="shortcut icon" href="/favicon.png?v=linkd-20261128" />
         <link rel="apple-touch-icon" href="/icon-512.png?v=linkd-20261128" />

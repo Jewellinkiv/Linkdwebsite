@@ -10,5 +10,12 @@
     "NODE_ENV": "production",
     "POSTMARK_FROM_EMAIL": "Linkd <no-reply@linkd.com>",
     "POSTMARK_MESSAGE_STREAM": "outbound"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "SITE_MEASUREMENT",
+      "database_name": "linkd-website-measurement",
+      "database_id": "0e19d122-f119-4bc5-af02-70d107b6c003"
+    }
+  ]
 }
