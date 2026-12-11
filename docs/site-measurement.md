@@ -15,7 +15,7 @@ The current carousel maps `utm_campaign=linkd_carousel_dec2026` to `carousel_dec
 Read-only report (private Cloudflare authorization required):
 
 ```sh
-npx wrangler d1 execute linkd-website-measurement --remote --config deployment/wrangler.json --file deployment/measurement-report.sql
+npx wrangler d1 execute linkd-website-measurement --remote --config deployment/wrangler.json --command "$(cat deployment/measurement-report.sql)" --json
 ```
 
 The report covers the last eight UTC dates so the current seven-day campaign fits. Compare `document`, the sum of `loaded_*`, initial consent states, choices, and Meta outcomes for the same campaign/date range. A document-to-loaded gap indicates requests without the diagnostic completing (including browser aborts/blocking); loaded pending/declined/privacy-blocked counts explain advertising measurement ineligibility. This aggregate report cannot assign a reason to an individual click.
