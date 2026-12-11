@@ -2640,8 +2640,18 @@ h3 {
   border-radius: 8px;
   box-shadow: 0 28px 80px rgba(15, 23, 42, 0.12);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
   padding: clamp(22px, 4vw, 34px);
+}
+
+.inquiry-form > *,
+.inquiry-form :is(label, input, select, textarea) {
+  min-width: 0;
+}
+
+.inquiry-form label {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .form-heading span {

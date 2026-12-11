@@ -73,7 +73,7 @@
   .badge { order: -1; }
   .heading > div { flex: 0 0 100%; }
   .metrics { gap: 10px; }
-  .metric dt { font-size: .8125rem; min-height: 3em; }
+  .metric dt { font-size: .875rem; min-height: 3em; }
   .metric dd { font-size: 1.4rem; }
   .chartControls { align-items: flex-start; }
   .monthPicker > span { display: none; }
@@ -85,4 +85,11 @@
   .associateDetail > dl { grid-template-columns: 1fr; gap: 10px; }
   .associateDetail > dl > div { display: flex; justify-content: space-between; gap: 12px; }
   .associateDetail dd { margin: 0; }
+}
+
+@container (max-width: 300px) {
+  .metrics { grid-template-columns: 1fr; gap: 12px; }
+  .metric { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .metric dt { flex: 1; min-height: 0; }
+  .metric dd { margin: 0; white-space: nowrap; }
 }
