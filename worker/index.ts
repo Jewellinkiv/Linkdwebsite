@@ -1,6 +1,7 @@
 /** Cloudflare Worker entry point for the Linkd marketing site. */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
+import { measurementRequest, documentDimensions, recordMeasurement } from "../integrations/site-measurement.mjs";
 
 interface Env {
   ASSETS: {
@@ -29,6 +30,7 @@ interface ExecutionContext {
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === "/api/site-measurement") return measurementRequest(request, env);
 
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
@@ -42,6 +44,8 @@ const worker = {
     }
 
     const response = await handler.fetch(request, env, ctx);
+    const measured = documentDimensions(request, response);
+    if (measured) ctx.waitUntil(recordMeasurement(env, measured, "document"));
     // Scheduled content must be evaluated at request time, including RSC navigation
     // and pre-release 404 responses. No CDN/browser cache can delay a release.
     if (url.pathname === "/" || url.pathname === "/blog" || url.pathname.startsWith("/blog/") || url.pathname === "/sitemap.xml") {
