@@ -69,7 +69,7 @@
 .homeSection { padding: 70px max(24px,calc((100vw - 1320px)/2)); background: radial-gradient(ellipse at 100% 20%,#294a70,transparent 60%),#122942; color: #d3dff0; scroll-margin-top: 175px; }
 .homeInner { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 60px; }
 .homeCopy .eyebrow { color: #e0bf8e; }
-.homeCopy h2 { color: #fff; }
+.homeSection .homeCopy h2 { color: #fff; }
 .homeCopy h2 em { color: #e3c79d; }
 .homeCopy > p:not(.eyebrow) { font-size: 1.05rem; line-height: 1.8; max-width: 530px; }
 .homeHighlights { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 24px 0 28px; font-size: .875rem; }
