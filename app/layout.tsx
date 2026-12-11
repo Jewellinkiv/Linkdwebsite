@@ -157,7 +157,7 @@ export default function RootLayout({
           <OfferProvider initialNow={Date.now()}>{children}</OfferProvider>
         </div>
         <script src="https://pos.linkd.com/command-webchat.js?v=20261209" data-brand="linkd" defer />
-        <script src="/linkd-webchat-theme.js?v=20261211" defer />
+        <script src="/linkd-webchat-theme.js?v=20261211-light-panel" defer />
       </body>
     </html>
   );
