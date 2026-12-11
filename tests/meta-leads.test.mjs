@@ -38,7 +38,7 @@ test('retrieves permitted lead and delivers attribution and stable dedupe key', 
       assert.equal(new URL(url).pathname,'/v27.0/987654321');
       assert.equal(url.includes(env.META_LEADS_PAGE_TOKEN),false);
       assert.equal(options.headers.authorization,`Bearer ${env.META_LEADS_PAGE_TOKEN}`);
-      assert.equal(options.redirect,'error');
+      assert.equal(options.redirect,'manual');
       return Response.json(lead);
     },
     deliver:async(config,brand,data)=>{assert.equal(brand,'linkd'); intake=data; return {enabled:true};},
@@ -53,6 +53,7 @@ test('retrieves permitted lead and delivers attribution and stable dedupe key', 
 });
 test('does not acknowledge a failed retrieval or downstream delivery', async () => {
   assert.equal((await metaLeadRequest(request(),env,{fetch:async()=>new Response('',{status:403})})).status,503);
+  assert.equal((await metaLeadRequest(request(),env,{fetch:async()=>new Response('',{status:302,headers:{location:'https://untrusted.example'}})})).status,503);
   assert.equal((await metaLeadRequest(request(),env,{fetch:async()=>Response.json(lead),deliver:async()=>{throw new Error('downstream unavailable');}})).status,503);
   assert.equal((await metaLeadRequest(request(),env,{fetch:async()=>Response.json(lead),deliver:async()=>({enabled:false})})).status,503);
 });

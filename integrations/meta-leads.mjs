@@ -107,7 +107,8 @@ export async function metaLeadRequest(request, env, dependencies = {}) {
       await Promise.all(events.slice(start, start + 4).map(async event => {
         const url = new URL(`https://graph.facebook.com/v27.0/${event.leadgen_id}`);
         url.searchParams.set('fields', 'id,created_time,form_id,ad_id,field_data');
-        const result = await send(url.href, { headers: { authorization: `Bearer ${env.META_LEADS_PAGE_TOKEN}` }, redirect: 'error', signal: AbortSignal.timeout(8000) });
+        // Workers supports manual/follow. Reject redirects without forwarding credentials.
+        const result = await send(url.href, { headers: { authorization: `Bearer ${env.META_LEADS_PAGE_TOKEN}` }, redirect: 'manual', signal: AbortSignal.timeout(8000) });
         if (!result.ok) throw new Error('Lead retrieval failed');
         const payload = normalizeMetaLead(await result.json(), event, env.META_LEADS_FORM_NAME);
         const delivery = await deliver(env, 'linkd', payload);
