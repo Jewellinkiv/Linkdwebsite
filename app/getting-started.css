@@ -51,9 +51,9 @@
 .linkd-testimonial-brand { display: flex; align-items: center; height: 100px; margin-bottom: 28px; }
 .linkd-testimonial-logo-shipley { width: 200px; max-width: 100%; }
 .linkd-testimonial-logo-shipley img { display: block; width: 100%; height: auto; }
-/* Show the original Cornett wordmark within its supplied cover artwork. */
-.linkd-testimonial-logo-cornett { position: relative; overflow: hidden; width: 240px; max-width: 100%; aspect-ratio: 460 / 110; }
-.linkd-home .linkd-testimonial-logo-cornett img { position: absolute; width: 306.522%; max-width: none; height: auto; left: -10.87%; top: -209.091%; }
+/* Frame the original logo without its surrounding white space. */
+.linkd-testimonial-logo-cornett { position: relative; overflow: hidden; width: 240px; max-width: 100%; aspect-ratio: 15 / 4; }
+.linkd-home .linkd-testimonial-logo-cornett img { position: absolute; width: 112%; max-width: none; height: auto; left: -6%; top: 50%; transform: translateY(-50%); }
 .linkd-home .linkd-testimonial-context { color: #1857b0; font-size: .75rem; font-weight: 700; margin: 0 0 24px; }
 .linkd-testimonial-grid blockquote { margin: 0 0 30px; }
 .linkd-home .linkd-testimonial-grid blockquote p { color: var(--premier-ink); font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.6; margin: 0; }
