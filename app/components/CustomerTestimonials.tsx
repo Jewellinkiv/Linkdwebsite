@@ -4,10 +4,10 @@ const testimonials = [
   {
     name: "Alisha Feller Cornett",
     store: "Cornett & Co. Diamonds and Fine Jewelry",
-    logo: "/assets/testimonials/cornett-brand-artwork.jpg",
+    logo: "/assets/testimonials/cornett-logo.jpg",
     logoClass: "linkd-testimonial-logo-cornett",
-    logoWidth: 1410,
-    logoHeight: 522,
+    logoWidth: 2231,
+    logoHeight: 1275,
     context: "On working in one platform",
     quote: "It’s a POS/register, accounting software, clienteling management and social messaging hub spot ALL in ONE platform! None of this bouncing back and forth between multiple systems. And to think about the savings on subscriptions with all of those platforms too",
   },
