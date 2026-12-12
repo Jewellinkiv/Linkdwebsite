@@ -21,3 +21,9 @@ The handler validates the raw-body signature and exact Page/form, retrieves only
 Before enabling any ad: create a Meta test lead for the exact form; verify the inbound record and Command Center inquiry both exist, owner is `dillan@jewellink.com`, source and qualification answers are visible, and a retry produces no duplicate inquiry. Archive only that clearly labelled QA lead after verification. Test delivery is distinct from passing unit tests.
 
 Do not send a duplicate Conversions API Lead event for the native form. Retain the existing website tracking separately. An integration failure must leave ads paused.
+
+## January 2027 demo offer
+
+Reviewed form `1859760935074361` is `Linkd | January 2027 Demo | $750 Migration Waived`. The offer is: book a demo for January 2027 and Linkd waives its $750 data migration fee when the store moves to Linkd. Form submission requests a demo; Dillan must confirm the date and time. No purchase deadline or attendance requirement was added.
+
+Keep the original form `2443442456494466` in `META_LEADS_FORM_IDS` for in-flight leads. Only the new form receives the January offer, requested demo month, booking-request status, and `linkd_january2027_migration` attribution. Existing inquiries retain their original labeling. Before publishing the ad update, submit an internal test through the new form and verify the offer and POS answer reach Dillan in Command Center.

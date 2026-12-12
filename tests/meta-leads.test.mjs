@@ -76,3 +76,36 @@ test('organic preview leads do not receive invented ad identifiers', () => {
   assert.equal(organic.fields.metaAdId,undefined);
   assert.equal(organic.tracking.utm_content,undefined);
 });
+
+test('January form carries the migration offer and booking request through signed intake', async () => {
+  const formId = '1859760935074361';
+  const januaryEvent = {...event, form_id:formId};
+  const januaryLead = {...lead, form_id:formId, field_data:[...lead.field_data, {name:'current_pos', values:['Synthetic POS']} ]};
+  const intakes = [];
+  const config = {...env, META_LEADS_FORM_IDS:`${event.form_id},${formId}`};
+  const dependencies = {
+    fetch:async()=>Response.json(januaryLead),
+    deliver:async(_config,_brand,data)=>{intakes.push(data); return {enabled:true};},
+  };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    assert.equal((await metaLeadRequest(request(payload(januaryEvent)), config, dependencies)).status,200);
+  }
+  assert.equal(intakes[0].submissionId,intakes[1].submissionId);
+  assert.equal(intakes[0].form,'Linkd | January 2027 Demo | $750 Migration Waived');
+  assert.equal(intakes[0].fields.requestedDemoMonth,'January 2027');
+  assert.equal(intakes[0].fields.bookingStatus,'Requested - Dillan to confirm date and time');
+  assert.match(intakes[0].message,/\$750 data migration fee/);
+  assert.equal(intakes[0].fields['answer:current_pos'],'Synthetic POS');
+  assert.equal(intakes[0].tracking.utm_campaign,'linkd_january2027_migration');
+  const original = normalizeMetaLead(lead,event,env.META_LEADS_FORM_NAME);
+  assert.equal(original.form,'Facebook lead form');
+  assert.equal(original.fields.offer,undefined);
+  assert.equal(original.tracking.utm_campaign,'linkd_instant_forms_dec2026');
+});
+
+test('January offer metadata does not bypass the form allowlist', async () => {
+  let fetched = false;
+  const result = await metaLeadRequest(request(payload({...event,form_id:'1859760935074361'})),env,{fetch:async()=>{fetched=true;}});
+  assert.equal(result.status,200);
+  assert.equal(fetched,false);
+});
