@@ -5,6 +5,10 @@ const id = value => typeof value === 'string' && /^\d{5,30}$/.test(value);
 const clean = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : '';
 const reply = (status, message) => new Response(message, { status, headers: { 'cache-control': 'no-store', 'content-type': 'text/plain' } });
 
+// Match the reviewed, published form exactly; older inquiries must not inherit this offer.
+const januaryDemoFormId = '1859760935074361';
+const januaryDemoOffer = 'Book a demo for January 2027 and we will waive our $750 data migration fee when you move to Linkd.';
+
 async function boundedBody(request) {
   const reader = request.body?.getReader();
   let raw = '', size = 0;
@@ -46,6 +50,12 @@ export function normalizeMetaLead(lead, event, formName) {
     metaFormId: event.form_id,
     metaPageId: event.page_id,
   };
+  const januaryDemo = event.form_id === januaryDemoFormId;
+  if (januaryDemo) {
+    fields.offer = januaryDemoOffer;
+    fields.requestedDemoMonth = 'January 2027';
+    fields.bookingStatus = 'Requested - Dillan to confirm date and time';
+  }
   const adId = id(lead.ad_id) ? lead.ad_id : id(event.ad_id) ? event.ad_id : '';
   if (adId) fields.metaAdId = adId;
   const contactFields = new Set(['full_name', 'first_name', 'last_name', 'email', 'phone_number', 'company_name']);
@@ -54,15 +64,15 @@ export function normalizeMetaLead(lead, event, formName) {
   }
   return {
     submissionId: `meta:${event.leadgen_id}`,
-    form: clean(formName, 150) || 'Facebook lead form',
+    form: januaryDemo ? 'Linkd | January 2027 Demo | $750 Migration Waived' : clean(formName, 150) || 'Facebook lead form',
     name: clean(answers.full_name || [answers.first_name, answers.last_name].filter(Boolean).join(' '), 150) || 'Meta inquiry',
     email, phone,
     company: clean(answers.company_name, 180),
-    message: 'Inquiry submitted through the Linkd Facebook / Instagram lead form.',
+    message: januaryDemo ? `January 2027 demo requested. Dillan to confirm date and time. Offer: ${januaryDemoOffer}` : 'Inquiry submitted through the Linkd Facebook / Instagram lead form.',
     pageUrl: 'https://linkd.com/',
     submittedAt: created.toISOString(),
     fields,
-    tracking: { utm_source: 'meta', utm_medium: 'lead_form', utm_campaign: 'linkd_instant_forms_dec2026', ...(adId ? { utm_content: adId } : {}) },
+    tracking: { utm_source: 'meta', utm_medium: 'lead_form', utm_campaign: januaryDemo ? 'linkd_january2027_migration' : 'linkd_instant_forms_dec2026', ...(adId ? { utm_content: adId } : {}) },
   };
 }
 
