@@ -44,6 +44,15 @@
 .linkd-onboarding-footer { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .linkd-onboarding-footer p { font-size: .8rem; line-height: 1.7; max-width: 58ch; }
 .linkd-onboarding-footer .button { flex-shrink: 0; }
+.linkd-testimonials { padding: clamp(44px, 5vw, 72px) clamp(22px, 7vw, 120px); background: var(--premier-paper); }
+.linkd-home .linkd-testimonials h2 { font-size: clamp(2rem, 3.3vw, 3.5rem); line-height: 1.08; letter-spacing: -.055em; margin: 0 0 24px; }
+.linkd-testimonial-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
+.linkd-testimonial-grid figure { display: flex; flex-direction: column; margin: 0; padding: clamp(24px, 3vw, 40px); border: 1px solid var(--premier-line); border-radius: 18px; background: #fff; }
+.linkd-home .linkd-testimonial-context { color: #1857b0; font-size: .75rem; font-weight: 700; margin: 0 0 24px; }
+.linkd-testimonial-grid blockquote { margin: 0 0 30px; }
+.linkd-home .linkd-testimonial-grid blockquote p { color: var(--premier-ink); font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.6; margin: 0; }
+.linkd-testimonial-grid figcaption { display: grid; gap: 6px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--premier-line); font-size: .85rem; color: var(--premier-ink); }
+.linkd-testimonial-grid figcaption span { color: var(--premier-ink-soft); }
 @media (max-width: 1000px) {
   .linkd-learning { grid-template-columns: 1fr; }
   .linkd-learning-copy { max-width: 600px; }
@@ -51,6 +60,7 @@
   .linkd-outcome-grid article { padding: 22px; }
 }
 @media (max-width: 700px) {
+  .linkd-testimonial-grid { grid-template-columns: 1fr; }
   .linkd-support-strip { display: grid; grid-template-columns: 1fr; gap: 14px; }
   .linkd-outcome-grid, .linkd-onboarding-steps { grid-template-columns: 1fr; }
   .linkd-onboarding-steps li, .linkd-onboarding-steps li:first-child { padding: 28px 0; border-right: 0; border-bottom: 1px solid #ffffff26; }
