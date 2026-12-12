@@ -1,4 +1,5 @@
 import { WorkflowIntroduction, LearningAndOnboarding } from "./components/GettingStarted";
+import CustomerTestimonials from "./components/CustomerTestimonials";
 import CfoSection from "./components/CfoSection";
 import LatestArticles from "./components/LatestArticles";
 import UsaDevelopmentBadge from "./components/UsaDevelopmentBadge";
@@ -367,6 +368,8 @@ export default function Home() {
       </section>
 
       <LearningAndOnboarding />
+
+      <CustomerTestimonials />
 
       <section className="trial-pricing-section combined-trial-section" id="pricing" aria-labelledby="pricing-title">
         <div className="section-copy">
