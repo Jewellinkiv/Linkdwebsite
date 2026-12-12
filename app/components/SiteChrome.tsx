@@ -36,6 +36,7 @@ export function SiteHeader({ current, demoHref = "/suite-demo" }: SiteHeaderProp
   return <div className="site-masthead"><BetaBanner /><header className="site-header premier-header simple-header">
     <Link className="brand-lockup" href="/" aria-label="Linkd home"><span className="brand-logo-crop"><Image src="/assets/brand/linkd-logo-main.webp" alt="Linkd" width={1200} height={721} loading="eager" sizes="(max-width: 540px) 112px, 132px" unoptimized /></span></Link>
     <nav className="simple-nav" aria-label="Primary navigation">
+      <a href="/shows">Shows</a>
       {primaryLinks.map((item) => <Link key={item.key} href={item.href} aria-current={current === item.key ? "location" : undefined} onClick={(event) => scrollCurrentPageHash(event, item.href, pathname)}>{item.label}</Link>)}
       <Link href={demoHref}>Guided demo</Link>
     </nav>
@@ -73,6 +74,7 @@ export function SiteFooter({ demoHref = "/schedule-demo" }: { demoHref?: string 
           <FeatureLink href="/integrations">Integrations</FeatureLink>
           <Link href="/pricing">Pricing</Link>
           <Link href="/blog">Blog & guides</Link>
+          <a href="/shows">2027 trade shows</a>
           <Link href="/start">Start free trial</Link>
           <Link href="/login">Sign in</Link>
           <FeatureLink href="https://legal.linkd.com/#security">Security</FeatureLink>
