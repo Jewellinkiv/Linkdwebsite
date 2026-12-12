@@ -126,7 +126,7 @@ test("server-renders the Linkd landing page", async () => {
 });
 
 test("buyer pages render at their canonical URLs and the public demo offers ungated access", async () => {
-  for (const slug of ["jewelry-pos", "repairs", "switching"]) {
+  for (const slug of ["jewelry-pos", "repairs", "switching", "integrations"]) {
     const response = await render(`/${slug}`);
     assert.equal(response.status, 200, slug);
     const html = await response.text();
@@ -146,7 +146,7 @@ test("buyer pages render at their canonical URLs and the public demo offers unga
 });
 
 test("previous product URLs open the matching homepage feature", async () => {
-  for (const slug of ["inventory", "payments", "accounting", "multi-store", "security", "integrations", "ecosystem"]) {
+  for (const slug of ["inventory", "payments", "accounting", "multi-store", "security", "ecosystem"]) {
     const response = await render(`/${slug}`);
     assert.equal(response.status, 307, slug);
     const aliases = { payments: "feature-jewelry-pos", accounting: "feature-jewelry-pos", "multi-store": "feature-inventory", security: "feature-jewelry-pos", integrations: "ecosystem", ecosystem: "ecosystem" };
@@ -1103,7 +1103,7 @@ test("keeps deployable metadata branded and search-current", async () => {
   );
   assert.match(sitemap, /<loc>https:\/\/linkd\.com\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/linkd\.com\/pricing<\/loc>/);
-  assert.doesNotMatch(sitemap, /<loc>https:\/\/linkd\.com\/(inventory|payments|accounting|multi-store|security|integrations|ecosystem)<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/linkd\.com\/(inventory|payments|accounting|multi-store|security|ecosystem)<\/loc>/);
   assert.match(sitemap, /linkd-pos-cart-demo-v2\.webp/);
   assert.match(sitemap, /Linkd jewelry POS register hero banner/);
   assert.match(sitemap, /linkd-pos-cart-demo-card-v2\.webp/);

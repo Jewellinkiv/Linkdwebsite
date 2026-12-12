@@ -4,11 +4,11 @@
   background: #f7faff;
   border-bottom: 1px solid #d7e2f1;
 }
-.linkd-home .integration-banner > .eyebrow {
+.linkd-home .integration-banner > .integration-heading {
   margin: 0 0 14px;
   color: #496185;
-  font-size: .6875rem;
-  letter-spacing: .14em;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  letter-spacing: -.02em;
   text-align: center;
 }
 .integration-strip { max-width: 1320px; margin-inline: auto; overflow-x: auto; }

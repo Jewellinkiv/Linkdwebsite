@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "../../components/SiteChrome";
+import { BreakEvenDemo } from "../../cfo/CfoDemo";
 import DeviceFrame from "../../components/DeviceFrame";
 import { getArticle, getArticles, dateLabel, readingMinutes, articleImage, safeJson } from "../../lib/blog";
 import ArticleContent from "../ArticleContent";
@@ -32,7 +33,7 @@ export default async function ArticlePage({ params }: Props) {
   return <div className={`premier-page ${styles.shell}`}><SiteHeader current="blog" /><main className={styles.blog}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(schema) }} />
     <header className={styles.articleHeader}><div className={styles.wrap}><nav className={styles.breadcrumb} aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Journal</a><span>/</span><span>{article.category}</span></nav><span className={styles.eyebrow}>{article.category}</span><h1>{article.title}</h1><p className={styles.dek}>{article.description}</p><div className={styles.meta}><a href="#about-the-author">{article.author}</a><time dateTime={article.publishAt}>{dateLabel(article.publishAt)}</time><span>{readingMinutes(article.body)} min read</span></div></div></header>
-    <div className={styles.wrap}><figure className={styles.articleVisual}>{article.journalPhoto ? <><img className={styles.journalPhoto} src={articleImage(article)} alt={article.imageAlt || article.title} /><figcaption>From the JewelLink Journal, Winter 2027 issue.</figcaption></> : <><DeviceFrame preview={article.preview} /><figcaption>Product illustration with fictional demo data. Guides describe workflows; configuration and availability depend on your setup.</figcaption></>}</figure>
+    <div className={styles.wrap}><figure className={styles.articleVisual}>{article.journalPhoto ? <><img className={styles.journalPhoto} src={articleImage(article)} alt={article.imageAlt || article.title} /><figcaption>From the JewelLink Journal, Winter 2027 issue.</figcaption></> : <>{article.preview === "break-even" ? <BreakEvenDemo /> : <DeviceFrame preview={article.preview} />}<figcaption>Product illustration with fictional demo data. Guides describe workflows; configuration and availability depend on your setup.</figcaption></>}</figure>
       <div className={styles.articleLayout}><article className={styles.prose}><ArticleContent body={article.body} /><footer className={styles.author} id="about-the-author"><strong>{article.author}</strong><p>Product and workflow guides from the team behind Linkd. Examples use fictional stores and customers. Features are described in the context of a configured store workflow.</p><a href="/blog">Explore the journal</a></footer></article></div>
       {related.length > 0 && <section className={styles.related}><h2>Keep exploring</h2><BlogCards articles={related} /></section>}
       <ConnectedJournals />

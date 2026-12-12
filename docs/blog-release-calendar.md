@@ -12,7 +12,7 @@ Timezone: America/Chicago. Publication is evaluated on every server request; sch
 | Monday, December 14, 2026 at 9:00 AM | POS | [What does jewelry POS software cost for one store or three?](../content/blog/jewelry-pos-cost-per-location.json) | scheduled |
 | Wednesday, December 16, 2026 at 9:00 AM | POS | [Five things to try in a jewelry POS demo before you buy](../content/blog/jewelry-pos-demo-checklist.json) | scheduled |
 | Friday, December 18, 2026 at 9:00 AM | POS | [Switching jewelry POS: prepare the records and workflows that matter](../content/blog/switching-jewelry-pos-checklist.json) | scheduled |
-| Tuesday, December 22, 2026 at 9:00 AM | CRM | [A timepiece wishlist should explain the customer’s preferences](../content/blog/timepiece-wishlist-preferences.json) | scheduled |
+| Tuesday, December 22, 2026 at 9:00 AM | Finance | [How much does a jewelry store need to sell to break even?](../content/blog/jewelry-store-break-even-sales-target.json) | scheduled |
 | Thursday, December 24, 2026 at 9:00 AM | Repairs | [Make jewelry repair pickup a confident final handoff](../content/blog/repair-pickup-customer-experience.json) | scheduled |
 | Tuesday, December 29, 2026 at 9:00 AM | Inventory | [A practical handoff checklist for jewelry inventory transfers](../content/blog/multi-store-jewelry-transfers.json) | scheduled |
 | Thursday, December 31, 2026 at 9:00 AM | CRM | [A shared jewelry-store inbox needs ownership, not just messages](../content/blog/shared-inbox-jewelry-clienteling.json) | scheduled |
@@ -37,3 +37,4 @@ Timezone: America/Chicago. Publication is evaluated on every server request; sch
 | Tuesday, March 9, 2027 at 9:00 AM | Analytics | [A daily jewelry-store dashboard should lead to a short action list](../content/blog/daily-jewelry-store-dashboard.json) | scheduled |
 | Thursday, March 11, 2027 at 9:00 AM | Connected retail | [How Linkd, JewelLink, CountRetail, and JewelHire fit together](../content/blog/connected-jewelry-retail-systems.json) | scheduled |
 | Tuesday, March 16, 2027 at 9:00 AM | CRM | [Bridal wishlists that keep the next appointment personal](../content/blog/bridal-wishlists-connected-crm.json) | scheduled |
+| Thursday, March 18, 2027 at 9:00 AM | CRM | [A timepiece wishlist should explain the customer’s preferences](../content/blog/timepiece-wishlist-preferences.json) | scheduled |

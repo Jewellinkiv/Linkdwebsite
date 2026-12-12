@@ -1,5 +1,9 @@
-import { redirect } from "next/navigation";
+import SeoLandingPage from "../components/SeoLandingPage";
+import { createSeoLandingMetadata, seoLandingPages } from "../seoLandingPages";
 
-export default function ProductRedirect() {
-  redirect("/#ecosystem");
+const page = seoLandingPages.integrations;
+export const metadata = createSeoLandingMetadata(page);
+
+export default function ProductPage() {
+  return <SeoLandingPage page={page} />;
 }

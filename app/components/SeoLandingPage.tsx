@@ -9,6 +9,7 @@ type SeoLandingPageProps = {
 };
 
 const workflowLinkCards = [
+  { slug: "cfo", href: "/cfo", label: "Linkd CFO", title: "Break-even and operating margin", copy: "Review store performance with your sales and accounting figures." },
   {
     slug: "payments",
     href: "/payments",
@@ -77,7 +78,7 @@ const relatedWorkflowMap: Record<string, string[]> = {
   accounting: ["jewelry-pos", "integrations", "multi-store"],
   "multi-store": ["inventory", "security", "accounting"],
   security: ["inventory", "multi-store", "integrations"],
-  integrations: ["jewelry-pos", "inventory", "accounting"],
+  integrations: ["cfo", "inventory", "jewelry-pos"],
 };
 
 const relatedRetailSystems = [

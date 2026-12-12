@@ -503,14 +503,14 @@ export const seoLandingPages = {
       {
         label: "Back office",
         title: "Accounting, commerce, and tax",
-        copy: "Map each supported connection around the records your back office needs and the systems it already uses.",
+        copy: "For QuickBooks Desktop, QuickBooks Online, or Sage, bring the exact product and edition to the setup review. Trace a sale, refund, fee, and deposit to the reports your bookkeeper uses. Confirm separately which records can be read and which entries can be posted.",
       },
     ],
     connectionEyebrow: "What connects and why",
     stackTitle: "Linkd runs the store. Connections move the right data.",
     stackCopy:
-      "Each connection has a specific job. Its exact scope, direction, and setup depend on the provider and the way your store works.",
-    stackItems: ["CardPointe", "Stripe", "Dejavoo", "Sage", "QuickBooks", "JewelLink CRM", "CountRetail AI", "JewelHire", "TrackTech RFID", "Shopify", "Avalara", "Open API"],
+      "For Shopify, walk through a serialized piece sold online and ask when its availability changes in the store. For RFID, scan the same item at sending and receiving locations. For Avalara, check a taxable sale and return. Confirm the supported records, hardware, and sync direction for each connection before setup.",
+    stackItems: ["CardPointe", "Stripe", "Dejavoo", "Sage", "QuickBooks", "JewelLink CRM", "CountRetail AI", "JewelHire", "TracTech RFID", "Shopify", "Avalara", "Open API"],
     connectionSteps: [
       {
         label: "Record",
@@ -551,7 +551,7 @@ export const seoLandingPages = {
     ],
     metaTitle: "Jewelry POS Integrations for Luxury Retail",
     metaDescription:
-      "Linkd connects jewelry POS operations with payment processing, Sage, QuickBooks, JewelLink, CountRetail, JewelHire, Shopify, Avalara, RFID, and open API paths.",
+      "Explore jewelry POS payment options, customer follow-up and store analytics. Plan accounting, e-commerce and RFID connections around your providers and records.",
     keywords: [
       "jewelry POS integrations",
       "luxury jewelry management software",
