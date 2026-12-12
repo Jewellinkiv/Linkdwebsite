@@ -9,6 +9,7 @@ import { productSlides } from "./productSlides";
 import { crmSlides } from "./crmSlides";
 import { CustomerJourney } from "./components/CustomerJourney";
 import PricingCard from "./components/PricingCard";
+import { LINKD_PLAN, money } from "./lib/trial/plan";
 import InquiryForm from "./components/InquiryForm";
 import WorkflowCarousel, { type WorkflowScene } from "./components/WorkflowCarousel";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
@@ -60,7 +61,7 @@ const seoPathCards = [
     copy: "Connect tender decisions at the counter to cleaner settlement review and better payment economics.",
   },
   {
-    href: "/#feature-jewelry-pos",
+    href: "/jewelry-pos",
     label: "Jewelry POS",
     title: "Checkout, services, layaway",
     copy: "A focused view of Linkd at the counter: clients, repairs, tenders, accounts, and sales flow.",
@@ -72,7 +73,7 @@ const seoPathCards = [
     copy: "Track receiving, transfers, aging, RFID-ready events, and movement history across the store.",
   },
   {
-    href: "/#feature-repairs",
+    href: "/repairs",
     label: "Repairs",
     title: "Service work beside POS",
     copy: "Keep repairs, appraisals, custom work, deposits, and service history tied to the customer.",
@@ -243,6 +244,13 @@ const structuredData = [
     image: "https://linkd.com/assets/advertising/linkd-luxury-management-stack.webp",
     description:
       "Luxury jewelry POS software connecting checkout, inventory, repairs, house accounts, layaway, reporting, security, and retail integrations.",
+    offers: {
+      "@type": "Offer",
+      url: "https://linkd.com/pricing",
+      name: "Monthly Linkd software subscription for one store location",
+      price: LINKD_PLAN.monthlyLocationCents / 100,
+      priceCurrency: LINKD_PLAN.currency.toUpperCase(),
+    },
     featureList: softwareFeatures,
     screenshot: [
       ...advertisingVisuals.map((visual) => `https://linkd.com${visual.image}`),
@@ -358,10 +366,10 @@ export default function Home() {
         <div className="section-copy">
           <p className="eyebrow">See Linkd in action</p>
           <h2 id="pricing-title">Your next chapter.<br />A team beside you.</h2>
-          <p>Get to know the system bringing your store’s daily work together. When you’re ready, we’ll help you plan your migration, prepare your team and find the right time to get started.</p>
+          <p>Try the public POS demo with sample data. No signup, contact details, or credit card required. The <Link href="/pricing">software subscription costs {money(LINKD_PLAN.monthlyLocationCents)} per month per location</Link> after a {LINKD_PLAN.trialDays}-day trial. Starting the trial requires a card.</p>
           <div className="combined-trial-links">
             <Link className="button button-secondary" href="/schedule-demo?demo_month=2027-01">Meet Linkd in a personal demo</Link>
-            <Link className="experience-tour-link" href="/suite-demo">Explore Linkd with sample data</Link>
+            <Link className="experience-tour-link" href="/guided-demo">Explore Linkd with sample data</Link>
           </div>
         </div>
         <PricingCard />
@@ -370,11 +378,11 @@ export default function Home() {
       <section className="section-light family-section" id="ecosystem" aria-label="CountRetail, JewelLink, and JewelHire">
         <div className="integration-stories">
           <article className="integration-story countretail-story">
-            <div className="integration-story-copy"><p className="eyebrow">Linkd + CountRetail</p><Image className="integration-brand-logo" src="/assets/integrations/countretail-logo.png" alt="CountRetail AI" width={3538} height={504} unoptimized /><h3>Connect the sale to the story of your store.</h3><p>Linkd brings the transaction and inventory context. CountRetail adds traffic, marketing attribution, and sales-floor analytics—so you can connect what happened at the counter with what brought customers in.</p><ul><li>Store traffic</li><li>Marketing attribution</li><li>Inventory insights</li></ul><a className="button button-secondary" href="https://www.countretail.com/" target="_blank" rel="noreferrer">Explore CountRetail ↗</a></div>
+            <div className="integration-story-copy"><p className="eyebrow">Linkd + CountRetail</p><Image className="integration-brand-logo" src="/assets/integrations/countretail-logo.png" alt="CountRetail AI" width={3538} height={504} unoptimized /><h3>Connect the sale to the story of your store.</h3><p>Linkd brings the transaction and inventory context. CountRetail adds traffic, marketing attribution, and sales-floor analytics—so you can connect what happened at the counter with what brought customers in.</p><ul><li>Store traffic</li><li>Marketing attribution</li><li>Inventory insights</li></ul><a className="button button-secondary" href="https://www.countretail.com/vision" target="_blank" rel="noreferrer">Explore CountRetail ↗</a></div>
             <div className="countretail-devices" aria-label="CountRetail dashboard previews"><DeviceFrame kind="ipad-landscape" preview="countretail" /><Image src="/assets/integrations/countretail-predictive-ipad.png" alt="CountRetail predictive market review in an iPad frame" width={1510} height={1080} unoptimized /></div>
           </article>
           <article className="integration-story jewellink-story">
-            <div className="integration-story-copy"><p className="eyebrow">Linkd + JewelLink</p><h3>Give every relationship a thoughtful next step.</h3><p>Connect your store’s POS context with JewelLink clienteling, bridal journeys, timepiece interests, and team follow-up. Bring customer relationships and associate development closer together.</p><ul><li>AI clienteling</li><li>Bridal & timepieces</li><li>Training & follow-up</li></ul><a className="button button-secondary" href="https://www.jewellink.com/" target="_blank" rel="noreferrer">Explore JewelLink ↗</a></div>
+            <div className="integration-story-copy"><p className="eyebrow">Linkd + JewelLink</p><h3>Give every relationship a thoughtful next step.</h3><p>Connect your store’s POS context with JewelLink clienteling, bridal journeys, timepiece interests, and team follow-up. Bring customer relationships and associate development closer together.</p><ul><li>AI clienteling</li><li>Bridal & timepieces</li><li>Training & follow-up</li></ul><a className="button button-secondary" href="https://www.jewellink.com/crm/" target="_blank" rel="noreferrer">Explore JewelLink ↗</a></div>
             <div className="integration-story-device jewellink-source-art"><Image src="/assets/integrations/jewellink-product-suite.webp" alt="JewelLink website wireframes showing the dashboard on a laptop and bridal and timepiece forms on a phone, with fictional demo data" width={1686} height={933} unoptimized /><p>Customer context. Clear priorities. A connected team.</p></div>
           </article>
           <article className="integration-story jewelhire-story" id="jewelhire">

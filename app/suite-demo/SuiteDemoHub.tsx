@@ -8,6 +8,7 @@ import Link from "next/link";
 import { Fragment, KeyboardEvent, TouchEvent, useEffect, useRef, useState } from "react";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import styles from "./suite-demo.module.css";
+import { LINKD_PLAN, money } from "../lib/trial/plan";
 
 type Profile = {
   email: string;
@@ -331,8 +332,8 @@ export default function SuiteDemoHub() {
                 Try the Linkd demo
               </Link>
               <a className="button button-secondary" href="#tour-heading">Explore every product</a>
-              <small>No form. No credit card. Your tour progress stays in this browser.</small>
-              <Link href="/pricing">See Linkd subscription and trial pricing</Link>
+              <small>No signup, contact details, or credit card required for the demo. Your tour progress stays in this browser.</small>
+              <Link href="/pricing">Linkd software costs {money(LINKD_PLAN.monthlyLocationCents)} per month per location after a {LINKD_PLAN.trialDays}-day trial.</Link>
             </div>
           </div>
         </aside>

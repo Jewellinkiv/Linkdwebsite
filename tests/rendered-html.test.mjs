@@ -108,7 +108,7 @@ test("server-renders the Linkd landing page", async () => {
   assert.match(html, /Jewelry point of sale/i);
   assert.match(html, /Linkd product and ecosystem pages/i);
   assert.match(html, /https:\/\/linkd\.com\/#feature-jewelry-pos/i);
-  assert.match(html, /https:\/\/linkd\.com\/#feature-repairs/i);
+  assert.match(html, /https:\/\/linkd\.com\/repairs/i);
   assert.match(html, /https:\/\/linkd\.com\/#feature-jewelry-pos/i);
   assert.match(html, /https:\/\/linkd\.com\/#feature-inventory/i);
   assert.match(html, /https:\/\/linkd\.com\/#ecosystem/i);
@@ -135,6 +135,14 @@ test("buyer pages render at their canonical URLs and the public demo offers unga
   }
   const tour = await (await render("/suite-demo")).text();
   assert.doesNotMatch(tour, /one short form|enter once/i);
+  for (const url of ["/", "/suite-demo"]) {
+    const html = await (await render(url)).text();
+    const visibleText = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<[^>]*>/g, "");
+    assert.match(visibleText, /\$499 per month per location/i, url);
+    assert.match(visibleText, /No signup, contact details, or credit card required/i, url);
+    assert.match(html, /href="\/pricing"/, url);
+    assert.match(html, /href="\/guided-demo"/, url);
+  }
 });
 
 test("previous product URLs open the matching homepage feature", async () => {
@@ -234,7 +242,7 @@ test("opens every suite tour without requesting contact information", async () =
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /Choose the product you want to see/i);
-  assert.match(html, /No form. No credit card/i);
+  assert.match(html, /No signup, contact details, or credit card required for the demo/i);
   assert.doesNotMatch(html, /<form|name="email"|Enter details to start/i);
   assert.match(html, /href="\/guided-demo"/);
   for (const target of ["jewellink", "countretail", "jewelhire"]) {
