@@ -28,7 +28,7 @@ export default function CfoPage() {
         <p className={styles.productName}>Linkd <span>CFO</span></p>
         <p className={styles.eyebrow}>Welcome to the Owner’s Box</p>
         <h1 id="cfo-title">Manage profitability.<br /><em>All year long.</em></h1>
-        <p className={styles.lead}>An owner’s view of your latest available financial information. Understand your margins, manage expenses, and make informed decisions as you work toward a profitable store in every season.</p>
+        <p className={styles.lead}>Linkd CFO helps jewelry store owners see how much they need to sell to break even, how operating margin changes month to month, and how sales associate contribution compares with compensation. Explore those questions with sample data below.</p>
         <div className={styles.actions}><Link className={styles.primaryButton} href={cfoDemoUrl}>Book a CFO walkthrough</Link><a className={styles.secondaryButton} href={cfoExampleUrl} target="_blank" rel="noreferrer">Explore the example<span className={styles.srOnly}> (opens in a new tab)</span></a></div>
         <p className={styles.heroNote}>Know your break-even. Understand your team. Protect your margin.</p>
       </div>
@@ -60,7 +60,7 @@ export default function CfoPage() {
     </section>
 
     <section className={styles.faq} aria-labelledby="cfo-faq-title">
-      <div><p className={styles.eyebrow}>A little more context</p><h2 id="cfo-faq-title">Getting to know <br />Linkd CFO.</h2><Link href={cfoDemoUrl}>Talk through your store’s setup</Link></div>
+      <div><p className={styles.eyebrow}>A little more context</p><h2 id="cfo-faq-title">Getting to know <br />Linkd CFO.</h2><Link href={cfoDemoUrl}>Talk through your store’s setup</Link><p><Link href="/integrations">Review accounting and POS integration options</Link></p></div>
       <div className={styles.faqItems}>{cfoFaqs.map(faq => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
     </section>
 

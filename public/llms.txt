@@ -38,7 +38,7 @@ The homepage product slider switches features in place. The POS and repairs page
 - Finance and accounting: https://linkd.com/#feature-jewelry-pos
 - Multi-store operations: https://linkd.com/#feature-inventory
 - Security: https://linkd.com/#feature-jewelry-pos
-- Integrations: https://linkd.com/#ecosystem
+- Integrations: https://linkd.com/integrations
 - JewelLink System overview: https://linkd.com/#ecosystem
 
 ## Summary

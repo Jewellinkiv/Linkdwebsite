@@ -4,7 +4,7 @@ Public journal: https://linkd.com/blog. Content lives in `content/blog/*.json` i
 
 ## Current editorial series
 
-The original guides and two buyer guides, cover POS, customer relationships, inventory, repairs, analytics, hiring, and cross-product handoffs. The first is available at launch on December 1, 2026. The December 14, 16 and 18 buyer series releases at 9 a.m. Central. Regular releases follow the Tuesday/Thursday schedule through March 16, 2027. See [the full calendar](blog-release-calendar.md) for titles, dates, and editable sources.
+The original guides and two buyer guides, cover POS, customer relationships, inventory, repairs, analytics, hiring, and cross-product handoffs. The first is available at launch on December 1, 2026. The December 14, 16 and 18 buyer series releases at 9 a.m. Central. Regular releases follow the Tuesday/Thursday schedule through March 18, 2027. See [the full calendar](blog-release-calendar.md) for titles, dates, and editable sources.
 
 Links are contextual editorial links to relevant Linkd features and the public JewelLink, CountRetail, and JewelHire sites. This release does not edit those other sites or manufacture inbound backlinks. Add links from those sites in their own relevant content when appropriate. Google crawling and indexing have their own timing; a scheduled publication is not a guarantee of search placement.
 

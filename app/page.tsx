@@ -85,7 +85,7 @@ const seoPathCards = [
     copy: "Review sensitive register actions, RFID-ready events, transfers, and CountRetail camera context.",
   },
   {
-    href: "/#ecosystem",
+    href: "/integrations",
     label: "Integrations",
     title: "CRM, analytics, and accounting",
     copy: "See how Linkd can connect JewelLink, CountRetail, accounting, e-commerce, RFID, and APIs.",
@@ -331,18 +331,18 @@ export default function Home() {
 
       <ProductSlider slides={productSlides} />
 
+      <CfoSection />
+
       <ProductFilm />
 
       <section className="integration-banner" id="integrations" aria-label="Linkd integrations">
-        <p className="eyebrow">Integrations</p>
+        <h2 className="integration-heading"><Link href="/integrations">Explore jewelry POS integrations</Link></h2>
         <div className="integration-strip" role="region" aria-label="Browse integration brands" tabIndex={0}>
           <IntegrationBrands />
         </div>
       </section>
 
       <CustomerJourney />
-
-      <CfoSection />
 
       <section className="section-white connected-section" id="product" aria-labelledby="connected-title">
         <div className="section-copy">

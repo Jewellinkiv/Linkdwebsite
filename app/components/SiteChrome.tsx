@@ -10,7 +10,7 @@ const primaryLinks = [
   { href: "/#feature-jewelry-pos", label: "Explore Linkd", key: "platform" },
   { href: "/cfo", label: "Linkd CFO", key: "cfo" },
   { href: "/#pricing", label: "Pricing", key: "pricing" },
-  { href: "/#integrations", label: "Integrations", key: "integrations" },
+  { href: "/integrations", label: "Integrations", key: "integrations" },
   { href: "/blog", label: "Journal", key: "blog" },
 ] as const;
 
@@ -70,7 +70,7 @@ export function SiteFooter({ demoHref = "/schedule-demo" }: { demoHref?: string 
         <nav aria-label="Explore">
           <strong>Explore</strong>
           <FeatureLink href="/jewelry-pos">Jewelry POS software</FeatureLink>
-          <FeatureLink href="/#ecosystem">Integrations</FeatureLink>
+          <FeatureLink href="/integrations">Integrations</FeatureLink>
           <Link href="/pricing">Pricing</Link>
           <Link href="/blog">Blog & guides</Link>
           <Link href="/start">Start free trial</Link>

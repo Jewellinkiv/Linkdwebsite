@@ -14,7 +14,7 @@ export type Article = {
   imageAlt?: string;
   status: "draft" | "scheduled" | "published";
   author: string;
-  preview: "pos" | "crm" | "inventory" | "repairs" | "countretail" | "jewelhire";
+  preview: "break-even" | "pos" | "crm" | "inventory" | "repairs" | "countretail" | "jewelhire";
 };
 // Server-only graph: unpublished content is never passed into a client component.
 const articles = Object.values(import.meta.glob<Article>("../../../content/blog/*.json", { eager: true, import: "default" }));
