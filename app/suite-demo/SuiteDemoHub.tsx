@@ -328,7 +328,7 @@ export default function SuiteDemoHub() {
             <h1>Choose the product you want to see.</h1>
             <p>Explore Linkd POS, CRM, repairs, and inventory with guided sample data. Already using JewelLink? See how your next system can fit together.</p>
             <div className={styles.unlockedActions}>
-              <Link className="button button-primary" href="/guided-demo" onClick={() => rememberTourLaunch("linkd")}>
+              <Link className="button button-primary" href="/guided-demo" target="_blank" rel="noopener noreferrer" title="Opens in a new tab" onClick={() => rememberTourLaunch("linkd")}>
                 Try the Linkd demo
               </Link>
               <a className="button button-secondary" href="#tour-heading">Explore every product</a>
@@ -417,6 +417,7 @@ export default function SuiteDemoHub() {
                   <span>{detail}</span>
                   <a
                     href={product.target === "linkd" ? "/guided-demo" : `/api/suite-demo-launch?target=${product.target}`}
+                    target="_blank" rel="noopener noreferrer" title="Opens in a new tab"
                     onClick={() => rememberTourLaunch(product.target)}
                   >
                     {tourAction} <span aria-hidden="true">→</span>

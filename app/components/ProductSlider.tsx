@@ -120,7 +120,7 @@ export default function ProductSlider({ slides, variant = "product" }: { slides:
             {active === index ? <h1>{item.title}</h1> : <h2>{item.title}</h2>}
             <p className="product-slide-description">{item.description}</p>
             <ul className="product-slide-highlights" aria-label={`${item.label} highlights`}>{item.highlights.map((text) => <li key={text}>{text}</li>)}</ul>
-            <div className="product-slide-actions"><Link className="button button-primary" href="/start">Start your free trial</Link><Link className="button button-secondary" href="/suite-demo">See the System</Link></div>
+            <div className="product-slide-actions"><Link className="button button-primary" href="/start">Start your free trial</Link><Link className="button button-secondary" href="/suite-demo" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">See the System</Link></div>
             <p className="product-slide-trial">7 days free · Credit card required · Then <OfferPrice />/month per location</p>
           </div>
           <div className="product-slide-visual">

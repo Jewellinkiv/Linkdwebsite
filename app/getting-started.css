@@ -1,0 +1,67 @@
+/* A guided start, in the existing Linkd palette. */
+.linkd-home .hero-demo-note { font-size: .8rem; color: var(--premier-ink-soft); margin-top: 18px; }
+.linkd-support-strip { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px 28px; padding: 27px clamp(22px, 7vw, 120px); background: #fff; border-block: 1px solid var(--premier-line); color: var(--premier-ink); font-size: .83rem; font-weight: 700; }
+.linkd-support-strip span::before { content: '✓'; color: #177c76; margin-right: 10px; }
+.linkd-outcomes, .linkd-learning, .linkd-onboarding { padding: clamp(44px, 5vw, 72px) clamp(22px, 7vw, 120px); scroll-margin-top: 160px; }
+.linkd-outcomes { background: var(--premier-paper); }
+.linkd-home .linkd-outcomes h2, .linkd-home .linkd-learning h2, .linkd-home .linkd-onboarding h2 { font-size: clamp(2rem, 3.3vw, 3.5rem); line-height: 1.08; letter-spacing: -.055em; margin: 0 0 24px; }
+.linkd-outcome-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.linkd-outcome-grid article { background: #fff; border: 1px solid var(--premier-line); border-radius: 18px; padding: 30px; display: flex; flex-direction: column; }
+.linkd-section-number { color: var(--premier-blue); font-size: .75rem; font-weight: 750; }
+.linkd-outcome-grid h3 { font-size: 1.3rem; margin: 24px 0 18px; letter-spacing: -.03em; }
+.linkd-outcome-before { font-size: .9rem; padding-bottom: 20px; border-bottom: 1px solid var(--premier-line); }
+.linkd-outcome-after { color: var(--premier-ink); margin: 20px 0 28px; line-height: 1.6; }
+.linkd-outcome-grid a { color: #1857b0; font-weight: 750; font-size: .85rem; margin-top: auto; }
+.linkd-tour-list { display: grid; }
+.linkd-tour-list a { display: flex; align-items: center; gap: 16px; padding: 22px 26px; border-bottom: 1px solid var(--premier-line); color: var(--premier-ink); transition: background .2s; }
+.linkd-tour-list a:hover { background: #edf3fa; }
+.linkd-tour-list b { display: grid; place-items: center; background: #edf3fa; color: #1857b0; width: 42px; height: 42px; border-radius: 12px; font-size: .72rem; flex-shrink: 0; }
+.linkd-tour-list span { font-size: .95rem; font-weight: 700; }
+.linkd-tour-list small { margin-left: auto; white-space: nowrap; font-size: .72rem; }
+.linkd-learning { background: linear-gradient(135deg, #edf3fa, #f8fbff 60%, #eaf7f5); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(36px, 6vw, 90px); }
+.linkd-learning-copy > p:not(.eyebrow) { font-size: 1.05rem; line-height: 1.8; margin-bottom: 30px; max-width: 48ch; }
+.linkd-learning-link { display: block; color: #1857b0; font-size: .86rem; font-weight: 750; margin-top: 24px; }
+.linkd-learning-board { background: white; border: 1px solid var(--premier-line); border-radius: 22px; box-shadow: 0 28px 80px #1f498012; padding: clamp(22px, 3vw, 40px); }
+.linkd-learning-board-head { display: flex; justify-content: space-between; gap: 14px; font-size: .63rem; letter-spacing: .08em; color: #1857b0; }
+.linkd-learning-board-head span:last-child { color: #177c76; letter-spacing: 0; }
+.linkd-learning-board h3 { font-size: 1.8rem; line-height: 1.2; letter-spacing: -.045em; margin: 24px 0; }
+.linkd-learning-board article { display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid var(--premier-line); }
+.linkd-learning-board article > span { border-radius: 50%; background: #edf3fa; color: #1857b0; font-size: .7rem; display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; }
+.linkd-learning-board article small { color: #177c76; font-size: .68rem; font-weight: 750; }
+.linkd-learning-board h4 { color: var(--premier-ink); font-size: .96rem; margin: 5px 0 8px; }
+.linkd-learning-board article p { font-size: .83rem; line-height: 1.6; margin: 0; }
+.linkd-onboarding { background: #101f3e; color: #bdcbe0; }
+.linkd-home .linkd-onboarding h2, .linkd-home .linkd-onboarding h3 { color: white; }
+.linkd-home .linkd-onboarding .section-copy .eyebrow { color: #8dccf0; }
+.linkd-onboarding .section-copy > p:not(.eyebrow) { color: #bdcbe0; }
+.linkd-onboarding-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; margin: 44px 0 34px; border-block: 1px solid #ffffff26; }
+.linkd-onboarding-steps li { padding: 34px 28px; border-right: 1px solid #ffffff26; }
+.linkd-onboarding-steps li:first-child { padding-left: 0; }
+.linkd-onboarding-steps li:last-child { border-right: 0; }
+.linkd-onboarding-steps span { font-size: .68rem; font-weight: 750; letter-spacing: .1em; color: #82d9d2; }
+.linkd-onboarding-steps h3 { font-size: 1.4rem; line-height: 1.3; letter-spacing: -.035em; margin: 26px 0 16px; }
+.linkd-onboarding-steps p { font-size: .9rem; line-height: 1.7; }
+.linkd-onboarding-footer { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.linkd-onboarding-footer p { font-size: .8rem; line-height: 1.7; max-width: 58ch; }
+.linkd-onboarding-footer .button { flex-shrink: 0; }
+@media (max-width: 1000px) {
+  .linkd-learning { grid-template-columns: 1fr; }
+  .linkd-learning-copy { max-width: 600px; }
+  .linkd-outcome-grid { gap: 14px; }
+  .linkd-outcome-grid article { padding: 22px; }
+}
+@media (max-width: 700px) {
+  .linkd-support-strip { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .linkd-outcome-grid, .linkd-onboarding-steps { grid-template-columns: 1fr; }
+  .linkd-onboarding-steps li, .linkd-onboarding-steps li:first-child { padding: 28px 0; border-right: 0; border-bottom: 1px solid #ffffff26; }
+  .linkd-onboarding-steps li:last-child { border-bottom: 0; }
+  .linkd-onboarding-footer { align-items: flex-start; flex-direction: column; }
+  .linkd-tour-list a { padding: 18px 16px; gap: 10px; }
+  .linkd-tour-list span { font-size: .82rem; }
+  .linkd-tour-list small { font-size: .65rem; }
+}
+
+.linkd-home .linkd-support-strip a { color: #2854a0; text-underline-offset: 4px; }
+.linkd-home .linkd-support-strip a:hover { text-decoration: underline; }
+
+@media (max-width: 700px) { .linkd-home :is(.linkd-learning, .linkd-onboarding) { scroll-margin-top: 220px; } }

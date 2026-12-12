@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import WorkflowNavigation from "./WorkflowNavigation";
 import styles from "./guided-demo.module.css";
 
 type OwnerStoryProps = {
@@ -21,14 +22,14 @@ const guideSteps = [
       "Review tender totals, the official store-day control record, coverage, exceptions, and the business-day summary.",
   },
   {
-    title: "Open Sales Overview",
+    title: "Open Dashboard",
     instruction:
       "Move into Reports and start with Linkd’s revenue, transaction, average-ticket, and gross-margin view.",
   },
   {
     title: "Compare store performance",
     instruction:
-      "Use Benchmarking / KPI to compare ranking, average ticket, attach rate, and goal attainment across stores.",
+      "Use Store comparison to compare ranking, average ticket, attach rate, and goal attainment across stores.",
   },
   {
     title: "Review service workload",
@@ -155,35 +156,12 @@ export default function OwnerStory({
 }
 
 function OfficeNavigation({ active }: { active: "Today" | "Closeout" }) {
-  return (
-    <aside className={`${styles.repairServicesNav} ${styles.ownerNav}`}>
-      <nav aria-label="Office workspace">
-        <span className={active === "Today" ? styles.repairServiceNavActive : ""}>Today</span>
-        <small>OPERATIONS</small><span>Store Activity</span>
-        <small>TRANSACTIONS</small><span>Receipts</span><span>Transactions</span>
-        <small>FINANCE</small><span>House Accounts</span><span>Layaways</span><span>Accounting</span>
-        <small>CASH OFFICE</small><span>Daily Front</span><span>Cash Counts</span><span className={active === "Closeout" ? styles.repairServiceNavActive : ""}>Closeout</span>
-        <small>RECOVERY</small><span>Recovery Queue</span>
-      </nav>
-    </aside>
-  );
+  return <WorkflowNavigation area="office" active={active} />;
 }
 
 function ReportsNavigation({ active }: { active: number }) {
-  return (
-    <aside className={`${styles.repairServicesNav} ${styles.ownerNav}`}>
-      <nav aria-label="Reports workspace">
-        <span className={active === 2 ? styles.repairServiceNavActive : ""}>Reports Home</span>
-        <small>SALES</small><span className={active === 3 ? styles.repairServiceNavActive : ""}>Sales Overview</span>
-        <small>INVENTORY</small><span className={active === 6 ? styles.repairServiceNavActive : ""}>Inventory Reports</span>
-        <small>BENCHMARKING</small><span className={active === 4 ? styles.repairServiceNavActive : ""}>Benchmarking</span>
-        <small>OPERATIONS</small><span>Operations Overview</span><span>Deposit Liability</span><span>Compliance Cases</span><span>Job P&amp;L</span><span>Memo Payables</span><span>Transfers</span><span className={active === 5 ? styles.repairServiceNavActive : ""}>Repairs</span>
-        <small>TEAM</small><span>Commissions</span>
-        <small>CUSTOMER</small><span>Customer Reports</span>
-        <small>TIME CLOCK</small><span>Time Reports</span>
-      </nav>
-    </aside>
-  );
+  const labels: Record<number, string> = { 2: "All reports", 3: "Dashboard", 4: "Store comparison", 5: "Service workload", 6: "Inventory" };
+  return <WorkflowNavigation area="reports" active={labels[active]} />;
 }
 
 function WorkspaceHeader({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
@@ -254,7 +232,7 @@ function ReportsHome({ onOpenSales }: { onOpenSales: () => void }) {
       <WorkspaceHeader eyebrow="ANALYTICS" title="Reports" description="View sales performance, inventory metrics, and business insights." />
       <OwnerPanel eyebrow="QUICK REPORTS" title="Start with the decision you need to make" description="Open a focused report or browse by business area.">
         <div className={styles.ownerQuickReports}>
-          <ReportCard title="Sales Overview" description="KPI dashboard with revenue trends, YoY comparisons, and store breakdown." action onClick={onOpenSales} />
+          <ReportCard title="Dashboard" description="KPI dashboard with revenue trends, YoY comparisons, and store breakdown." action onClick={onOpenSales} />
           <ReportCard title="Multi-Store Dashboard" description="Side-by-side store KPIs with rankings, variance highlights, and trend sparklines." />
           <ReportCard title="Aged Inventory" description="Aging by ownership type with turn-rate, GMROI, and configurable age bands." />
           <ReportCard title="Special Orders" description="Special order status, fulfillment rate, and aging." />
@@ -274,13 +252,13 @@ function ReportsHome({ onOpenSales }: { onOpenSales: () => void }) {
 function SalesOverview({ onCompareStores }: { onCompareStores: () => void }) {
   return (
     <section className={styles.ownerPage}>
-      <WorkspaceHeader eyebrow="REPORTS" title="Sales Overview" description="Revenue, transaction, margin, and tender mix overview for launch review reporting." />
+      <WorkspaceHeader eyebrow="REPORTS" title="Dashboard" description="Revenue, transaction, margin, and tender mix overview for launch review reporting." />
       <ReportFilters firstLabel="Date Range" firstValue="Today" secondLabel="Store" secondValue="All Stores" />
       <div className={styles.ownerReportMetrics}><Metric label="Revenue" value="$46,201.11" /><Metric label="Transactions" value="18" /><Metric label="Avg Ticket" value="$2,566.73" /><Metric label="Gross Margin" value="48.6%" /></div>
       <OwnerPanel eyebrow="STORE BREAKDOWN" title="Sales performance" description="Today · All Stores">
         <OwnerTable headers={["Store", "Transactions", "Revenue", "Gross Margin", "YoY"]} rows={[["Corporate", "8", "$22,486.38", "51.2%", "+8.4%"],["Lakeside", "5", "$12,940.00", "47.9%", "+3.1%"],["Uptown", "3", "$7,820.00", "45.8%", "−1.2%"],["Westbridge", "2", "$2,954.73", "42.6%", "+2.7%"]]} />
       </OwnerPanel>
-      <button className={`${styles.ownerNextButton} ${styles.guidedTarget}`} data-owner-guide-target="true" onClick={onCompareStores} type="button">Open Benchmarking / KPI →</button>
+      <button className={`${styles.ownerNextButton} ${styles.guidedTarget}`} data-owner-guide-target="true" onClick={onCompareStores} type="button">Open Store comparison →</button>
     </section>
   );
 }
@@ -288,12 +266,12 @@ function SalesOverview({ onCompareStores }: { onCompareStores: () => void }) {
 function BenchmarkingReport({ onReviewServices }: { onReviewServices: () => void }) {
   return (
     <section className={styles.ownerPage}>
-      <WorkspaceHeader eyebrow="REPORTS" title="Benchmarking / KPI" description="Multi-store comparisons, rankings, variance, and KPI goal tracking." />
+      <WorkspaceHeader eyebrow="REPORTS" title="Store comparison" description="Multi-store comparisons, rankings, variance, and KPI goal tracking." />
       <ReportFilters firstLabel="Date Range" firstValue="This Month" secondLabel="Store" secondValue="All Stores" />
       <OwnerPanel eyebrow="BENCHMARKING" title="Store ranking and goal attainment" description="Average-ticket and attach-rate comparison rows.">
         <OwnerTable headers={["Rank", "Store", "Revenue", "Avg Ticket", "Attach Rate", "Goal"]} rows={[["1", "Corporate", "$412,680", "$2,418", "18.2%", "108%"],["2", "Lakeside", "$288,940", "$2,105", "15.8%", "101%"],["3", "Uptown", "$241,775", "$1,984", "13.2%", "96%"],["4", "Westbridge", "$198,420", "$1,876", "12.7%", "92%"]]} />
       </OwnerPanel>
-      <button className={`${styles.ownerNextButton} ${styles.guidedTarget}`} data-owner-guide-target="true" onClick={onReviewServices} type="button">Open Service Workload →</button>
+      <button className={`${styles.ownerNextButton} ${styles.guidedTarget}`} data-owner-guide-target="true" onClick={onReviewServices} type="button">Open Service workload →</button>
     </section>
   );
 }
@@ -301,13 +279,13 @@ function BenchmarkingReport({ onReviewServices }: { onReviewServices: () => void
 function ServiceWorkload({ onReviewInventory }: { onReviewInventory: () => void }) {
   return (
     <section className={styles.ownerPage}>
-      <WorkspaceHeader eyebrow="OPERATIONS" title="Service Workload" description="Active repair workload, amount due, pickup readiness, parts/vendor waits, and repair SKU detail." />
+      <WorkspaceHeader eyebrow="OPERATIONS" title="Service workload" description="Active repair workload, amount due, pickup readiness, parts/vendor waits, and repair SKU detail." />
       <ReportFilters firstLabel="Date Range" firstValue="This Month" secondLabel="Store" secondValue="All Stores" />
       <div className={styles.ownerReportMetrics}><Metric label="Active Repairs" value="14" /><Metric label="Amount Due" value="$7,840.00" /><Metric label="Pickup Ready" value="3" /><Metric label="Parts / Vendor Wait" value="4" /></div>
       <OwnerPanel eyebrow="REPAIR WORKLOAD" title="Active service jobs" description="All Stores · Sample data">
         <OwnerTable headers={["Service", "Customer", "Status", "Due", "Amount Due", "Repair SKU"]} rows={[["R-0317", "Maya Thompson", "Ready for pickup", "Aug 28", "$185.00", "RPR-PRONG-01"],["R-0874", "Emma Parker", "Completed", "Aug 28", "$0.00", "RPR-INSP-01"],["R-0931", "Daniel Brooks", "Vendor wait", "Sep 2", "$640.00", "RPR-WATCH-04"],["R-0940", "Laura Chen", "Parts wait", "Sep 4", "$285.00", "RPR-CHAIN-02"]]} />
       </OwnerPanel>
-      <button className={`${styles.ownerNextButton} ${styles.guidedTarget}`} data-owner-guide-target="true" onClick={onReviewInventory} type="button">Open Inventory Reporting →</button>
+      <button className={`${styles.ownerNextButton} ${styles.guidedTarget}`} data-owner-guide-target="true" onClick={onReviewInventory} type="button">Open Inventory →</button>
     </section>
   );
 }
@@ -315,7 +293,7 @@ function ServiceWorkload({ onReviewInventory }: { onReviewInventory: () => void 
 function InventoryReporting({ onFinish }: { onFinish: () => void }) {
   return (
     <section className={styles.ownerPage}>
-      <WorkspaceHeader eyebrow="INVENTORY" title="Inventory Reporting" description="Stock value, aged inventory, turn-rate / GMROI, velocity, and reorder signals." />
+      <WorkspaceHeader eyebrow="INVENTORY" title="Inventory" description="Stock value, aged inventory, turn-rate / GMROI, velocity, and reorder signals." />
       <ReportFilters firstLabel="Aging Reference" firstValue="This Month" secondLabel="Store" secondValue="All Stores" />
       <div className={styles.ownerReportMetrics}><Metric label="Stock Value" value="$8.42M" /><Metric label="Units" value="3,284" /><Metric label="Aged Value" value="$1.16M" /><Metric label="GMROI" value="1.84" /></div>
       <OwnerPanel eyebrow="AGED INVENTORY" title="Aging by store, category, and location" description="Current balance and aging reference with value, units, and GMROI.">

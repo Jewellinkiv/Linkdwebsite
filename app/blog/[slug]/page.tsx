@@ -37,7 +37,7 @@ export default async function ArticlePage({ params }: Props) {
       <div className={styles.articleLayout}><article className={styles.prose}><ArticleContent body={article.body} /><footer className={styles.author} id="about-the-author"><strong>{article.author}</strong><p>Product and workflow guides from the team behind Linkd. Examples use fictional stores and customers. Features are described in the context of a configured store workflow.</p><a href="/blog">Explore the journal</a></footer></article></div>
       {related.length > 0 && <section className={styles.related}><h2>Keep exploring</h2><BlogCards articles={related} /></section>}
       <ConnectedJournals />
-      <section className={styles.cta}><div><span className={styles.eyebrow}>PUT THE IDEAS INTO PRACTICE</span><h2>See a connected store in action.</h2><p>Explore Linkd with fictional sample data and follow a complete customer visit.</p></div><a href="/suite-demo" className={styles.readButton}>Take the guided demo</a></section>
+      <section className={styles.cta}><div><span className={styles.eyebrow}>PUT THE IDEAS INTO PRACTICE</span><h2>See a connected store in action.</h2><p>Explore Linkd with fictional sample data and follow a complete customer visit.</p></div><a href="/suite-demo" className={styles.readButton} target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Take the guided demo</a></section>
     </div>
   </main><SiteFooter /></div>;
 }

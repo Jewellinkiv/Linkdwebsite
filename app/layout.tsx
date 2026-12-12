@@ -5,6 +5,7 @@ import { OfferProvider } from "./components/BetaOffer";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Manrope, Inter, Newsreader } from "next/font/google";
 import "./globals.css";
+import "./getting-started.css";
 import "./premier.css";
 import "./trial.css";
 import "./customer-journey.css";

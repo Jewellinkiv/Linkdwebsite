@@ -23,7 +23,7 @@ export default function SwitchingPage() {
         <p className="eyebrow">Moving to Linkd</p>
         <h1>Switching jewelry POS systems</h1>
         <p>Start with a sample export from your current system. The implementation review establishes which fields and history are available, who will handle exceptions, and what your team should verify before opening day.</p>
-        <div className="hero-actions"><Link className="button button-primary" href="/schedule-demo">Discuss your migration</Link><Link className="button button-secondary" href="/guided-demo">Try the POS demo</Link></div>
+        <div className="hero-actions"><Link className="button button-primary" href="/schedule-demo">Discuss your migration</Link><Link className="button button-secondary" href="/guided-demo" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Try the POS demo</Link></div>
       </div>
       <div className="faq-grid compact-faq-grid">{checks.map(([heading, copy]) =>
         <article className="faq-card" key={heading}><h2>{heading}</h2><p>{copy}</p></article>

@@ -22,6 +22,7 @@ type DemoProfile = {
 };
 
 type GuidedDemoChooserProps = {
+  initialWorkflow?: string;
   initialProfile?: DemoProfile | null;
   suiteAccess?: boolean;
 };
@@ -161,12 +162,13 @@ function firstName(name: string) {
 }
 
 export default function GuidedDemoChooser({
+  initialWorkflow,
   initialProfile = null,
 }: GuidedDemoChooserProps) {
   const profile = initialProfile;
-  const [selectedId, setSelectedId] = useState(workflows[0].id);
+  const [selectedId, setSelectedId] = useState(workflows.find((workflow) => workflow.id === initialWorkflow)?.id ?? workflows[0].id);
   const [confirmedId, setConfirmedId] = useState<string | null>(null);
-  const [activeWorkflow, setActiveWorkflow] = useState<string | null>(null);
+  const [activeWorkflow, setActiveWorkflow] = useState<string | null>(initialWorkflow && liveWorkflowIds.has(initialWorkflow) ? initialWorkflow : null);
   const [serviceWorkspaceActive, setServiceWorkspaceActive] = useState(false);
   const [ownerArea, setOwnerArea] = useState<"Office" | "Reports">("Reports");
   const [exploredIds, setExploredIds] = useState<string[]>([]);
@@ -287,7 +289,7 @@ export default function GuidedDemoChooser({
   }
 
   return (
-    <main className={styles.demoPage}>
+    <main className={styles.demoPage} data-guided-workflow-active={Boolean(activeWorkflow)}>
       <header className={styles.posHeader}>
         <Link className={styles.logo} href="/" aria-label="Linkd home">
           <span className={styles.logoCrop}>
@@ -324,9 +326,9 @@ export default function GuidedDemoChooser({
                 || activeWorkflow === "invoice-ai"
                 || activeWorkflow === "inventory-management"
                 || activeWorkflow === "inventory-security" ? (
-                <>Hold / Resume <em>0</em></>
+                <>Park / Resume <em>0</em></>
               ) : (
-                <><b aria-hidden="true">Ⅱ</b> Hold / Resume <em>0</em></>
+                <><b aria-hidden="true">Ⅱ</b> Park / Resume <em>0</em></>
               )
             ) : (
               <><i aria-hidden="true" /> Guided Demo</>
@@ -334,11 +336,11 @@ export default function GuidedDemoChooser({
           </span>
           <span className={styles.headerIdentity}>
             <small>DEMO STORE</small>
-            <strong>{profile?.storeName || "Your Jewelry Store"}</strong>
+            <strong>{profile?.storeName || "Hawthorne Jewelers"}</strong>
           </span>
           <span className={styles.headerIdentity}>
             <small>MY PORTAL</small>
-            <strong>{profile?.name || "Guest User"}</strong>
+            <strong>{profile?.name || "Avery Brooks"}</strong>
           </span>
           <Link className={styles.exitButton} href="/">
             Exit demo
@@ -348,14 +350,14 @@ export default function GuidedDemoChooser({
 
       <div className={styles.mobileHeaderNote}>
         <span>Guided Demo</span>
-        <strong>{profile?.storeName || "Your Jewelry Store"}</strong>
+        <strong>{profile?.storeName || "Hawthorne Jewelers"}</strong>
       </div>
 
       <div data-guided-workflow={activeWorkflow || undefined}>
       {activeWorkflow === "make-a-sale" ? (
         <MakeSaleStory
-          storeName={profile?.storeName || "Murphy Jewelers"}
-          associateName={profile?.name || "Murphy Jones"}
+          storeName={profile?.storeName || "Hawthorne Jewelers"}
+          associateName={profile?.name || "Avery Brooks"}
           onComplete={() => completeWorkflow("make-a-sale")}
           onExit={exitWorkflow}
         />
@@ -417,7 +419,7 @@ export default function GuidedDemoChooser({
             <Link className={styles.outlineButton} href="/schedule-demo">
               Talk through your store with us
             </Link>
-            <Link className={styles.outlineButton} href="/suite-demo#tour-heading">
+            <Link className={styles.outlineButton} href="/suite-demo#tour-heading" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">
               Explore all product tours
             </Link>
             <div className={styles.divider} />
