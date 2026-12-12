@@ -30,7 +30,14 @@ test("editorial series has complete, distinct guides with valid links and Centra
     else assert.match(local,/^(Tue|Thu),? 09:00$/);
     assert.match(article.body,/https:\/\/linkd\.com\//);
     assert.match(article.body,/https:\/\/(?:www\.)?(jewellink|countretail|jewelhire)\.com\//);
-    for (const match of article.body.matchAll(/\]\(([^)]+)\)/g)) assert.match(match[1], /^https:\/\/(?:www\.)?(?:linkd|jewellink|countretail|jewelhire)\.com\//);
+    for (const match of article.body.matchAll(/\]\(([^)]+)\)/g)) {
+      const destination = match[1];
+      if (destination.startsWith("https://www.jewellinkmagazine.com/")) {
+        assert.match(destination, /^https:\/\/www\.jewellinkmagazine\.com\/training\/[a-z0-9-]+$/);
+      } else {
+        assert.match(destination, /^https:\/\/(?:www\.)?(?:linkd|jewellink|countretail|jewelhire)\.com\//);
+      }
+    }
     assert.ok((await stat(new URL(`../public/assets/blog/${article.slug}.png`,import.meta.url))).size > 1000);
   }
   assert.equal(articles.find(a => a.slug === "connected-jewelry-retail-systems").publishAt,"2027-03-11T09:00:00-06:00");
@@ -140,4 +147,13 @@ test("holiday article keeps the Journal photo, source credit, checklist and disc
    for(const path of ['/sitemap.xml','/blog/feed.xml'])assert.ok((await request(path)).text.includes(a.slug));
   });
  }
+});
+
+test("the serialized inventory guide links directly to the public Academy exercise", async () => {
+  await atTime("2026-12-12T18:00:00Z", async () => {
+    const { response, text } = await request("/blog/serialized-jewelry-inventory");
+    assert.equal(response.status, 200);
+    assert.ok(text.includes('href="https://www.jewellinkmagazine.com/training/review-a-bridal-price"'));
+    assert.doesNotMatch(text, /jewellinkmagazine[.]com[/]preview/);
+  });
 });
