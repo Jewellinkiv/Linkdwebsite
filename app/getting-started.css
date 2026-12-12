@@ -48,6 +48,12 @@
 .linkd-home .linkd-testimonials h2 { font-size: clamp(2rem, 3.3vw, 3.5rem); line-height: 1.08; letter-spacing: -.055em; margin: 0 0 24px; }
 .linkd-testimonial-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
 .linkd-testimonial-grid figure { display: flex; flex-direction: column; margin: 0; padding: clamp(24px, 3vw, 40px); border: 1px solid var(--premier-line); border-radius: 18px; background: #fff; }
+.linkd-testimonial-brand { display: flex; align-items: center; height: 100px; margin-bottom: 28px; }
+.linkd-testimonial-logo-shipley { width: 200px; max-width: 100%; }
+.linkd-testimonial-logo-shipley img { display: block; width: 100%; height: auto; }
+/* Show the original Cornett wordmark within its supplied cover artwork. */
+.linkd-testimonial-logo-cornett { position: relative; overflow: hidden; width: 240px; max-width: 100%; aspect-ratio: 460 / 110; }
+.linkd-home .linkd-testimonial-logo-cornett img { position: absolute; width: 306.522%; max-width: none; height: auto; left: -10.87%; top: -209.091%; }
 .linkd-home .linkd-testimonial-context { color: #1857b0; font-size: .75rem; font-weight: 700; margin: 0 0 24px; }
 .linkd-testimonial-grid blockquote { margin: 0 0 30px; }
 .linkd-home .linkd-testimonial-grid blockquote p { color: var(--premier-ink); font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.6; margin: 0; }
