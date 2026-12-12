@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import SuiteDemoHub from "./SuiteDemoHub";
 
+const description = "Try the Linkd jewelry POS demo with sample data. No signup or credit card is required. Also explore JewelLink CRM, CountRetail analytics, and JewelHire hiring.";
+
 export const metadata: Metadata = {
   title: "Linkd and JewelLink System Guided Tours",
-  description:
-    "Enter once to explore Linkd POS and ERP or the JewelLink System: JewelLink, CountRetail, and JewelHire.",
+  description,
   alternates: {
     canonical: "/suite-demo",
   },
   openGraph: {
     title: "Explore Linkd and the JewelLink System",
-    description:
-      "Use one short form to explore Linkd POS and ERP plus JewelLink CRM, CountRetail analytics, and JewelHire hiring.",
+    description,
     url: "/suite-demo",
     images: [
       {
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Explore Linkd and the JewelLink System",
-    description: "Enter once and choose from Linkd or three JewelLink System guided tours.",
+    description,
     images: ["/og-linkd-v2.png"],
   },
   robots: {

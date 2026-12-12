@@ -4,7 +4,7 @@ Public journal: https://linkd.com/blog. Content lives in `content/blog/*.json` i
 
 ## Current editorial series
 
-30 original guides, approximately 13,400 words, cover POS, customer relationships, inventory, repairs, analytics, hiring, and cross-product handoffs. The first is available at launch on December 1, 2026. The remaining 29 release Tuesdays and Thursdays at 9 a.m. America/Chicago through March 11, 2027. See [the full calendar](blog-release-calendar.md) for titles, dates, and editable sources.
+The original guides and two buyer guides, cover POS, customer relationships, inventory, repairs, analytics, hiring, and cross-product handoffs. The first is available at launch on December 1, 2026. The December 14, 16 and 18 buyer series releases at 9 a.m. Central. Regular releases follow the Tuesday/Thursday schedule through March 16, 2027. See [the full calendar](blog-release-calendar.md) for titles, dates, and editable sources.
 
 Links are contextual editorial links to relevant Linkd features and the public JewelLink, CountRetail, and JewelHire sites. This release does not edit those other sites or manufacture inbound backlinks. Add links from those sites in their own relevant content when appropriate. Google crawling and indexing have their own timing; a scheduled publication is not a guarantee of search placement.
 
@@ -14,7 +14,7 @@ Each JSON file has `slug`, `title`, `description`, `category`, `author`, `previe
 
 - `status: "draft"`: always private, regardless of date.
 - `status: "scheduled"` or `"published"`: eligible only when `publishAt` has arrived. Neither bypasses the release date.
-- `publishAt`: ISO 8601 timestamp including an explicit UTC offset. Use America/Chicago when choosing a local date; CST is -06:00 and CDT is -05:00. The initial series ends before the spring DST transition.
+- `publishAt`: ISO 8601 timestamp including an explicit UTC offset. Use America/Chicago when choosing a local date; CST is -06:00 and CDT is -05:00. Use the offset that applies on each release date.
 - `body`: plain text paragraphs separated by blank lines, `## Section heading`, `- List item`, and `[descriptive link](https://example.com/)`. HTML/MDX are not executed. Headings must be unique within an article.
 - `preview`: `pos`, `crm`, `inventory`, `repairs`, `countretail`, or `jewelhire`. These use the existing fictional demo UI in a device frame.
 - `author`: use the real editorial organization or writer; do not invent credentials, testimonials, customer results, or research.

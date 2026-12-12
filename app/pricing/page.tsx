@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { LINKD_PLAN, money, monthlyTotal } from "../lib/trial/plan";
 import PricingCard from "../components/PricingCard";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
 export const metadata: Metadata = {
   title: "Linkd pricing for jewelry stores",
-  description: "Linkd for jewelry stores. Try it free for 7 days, then choose a monthly plan for your locations.",
+  description: `${money(LINKD_PLAN.monthlyLocationCents)} per month per location after a ${LINKD_PLAN.trialDays}-day trial. Try the public jewelry POS demo without a card.`,
   alternates: { canonical: "/pricing" },
 };
 export default function PricingPage() {
@@ -12,8 +14,9 @@ export default function PricingPage() {
     <section className="trial-content trial-pricing-section">
       <div className="trial-copy">
         <p className="eyebrow">Built specifically for jewelry stores</p>
-        <h1>One connected store. A personal start.</h1>
-        <p>Meet the POS, full CRM, inventory and repair tools bringing your daily work together. Explore first, then plan your next chapter with our team.</p>
+        <h1>Jewelry POS pricing for your store</h1>
+        <p>One location costs {money(monthlyTotal(1))} per month. Three locations cost {money(monthlyTotal(3))} per month. The {LINKD_PLAN.trialDays}-day software trial requires a card and renews monthly unless canceled.</p>
+        <p><Link href="/guided-demo">Try the public POS demo</Link> with sample data. No signup or credit card required.</p>
         <div className="trial-steps">
           <p><strong>Your jewelry workflows, together</strong><span>Customers, sales, repairs, inventory, balances, and reporting.</span></p>
           <p><strong>White-glove guidance</strong><span>Personal support with onboarding, migration planning and preparing your team.</span></p>

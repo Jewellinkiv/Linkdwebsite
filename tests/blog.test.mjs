@@ -8,7 +8,7 @@ const articles = allArticles.filter(a=>a.series!=='JewelLink Journal Winter 2027
 const holiday = allArticles.filter(a=>a.series==='JewelLink Journal Winter 2027');
 const first = articles[0];
 
-test("editorial series has 30 complete, distinct guides with valid links and Central release times", async () => {
+test("editorial series has complete, distinct guides with valid links and Central release times", async () => {
   assert.ok(articles.length >= 30);
   assert.equal(new Set(articles.map(a=>a.slug)).size,articles.length);
   assert.equal(new Set(articles.map(a=>a.title)).size,articles.length);
@@ -21,7 +21,13 @@ test("editorial series has 30 complete, distinct guides with valid links and Cen
     assert.ok(!/Sissy|Log Cabin|William Jones|AAMINA|ISRAEL ROMERO/i.test(article.body));
     assert.equal(article.author,"Linkd Editorial Team");
     const local = new Intl.DateTimeFormat("en-US", {timeZone:"America/Chicago",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).format(new Date(article.publishAt));
-    assert.match(local,/^(Tue|Thu),? 09:00$/);
+    const launchWeek = {
+      "jewelry-pos-cost-per-location": "Mon",
+      "jewelry-pos-demo-checklist": "Wed",
+      "switching-jewelry-pos-checklist": "Fri",
+    };
+    if (launchWeek[article.slug]) assert.match(local, new RegExp(`^${launchWeek[article.slug]},? 09:00$`));
+    else assert.match(local,/^(Tue|Thu),? 09:00$/);
     assert.match(article.body,/https:\/\/linkd\.com\//);
     assert.match(article.body,/https:\/\/(?:www\.)?(jewellink|countretail|jewelhire)\.com\//);
     for (const match of article.body.matchAll(/\]\(([^)]+)\)/g)) assert.match(match[1], /^https:\/\/(?:www\.)?(?:linkd|jewellink|countretail|jewelhire)\.com\//);
@@ -40,7 +46,7 @@ test("release gate excludes drafts, invalid dates, and future posts even if mark
   assert.equal(publishedArticles(articles,at).length,1);
   assert.equal(publishedArticles(articles,Date.parse(articles[1].publishAt)-1).length,1);
   assert.equal(publishedArticles(articles,Date.parse(articles[1].publishAt)).length,2);
-  assert.equal(publishedArticles(articles,Date.parse(articles.at(-1).publishAt)).length,30);
+  assert.equal(publishedArticles(articles,Date.parse(articles.at(-1).publishAt)).length,articles.length);
 });
 
 const {default:worker} = await import("../dist/server/index.js");
@@ -92,7 +98,7 @@ test("same built worker releases articles at request time across pages, homepage
     assert.ok((await request("/blog?q=repair")).text.includes(second.title));
     assert.ok(!(await request("/blog?category=Repairs")).text.includes(`/blog/${first.slug}`));
   });
-  await atTime("2027-03-11T15:00:00Z",async()=>{
+  await atTime(articles.at(-1).publishAt,async()=>{
     assert.equal(((await request("/blog/feed.xml")).text.match(/<item>/g)||[]).length,allArticles.length);
     for(const article of articles) {
       const result=await request(`/blog/${article.slug}`);

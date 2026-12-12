@@ -332,6 +332,7 @@ export default function SuiteDemoHub() {
               </Link>
               <a className="button button-secondary" href="#tour-heading">Explore every product</a>
               <small>No form. No credit card. Your tour progress stays in this browser.</small>
+              <Link href="/pricing">See Linkd subscription and trial pricing</Link>
             </div>
           </div>
         </aside>

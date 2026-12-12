@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LINKD_PLAN, money } from "./lib/trial/plan";
 
 export type SeoLandingPage = {
   slug: string;
@@ -150,7 +151,7 @@ export const seoLandingPages = {
   jewelryPos: {
     slug: "jewelry-pos",
     eyebrow: "Jewelry POS software",
-    title: "POS built around the way jewelers actually sell.",
+    title: "Jewelry POS software for independent jewelry stores",
     description:
       "Linkd connects checkout, services, layaway, account balances, tender controls, and customer context in one counter workflow.",
     image: "/assets/screenshots/linkd-pos-cart-demo-card-v2.webp",
@@ -223,6 +224,14 @@ export const seoLandingPages = {
       },
     ],
     faq: [
+      {
+        question: "What does Linkd cost per location?",
+        answer: `Linkd costs ${money(LINKD_PLAN.monthlyLocationCents)} per month per location after a ${LINKD_PLAN.trialDays}-day trial. The trial requires a credit card. Connected services and payment processing may cost extra.`,
+      },
+      {
+        question: "Can I try the guided demo before booking a call?",
+        answer: "Yes. The interactive demo opens with sample store data and requires no signup, credit card, or appointment.",
+      },
       {
         question: "Is Linkd a jewelry POS?",
         answer:
