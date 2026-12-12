@@ -16,7 +16,7 @@ export default function PricingPage() {
         <p className="eyebrow">Built specifically for jewelry stores</p>
         <h1>Jewelry POS pricing for your store</h1>
         <p>One location costs {money(monthlyTotal(1))} per month. Three locations cost {money(monthlyTotal(3))} per month. The {LINKD_PLAN.trialDays}-day software trial requires a card and renews monthly unless canceled.</p>
-        <p><Link href="/guided-demo">Try the public POS demo</Link> with sample data. No signup or credit card required.</p>
+        <p><Link href="/guided-demo" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Try the public POS demo</Link> with sample data. No signup or credit card required.</p>
         <div className="trial-steps">
           <p><strong>Your jewelry workflows, together</strong><span>Customers, sales, repairs, inventory, balances, and reporting.</span></p>
           <p><strong>White-glove guidance</strong><span>Personal support with onboarding, migration planning and preparing your team.</span></p>

@@ -46,7 +46,7 @@ export default async function StartPage({
             services may have separate fees.
           </p>
           <div className="trial-later"><strong>Explore now. Plan your next chapter.</strong><p>Prefer to decide after the holidays? <Link href="/schedule-demo?intent=onboarding">Save your onboarding spot</Link> for white-glove migration planning in January, without starting a subscription.</p><Link href="/schedule-demo?demo_month=2027-01">Request a demo without a trial</Link></div>
-          <Link className="trial-text-link" href="/guided-demo">
+          <Link className="trial-text-link" href="/guided-demo" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">
             Take a guided tour first
           </Link>
         </div>

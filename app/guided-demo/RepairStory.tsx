@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode, RefObject } from "react";
 import { GuidedCustomerPanel, GuidedPayment, GuidedQuickActions } from "./GuidedPosPanels";
+import WorkflowNavigation from "./WorkflowNavigation";
 import styles from "./guided-demo.module.css";
 
 type RepairStoryProps = {
@@ -646,25 +647,7 @@ function RepairServicesWorkspace({
 }) {
   return (
     <div className={styles.repairServicesWorkspace}>
-      <aside className={styles.repairServicesNav}>
-        <strong>SERVICES</strong>
-        <nav aria-label="Services workspace">
-          <span>Overview</span>
-          <span>Jobs</span>
-          <small>JOBS</small>
-          <span>Bench Work</span>
-          <span className={isComplete ? styles.repairServiceNavActive : undefined}>Ready for Pickup</span>
-          <span>QC Review</span>
-          <span>Scan Lookup</span>
-          <span>Needs Approval</span>
-          <span className={!isComplete ? styles.repairServiceNavActive : undefined}>In Progress</span>
-          <small>CATALOG</small>
-          <span>Service SKUs</span>
-          <small>REPORTS</small>
-          <span>Reports Overview</span>
-          <span>Job Costing</span>
-        </nav>
-      </aside>
+      <WorkflowNavigation area="services" active={isComplete ? "Ready for Pickup" : "In Progress"} />
 
       <section aria-label="Service job R-0317" className={styles.repairServicesMain}>
         {isComplete ? (

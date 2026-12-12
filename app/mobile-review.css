@@ -72,3 +72,12 @@
 .integration-brands small { color: #6a7890; font-size: .75rem; margin-top: -6px; }
 @media(max-width:900px) { .integration-brands { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px 12px; } }
 @media(max-width:380px) { .integration-brands { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+
+/* Keep the contact launcher clear of the fixed guide and practice dialogs. */
+@media (max-width: 900px) {
+  body:has([data-guided-workflow-active="true"]) linkd-outreach { display: none; }
+}
+
+@media (max-width: 760px) {
+  #tour-heading { scroll-margin-top: 220px; }
+}

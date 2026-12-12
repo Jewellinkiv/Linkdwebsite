@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import WorkflowNavigation from "./WorkflowNavigation";
 import styles from "./guided-demo.module.css";
 
 type InvoiceAiStoryProps = {
@@ -57,12 +58,12 @@ const guideSteps = [
   {
     title: "Start inventory entry",
     instruction:
-      "Choose Add Item from Linkd’s Inventory workspace to begin a new receiving session.",
+      "Choose Receive Vendor Invoice from Inventory to start an invoice receiving session.",
   },
   {
-    title: "Choose AI invoice import",
+    title: "Start a vendor invoice",
     instruction:
-      "Use the invoice path when a vendor document should create several item drafts at once.",
+      "Start a new invoice for Stuller, then add the vendor document.",
   },
   {
     title: "Upload the sample invoice",
@@ -70,7 +71,7 @@ const guideSteps = [
       "Attach the simulated Stuller PDF. This walkthrough never sends or stores a real document.",
   },
   {
-    title: "Run simulated Vision AI",
+    title: "Read the sample invoice with AI",
     instruction:
       "Extract the vendor, invoice totals, quantities, costs, descriptions, and suggested inventory fields.",
   },
@@ -187,8 +188,8 @@ export default function InvoiceAiStory({ onComplete, onExit }: InvoiceAiStoryPro
               <header className={styles.invoiceHeader}>
                 <div>
                   <p>INVENTORY CONTROL</p>
-                  <h1>{step === 0 ? "Inventory" : "Add Inventory"}</h1>
-                  <span>{step === 0 ? "Friday, August 28, 2026" : "Receiving workspace · Sample data"}</span>
+                  <h1>{step === 0 ? "Inventory" : "Receive Vendor Invoice"}</h1>
+                  <span>{step === 0 ? "Sample inventory · Hawthorne Jewelers" : "Receiving workspace · Sample data"}</span>
                 </div>
                 {step === 0 ? (
                   <button
@@ -197,7 +198,7 @@ export default function InvoiceAiStory({ onComplete, onExit }: InvoiceAiStoryPro
                     onClick={() => setStep(1)}
                     type="button"
                   >
-                    ＋ Add Item
+                    Receive Vendor Invoice
                   </button>
                 ) : (
                   <span className={styles.invoiceSamplePill}>SIMULATED IMPORT</span>
@@ -234,19 +235,7 @@ export default function InvoiceAiStory({ onComplete, onExit }: InvoiceAiStoryPro
 }
 
 function InventoryNavigation() {
-  return (
-    <aside className={styles.repairServicesNav}>
-      <strong>INVENTORY</strong>
-      <nav aria-label="Inventory workspace">
-        <span className={styles.repairServiceNavActive}>Items</span>
-        <span>Categories</span><span>Vendors</span><span>Vendor Returns</span>
-        <span>Purchase Orders</span><span>Locations</span>
-        <small>PHYSICAL INVENTORY</small><span>Case Security</span><span>Count Schedules</span>
-        <small>ANALYTICS</small><span>Transfers</span><span>Special Orders</span>
-        <small>OPERATIONS</small><span>Trade-In Management</span>
-      </nav>
-    </aside>
-  );
+  return <WorkflowNavigation area="inventory" active="Receive Vendor Invoice" />;
 }
 
 function InventoryLanding() {
@@ -263,7 +252,7 @@ function InventoryLanding() {
       </div>
       <div className={styles.invoiceTableCard}>
         <div className={styles.invoiceTableHeading}><strong>Recently received</strong><span>Showing sample records</span></div>
-        <div className={styles.invoiceInventoryRow}><span>ITEM</span><span>DESCRIPTION</span><span>VENDOR</span><span>LOCATION</span><span>RETAIL</span><span>STATUS</span></div>
+        <div className={`${styles.invoiceInventoryRow} ${styles.invoiceTableLabels}`}><span>ITEM</span><span>DESCRIPTION</span><span>VENDOR</span><span>LOCATION</span><span>RETAIL</span><span>STATUS</span></div>
         <div className={styles.invoiceInventoryRow}><strong>LNK-006813</strong><span>18K Yellow Gold Diamond Band</span><span>Memo Jewelry</span><span>Corporate Intake</span><span>$4,850.00</span><em>Available</em></div>
         <div className={styles.invoiceInventoryRow}><strong>LNK-006812</strong><span>Platinum Sapphire Halo Ring</span><span>GemSource</span><span>Corporate Intake</span><span>$7,250.00</span><em>Available</em></div>
         <div className={styles.invoiceInventoryRow}><strong>LNK-006811</strong><span>14K White Gold Diamond Studs</span><span>Stuller</span><span>Corporate Intake</span><span>$1,495.00</span><em>Available</em></div>
@@ -273,16 +262,12 @@ function InventoryLanding() {
 }
 
 function ImportChoice({ onChoose }: { onChoose: () => void }) {
-  return (
-    <section className={styles.invoiceChoiceCard}>
-      <div className={styles.invoiceSectionHeading}><p>CHOOSE ENTRY METHOD</p><h2>How are you adding inventory?</h2><span>Use one item at a time or create reviewable drafts from a vendor invoice.</span></div>
-      <div className={styles.invoiceChoiceGrid}>
-        <button disabled type="button"><i>＋</i><strong>Manual item entry</strong><span>Create one detailed item record.</span></button>
-        <button className={`${styles.invoiceChoiceActive} ${styles.guidedTarget}`} data-invoice-guide-target="true" onClick={onChoose} type="button"><i>✦</i><strong>AI invoice import</strong><span>Upload a vendor invoice and review the drafted items.</span><em>Recommended for this story →</em></button>
-        <button disabled type="button"><i>▦</i><strong>Spreadsheet import</strong><span>Map rows from a prepared template.</span></button>
-      </div>
-    </section>
-  );
+  return <section className={styles.invoiceChoiceCard}>
+    <div className={styles.invoiceSectionHeading}><p>RECEIVE VENDOR INVOICE</p><h2>New invoice</h2><span>Select the vendor before adding a PDF or image.</span></div>
+    <div className={styles.invoiceFileCard}><span>Vendor</span><div><strong>Stuller</strong><small>Sample vendor · Account 014821</small></div></div>
+    <p>This walkthrough uses a sample invoice. No document is uploaded.</p>
+    <button className={`${styles.invoicePrimaryButton} ${styles.guidedTarget}`} data-invoice-guide-target="true" type="button" onClick={onChoose}>New invoice</button>
+  </section>;
 }
 
 function InvoiceUpload({ onUpload }: { onUpload: () => void }) {
@@ -291,7 +276,7 @@ function InvoiceUpload({ onUpload }: { onUpload: () => void }) {
       <div className={styles.invoiceSectionHeading}><p>AI INVOICE IMPORT</p><h2>Upload a vendor invoice</h2><span>PDF, PNG, or JPG · Up to 20 MB · Sample files only in this guided demo</span></div>
       <div className={styles.invoiceDropZone}>
         <i aria-hidden="true">⇧</i><strong>Drop the invoice here</strong><span>or choose the prepared sample document</span>
-        <button className={styles.guidedTarget} data-invoice-guide-target="true" onClick={onUpload} type="button">Upload Stuller Invoice INV-884193.pdf</button>
+        <button className={styles.guidedTarget} data-invoice-guide-target="true" onClick={onUpload} type="button">Add invoice (PDF or image)</button>
         <small>SIMULATED FILE · 1.8 MB · No document leaves this browser</small>
       </div>
       <div className={styles.invoicePrivacyNote}><span>✓</span><p><strong>Human review is required.</strong> Vision AI creates drafts only. Nothing enters inventory until the extracted fields are reviewed and approved.</p></div>
@@ -308,7 +293,7 @@ function InvoiceReady({ onAnalyze }: { onAnalyze: () => void }) {
         <div><strong>STULLER</strong><span>Invoice INV-884193</span><small>August 26, 2026 · Account 014821</small></div>
         <dl><div><dt>MERCHANDISE</dt><dd>{money(invoiceMerchandiseTotal)}</dd></div><div><dt>FREIGHT</dt><dd>{money(FREIGHT)}</dd></div><div><dt>INVOICE TOTAL</dt><dd>{money(INVOICE_TOTAL)}</dd></div></dl>
       </div>
-      <button className={`${styles.invoicePrimaryButton} ${styles.guidedTarget}`} data-invoice-guide-target="true" onClick={onAnalyze} type="button">✦ Run Simulated Vision AI</button>
+      <button className={`${styles.invoicePrimaryButton} ${styles.guidedTarget}`} data-invoice-guide-target="true" onClick={onAnalyze} type="button">Read 1 invoice (AI)</button>
     </section>
   );
 }
@@ -350,7 +335,7 @@ function InvoiceReview({ exceptionResolved, approvedLineIds, nextLineId, allLine
       </div>
       <footer className={styles.invoiceReviewFooter}>
         <div><span>MERCHANDISE</span><strong>{money(invoiceMerchandiseTotal)}</strong></div><div><span>FREIGHT</span><strong>{money(FREIGHT)}</strong></div><div><span>INVOICE TOTAL</span><strong>{money(INVOICE_TOTAL)}</strong></div>
-        <button className={allLinesApproved ? styles.guidedTarget : ""} data-invoice-guide-target={allLinesApproved ? "true" : undefined} disabled={!allLinesApproved} onClick={onContinue} type="button">Continue to import →</button>
+        <button className={allLinesApproved ? styles.guidedTarget : ""} data-invoice-guide-target={allLinesApproved ? "true" : undefined} disabled={!allLinesApproved} onClick={onContinue} type="button">Review receiving →</button>
       </footer>
     </section>
   );
@@ -380,7 +365,7 @@ function InvoiceComplete({ onExit }: { onExit: () => void }) {
       <div className={styles.invoiceConnectionGrid}><div><span>ITEM RECORDS</span><strong>4</strong><small>2 serialized · 2 quantity units</small></div><div><span>INVOICE COST</span><strong>{money(INVOICE_TOTAL)}</strong><small>Merchandise + freight retained</small></div><div><span>EXCEPTIONS</span><strong>0</strong><small>1 reviewed and resolved</small></div></div>
       <div className={styles.invoiceTableCard}>
         <div className={styles.invoiceTableHeading}><strong>New inventory</strong><span>Created from reviewed sample drafts</span></div>
-        <div className={styles.invoiceInventoryRow}><span>ITEM</span><span>DESCRIPTION</span><span>VENDOR</span><span>LOCATION</span><span>RETAIL</span><span>STATUS</span></div>
+        <div className={`${styles.invoiceInventoryRow} ${styles.invoiceTableLabels}`}><span>ITEM</span><span>DESCRIPTION</span><span>VENDOR</span><span>LOCATION</span><span>RETAIL</span><span>STATUS</span></div>
         {createdUnits.map(([item, title, retail, type]) => <div className={styles.invoiceInventoryRow} key={item}><strong>{item}</strong><span>{title}</span><span>Stuller · {type}</span><span>Corporate Intake</span><span>{retail}</span><em>Available</em></div>)}
       </div>
       <ul className={styles.invoiceOutcomeList}>

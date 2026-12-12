@@ -217,7 +217,7 @@ export default function SeoLandingPage({ page }: SeoLandingPageProps) {
           <h1>{page.title}</h1>
           <p>{page.description}</p>
           <div className="hero-actions">
-            <Link className="button button-primary" href="/guided-demo">
+            <Link className="button button-primary" href="/guided-demo" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">
               Try the interactive demo
             </Link>
             <Link className="button button-secondary" href="/pricing">

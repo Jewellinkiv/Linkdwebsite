@@ -23,7 +23,8 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function GuidedDemoPage() {
+export default async function GuidedDemoPage({ searchParams }: { searchParams: Promise<{ workflow?: string }> }) {
+  const { workflow } = await searchParams;
   const cookieStore = await cookies();
   const profile = await openSuiteDemoToken({
     audience: SUITE_SESSION_AUDIENCE,
@@ -33,6 +34,7 @@ export default async function GuidedDemoPage() {
 
   return (
     <GuidedDemoChooser
+      initialWorkflow={workflow}
       initialProfile={profile ? { name: profile.name, storeName: profile.storeName } : null}
       suiteAccess={Boolean(profile)}
     />

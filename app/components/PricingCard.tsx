@@ -16,9 +16,9 @@ export default function PricingCard() {
       </div>
       <ul className="included-list">
         <li>Personal onboarding guidance</li>
-        <li>Migration planning for your store</li>
+        <li>Guided data transfer for your store</li>
         <li>Priority scheduling with our team</li>
-        <li>Time to explore before you decide</li>
+        <li>Learning environment and training video library</li>
       </ul>
       <Link className="button button-primary" href="/schedule-demo?intent=onboarding">Save my onboarding spot</Link>
       <p className="pricing-fine">No card or commitment. Our team will confirm your plan and timing.</p>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import WorkflowNavigation from "./WorkflowNavigation";
 import styles from "./guided-demo.module.css";
 
 type CustomerStoryProps = {
@@ -154,27 +155,7 @@ export default function CustomerStory({ onComplete, onExit }: CustomerStoryProps
 }
 
 function CustomerNavigation() {
-  return (
-    <aside className={styles.repairServicesNav}>
-      <strong>CUSTOMERS</strong>
-      <nav aria-label="Customer workspace">
-        <span className={styles.repairServiceNavActive}>Customer Search</span>
-        <span>Customer List</span>
-        <span>Groups &amp; Segments</span>
-        <small>RELATIONSHIPS</small>
-        <span>Follow-up Queue</span>
-        <span>Wishlists</span>
-        <span>Important Dates</span>
-        <small>ACCOUNTS</small>
-        <span>House Accounts</span>
-        <span>Layaways</span>
-        <span>Store Credit</span>
-        <small>COMMUNICATION</small>
-        <span>Campaigns</span>
-        <span>Message History</span>
-      </nav>
-    </aside>
-  );
+  return <WorkflowNavigation area="crm" active="Clients" />;
 }
 
 function CustomerDirectory({ onSearch }: { onSearch: () => void }) {

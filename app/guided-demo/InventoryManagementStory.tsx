@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import WorkflowNavigation from "./WorkflowNavigation";
 import styles from "./guided-demo.module.css";
 
 type InventoryManagementStoryProps = {
@@ -187,19 +188,7 @@ export default function InventoryManagementStory({
 }
 
 function InventoryNavigation() {
-  return (
-    <aside className={styles.repairServicesNav}>
-      <strong>INVENTORY</strong>
-      <nav aria-label="Inventory workspace">
-        <span className={styles.repairServiceNavActive}>Items</span>
-        <span>Categories</span><span>Vendors</span><span>Vendor Returns</span>
-        <span>Purchase Orders</span><span>Locations</span>
-        <small>PHYSICAL INVENTORY</small><span>Case Security</span><span>Count Schedules</span>
-        <small>ANALYTICS</small><span>Transfers</span><span>Special Orders</span>
-        <small>OPERATIONS</small><span>Trade-In Management</span>
-      </nav>
-    </aside>
-  );
+  return <WorkflowNavigation area="inventory" active="Items" />;
 }
 
 function InventoryLanding() {
@@ -212,7 +201,7 @@ function InventoryLanding() {
       <div className={styles.inventoryListSummary}><span>200 of 1,022,271 results · capped at 200 — narrow filters to load more</span><strong>Loaded retail value: $1,016,200.56</strong></div>
       <div className={styles.invoiceTableCard}>
         <div className={styles.invoiceTableHeading}><strong>Inventory</strong><span>Showing sample records</span></div>
-        <div className={styles.invoiceInventoryRow}><span>SKU</span><span>DESCRIPTION</span><span>VENDOR</span><span>LOCATION</span><span>RETAIL</span><span>STATUS</span></div>
+        <div className={`${styles.invoiceInventoryRow} ${styles.invoiceTableLabels}`}><span>SKU</span><span>DESCRIPTION</span><span>VENDOR</span><span>LOCATION</span><span>RETAIL</span><span>STATUS</span></div>
         <InventoryRow item="SIM-S02-QA-0002" title="Oval halo engagement ring" vendor="Unknown" location="002-00382" retail="$3,150.00" />
         <InventoryRow item="LNK-006817" title="Sterling Silver Diamond-Cut Pendant" vendor="Stuller" location="Corporate Intake" retail="$495.00" />
         <InventoryRow item="007-806-01474" title="18KWG 1.77CT round diamond bridal set" vendor="JEWELR" location="007-00007" retail="$17,195.00" />
@@ -343,7 +332,7 @@ function ReceivedInventory({ onOpen }: { onOpen: () => void }) {
       <div className={styles.inventoryListSummary}><span>1 matching item · received today</span><strong>Loaded retail value: {money(ITEM_RETAIL)}</strong></div>
       <div className={styles.invoiceTableCard}>
         <div className={styles.invoiceTableHeading}><strong>Inventory</strong><span>New serialized item highlighted</span></div>
-        <div className={styles.invoiceInventoryRow}><span>SKU</span><span>DESCRIPTION</span><span>VENDOR</span><span>LOCATION</span><span>RETAIL</span><span>OPEN</span></div>
+        <div className={`${styles.invoiceInventoryRow} ${styles.invoiceTableLabels}`}><span>SKU</span><span>DESCRIPTION</span><span>VENDOR</span><span>LOCATION</span><span>RETAIL</span><span>OPEN</span></div>
         <div className={`${styles.invoiceInventoryRow} ${styles.inventoryNewRow}`}>
           <strong>{ITEM_NUMBER}</strong><span>18K White Gold Oval Diamond Halo Engagement Ring</span><span>Simon G. · MR2362-W</span><span>Bridal Case 3</span><span>{money(ITEM_RETAIL)}</span>
           <button className={styles.guidedTarget} data-inventory-guide-target="true" onClick={onOpen} type="button">Open →</button>

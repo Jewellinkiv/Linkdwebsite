@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import WorkflowNavigation from "./WorkflowNavigation";
 import styles from "./guided-demo.module.css";
 
 type InventorySecurityStoryProps = {
@@ -119,19 +120,7 @@ export default function InventorySecurityStory({ onComplete, onExit }: Inventory
 }
 
 function SecurityNavigation({ active }: { active: "schedules" | "security" }) {
-  return (
-    <aside className={styles.repairServicesNav}>
-      <strong>INVENTORY</strong>
-      <nav aria-label="Inventory workspace">
-        <span>Items</span><span>Categories</span><span>Vendors</span><span>Vendor Returns</span><span>Purchase Orders</span><span>Locations</span>
-        <small>PHYSICAL INVENTORY</small>
-        <span className={active === "security" ? styles.repairServiceNavActive : undefined}>Case Security</span>
-        <span className={active === "schedules" ? styles.repairServiceNavActive : undefined}>Count Schedules</span>
-        <small>ANALYTICS</small><span>Transfers</span><span>Special Orders</span>
-        <small>OPERATIONS</small><span>Trade-In Management</span>
-      </nav>
-    </aside>
-  );
+  return <WorkflowNavigation area="inventory" active={active === "schedules" ? "Count Schedules" : "Case scans and counts"} />;
 }
 
 function CountSchedules({ onOpen }: { onOpen: () => void }) {

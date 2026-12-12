@@ -55,6 +55,8 @@
 .posNav {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
+  row-gap: 6px;
   gap: clamp(16px, 1.55vw, 27px);
   min-width: 0;
 }
@@ -2755,7 +2757,7 @@
   padding: 10px 14px;
 }
 
-.invoiceInventoryRow:first-of-type {
+.invoiceInventoryRow.invoiceTableLabels {
   color: #6f7d91;
   font-size: 0.45rem;
   font-weight: 900;
@@ -6630,7 +6632,7 @@
     font-size: 0.82rem;
   }
 
-  .invoiceInventoryRow:first-of-type {
+  .invoiceInventoryRow.invoiceTableLabels {
     display: none;
   }
 
@@ -7167,4 +7169,34 @@
  .modernProfileKpis div { padding: 12px; }
  .modernProfileKpis strong { font-size: 1rem; }
  .saleRightColumn:has(.modernPayment) { grid-template-rows: auto; }
+}
+
+/* Register geometry from the current application's posWorkspaceTheme.css. */
+.demoPage { --demo-line: #e2e7ef; --demo-muted: #69758a; }
+.salePanel { border: 1px solid #e2e7ef; border-radius: 14px; box-shadow: 0 3px 14px #25324704; }
+.saleCartHeader, .modernCustomer > h2, .modernPanelHeading { min-height: 44px; background: #f7f9fc; color: #25344c; border-bottom: 1px solid #e2e7ef; border-radius: 14px 14px 0 0; font-size: 15px; font-weight: 650; }
+.saleCartHeader h1 { font-size: 16px; font-weight: 650; }
+.saleCartHeader button, .modernCustomerButtons button { border-radius: 9px; font-size: 13px; font-weight: 600; }
+.posNav .activeNav { background: linear-gradient(120deg,#303d86,#266cac); }
+.saleQuickActions button { border-radius: 10px; min-height: 54px; }
+.modernPaymentTotal strong { font-size: 28px; font-weight: 700; letter-spacing: -.7px; }
+.modernPayment > button { min-height: 44px; border-radius: 9px; font-size: 14px; font-weight: 650; }
+.repairServicesNav { border-color: #e2e7ef; background: #fff; }
+.repairServicesNav .repairServiceNavActive { background: #edf2fc; color: #2854a0; border-radius: 8px; }
+@media (min-width: 901px) { .repairServicesNav { align-self: start; max-height: calc(100dvh - 180px); overflow-y: auto; } }
+
+@media (min-width: 1221px) and (max-width: 1400px) {
+  .headerIdentity { display: none; }
+}
+
+@media (max-width: 900px) {
+  .salePicker header > button { min-width: 44px; min-height: 44px; }
+  .salePicker input { font-size: 16px; }
+}
+
+@media (max-width: 760px) {
+  .repairServicesNav nav > .repairServiceNavActive { order: -1; }
+  .repairIntakeTotals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .repairIntakeActions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .repairIntakeActions button:last-child { grid-column: 1 / -1; }
 }

@@ -38,7 +38,7 @@ export function SiteHeader({ current, demoHref = "/suite-demo" }: SiteHeaderProp
     <nav className="simple-nav" aria-label="Primary navigation">
       <a href="/shows">Shows</a>
       {primaryLinks.map((item) => <Link key={item.key} href={item.href} aria-current={current === item.key ? "location" : undefined} onClick={(event) => scrollCurrentPageHash(event, item.href, pathname)}>{item.label}</Link>)}
-      <Link href={demoHref}>Guided demo</Link>
+      <Link href={demoHref} target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Guided demo</Link>
     </nav>
     <div className="simple-header-actions"><Link className="button button-secondary header-signup" href={offer.beta ? "/schedule-demo?intent=onboarding" : "/start"}>{offer.beta ? "Save your spot" : "Start free trial"}</Link><Link className="button button-primary header-login" href="https://pos.linkd.com/">Log in</Link></div>
   </header></div>;
@@ -93,7 +93,7 @@ export function SiteFooter({ demoHref = "/schedule-demo" }: { demoHref?: string 
         <nav aria-label="JewelLink System">
           <strong>JewelLink System</strong>
           <Link href="/#ecosystem">JewelLink System</Link>
-          <Link href="/suite-demo">Guided Tours</Link>
+          <Link href="/suite-demo" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Guided Tours</Link>
           <a href="https://www.jewellink.com/" target="_blank" rel="noreferrer">JewelLink</a>
           <a href="https://www.countretail.com/" target="_blank" rel="noreferrer">CountRetail</a>
           <a href="https://jewelhire.com/" target="_blank" rel="noreferrer">JewelHire</a>

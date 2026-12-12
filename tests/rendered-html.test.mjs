@@ -89,16 +89,18 @@ test("server-renders the Linkd landing page", async () => {
   assert.match(html, /Open API/i);
   assert.match(html, /Start with the essentials/i);
   assert.doesNotMatch(html, /A guided move from your current system|Best practices\. Built into the day|Built for the way luxury jewelry actually moves/i);
-  assert.match(html, /Timing depends on the source system and data quality/i);
+  assert.match(html, /We confirm your launch date after reviewing your source system and data/i);
   const sections = ["film", "integrations", "platform", "product", "services", "pricing", "ecosystem", "faq", "early-access"];
   const positions = sections.map(id => html.indexOf(`id="${id}"`));
   assert.ok(positions.every((position, i) => position >= 0 && (i === 0 || position > positions[i - 1])), "Homepage follows the consolidated walkthrough order");
   assert.equal((html.match(/class="trial-pricing-card"/g) ?? []).length, 1);
   assert.equal((html.match(/class="integration-brands"/g) ?? []).length, 1);
-  assert.equal((html.match(/<details class="faq-item"/g) ?? []).length, 6);
+  assert.equal((html.match(/<details class="faq-item"/g) ?? []).length, 7);
   assert.doesNotMatch(html, /<details[^>]*class="faq-item"[^>]*open/);
   assert.match(html, /Frequently asked questions/);
   assert.match(html, /How is Linkd different from JewelLink/i);
+  assert.match(html, /A full library of training videos/i);
+  assert.equal((html.match(/id="migration"/g) || []).length, 1);
   assert.match(html, /application\/ld\+json/i);
   assert.match(html, /SoftwareApplication/i);
   assert.match(html, /isRelatedTo/i);
@@ -574,9 +576,8 @@ test("keeps the AI invoice walkthrough deterministic and human-reviewed", async 
   assert.match(invoiceStory, /LNK-006814/);
   assert.match(invoiceStory, /LNK-006817/);
   assert.match(invoiceStory, /Corporate Inventory Intake/);
-  assert.match(invoiceStory, /Case Security/);
-  assert.match(invoiceStory, /Count Schedules/);
-  assert.match(invoiceStory, /Trade-In Management/);
+  assert.match(invoiceStory, /WorkflowNavigation area="inventory" active="Receive Vendor Invoice"/);
+  assert.match(invoiceStory, /Read 1 invoice \(AI\)/);
   assert.match(invoiceStory, /FREIGHT = 7_500/);
   assert.match(invoiceStory, /data-invoice-guide-target/);
   assert.match(invoiceStory, /onComplete\(\)/);
@@ -727,11 +728,11 @@ test("keeps the owner walkthrough aligned with Linkd Office and Reports", async 
   assert.match(ownerStory, /Exception Follow-up Queue/);
   assert.match(ownerStory, /Business Day Summary/);
   assert.match(ownerStory, /Four-Plane Money Story/);
-  assert.match(ownerStory, /Sales Overview/);
+  assert.match(ownerStory, /Dashboard/);
   assert.match(ownerStory, /Revenue, transaction, margin, and tender mix overview/);
-  assert.match(ownerStory, /Benchmarking \/ KPI/);
-  assert.match(ownerStory, /Service Workload/);
-  assert.match(ownerStory, /Inventory Reporting/);
+  assert.match(ownerStory, /Store comparison/);
+  assert.match(ownerStory, /Service workload/);
+  assert.match(ownerStory, /Inventory/);
   assert.match(ownerStory, /Aging Reference/);
   assert.match(ownerStory, /does not create or approve a live closeout/i);
   assert.match(ownerStory, /data-owner-guide-target/);
@@ -766,7 +767,7 @@ test("keeps every guided workflow touch-friendly on phones", async () => {
   assert.match(demoCss, /\.saleGuide\s*\{[\s\S]*?bottom: 0;[\s\S]*?position: fixed;[\s\S]*?z-index: 60/);
   assert.match(demoCss, /padding-bottom: calc\(168px \+ env\(safe-area-inset-bottom\)\)/);
   assert.match(demoCss, /\.salePostingBackdrop\s*\{[\s\S]*?position: fixed;[\s\S]*?z-index: 80/);
-  assert.match(demoCss, /\.invoiceInventoryRow:first-of-type\s*\{[\s\S]*display: none/);
+  assert.match(demoCss, /\.invoiceInventoryRow\.invoiceTableLabels\s*\{[\s\S]*display: none/);
   assert.match(demoCss, /\.invoiceInventoryRow\s*\{[\s\S]*min-width: 0/);
   assert.match(demoCss, /\.invoiceDraftMain\s*\{[\s\S]*grid-template-columns: 1fr/);
   assert.match(demoCss, /\.repairIntakeModal\s*\{[\s\S]*height: 100dvh/);
@@ -1371,6 +1372,22 @@ test("CFO leads retain their intent and campaign through email and signed CRM ac
     globalThis.fetch = originalFetch;
     for (const [key, value] of Object.entries(previous)) {
       if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
+  }
+});
+
+
+test("interactive demo links preserve the website in a separate tab", async () => {
+  for (const path of ["/", "/pricing", "/start", "/switching", "/suite-demo"]) {
+    const response = await render(path);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    const links = [...html.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag)
+      .filter(tag => /href="\/(?:guided-demo|suite-demo|api\/suite-demo-launch)(?:[?/#"])/.test(tag));
+    assert.ok(links.length, `demo links on ${path}`);
+    for (const link of links) {
+      assert.match(link, /target="_blank"/, `${path}: ${link}`);
+      assert.match(link, /rel="noopener noreferrer"/, `${path}: ${link}`);
     }
   }
 });
