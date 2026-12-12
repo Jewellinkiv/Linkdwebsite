@@ -21,7 +21,7 @@ retailer chooses to connect them.
 
 ## Product explorer and pages
 
-The homepage product slider switches features in place. Previous product URLs redirect to their matching slide.
+The homepage product slider switches features in place. The POS and repairs pages provide standalone product details. Other feature links open their homepage sections.
 
 - Home: https://linkd.com/
 - Linkd CFO: https://linkd.com/cfo
@@ -30,8 +30,10 @@ The homepage product slider switches features in place. Previous product URLs re
 - Pricing: https://linkd.com/pricing
 - Trial: https://linkd.com/start
 - Payments and receivables: https://linkd.com/#feature-jewelry-pos
-- Jewelry POS: https://linkd.com/#feature-jewelry-pos
-- Repairs and services: https://linkd.com/#feature-repairs
+- Jewelry POS: https://linkd.com/jewelry-pos
+- Switching and migration: https://linkd.com/switching
+- Interactive demo (no signup or card): https://linkd.com/guided-demo
+- Repairs and services: https://linkd.com/repairs
 - Inventory: https://linkd.com/#feature-inventory
 - Finance and accounting: https://linkd.com/#feature-jewelry-pos
 - Multi-store operations: https://linkd.com/#feature-inventory

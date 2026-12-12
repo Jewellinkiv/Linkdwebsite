@@ -6,10 +6,12 @@ Timezone: America/Chicago. Publication is evaluated on every server request; sch
 | --- | --- | --- | --- |
 | Tuesday, December 1, 2026 at 9:00 AM | POS | [What a connected jewelry POS should bring to every sale](../content/blog/connected-jewelry-pos.json) | scheduled |
 | Thursday, December 3, 2026 at 9:00 AM | Repairs | [Jewelry repair intake: photos, instructions, and a clear promise](../content/blog/jewelry-repair-intake-photos.json) | scheduled |
+| Thursday, December 3, 2026 at 11:50 AM | POS workflow | [Connect holiday checkout to the customer’s next visit—and every promise](../content/blog/jewelry-checkout-customer-follow-up.json) | published |
 | Tuesday, December 8, 2026 at 9:00 AM | CRM | [Customer profile KPIs that help a jewelry associate act](../content/blog/customer-profile-kpis-jewelry-retail.json) | scheduled |
 | Thursday, December 10, 2026 at 9:00 AM | Inventory | [Serialized jewelry inventory: know the piece, status, and location](../content/blog/serialized-jewelry-inventory.json) | scheduled |
-| Tuesday, December 15, 2026 at 9:00 AM | CRM | [Bridal wishlists that keep the next appointment personal](../content/blog/bridal-wishlists-connected-crm.json) | scheduled |
-| Thursday, December 17, 2026 at 9:00 AM | POS | [Using Hold/Resume to keep a jewelry sale organized](../content/blog/hold-resume-jewelry-pos.json) | scheduled |
+| Monday, December 14, 2026 at 9:00 AM | POS | [What does jewelry POS software cost for one store or three?](../content/blog/jewelry-pos-cost-per-location.json) | scheduled |
+| Wednesday, December 16, 2026 at 9:00 AM | POS | [Five things to try in a jewelry POS demo before you buy](../content/blog/jewelry-pos-demo-checklist.json) | scheduled |
+| Friday, December 18, 2026 at 9:00 AM | POS | [Switching jewelry POS: prepare the records and workflows that matter](../content/blog/switching-jewelry-pos-checklist.json) | scheduled |
 | Tuesday, December 22, 2026 at 9:00 AM | CRM | [A timepiece wishlist should explain the customer’s preferences](../content/blog/timepiece-wishlist-preferences.json) | scheduled |
 | Thursday, December 24, 2026 at 9:00 AM | Repairs | [Make jewelry repair pickup a confident final handoff](../content/blog/repair-pickup-customer-experience.json) | scheduled |
 | Tuesday, December 29, 2026 at 9:00 AM | Inventory | [A practical handoff checklist for jewelry inventory transfers](../content/blog/multi-store-jewelry-transfers.json) | scheduled |
@@ -31,6 +33,7 @@ Timezone: America/Chicago. Publication is evaluated on every server request; sch
 | Tuesday, February 23, 2027 at 9:00 AM | CRM | [Give customers a consistent experience across jewelry-store locations](../content/blog/multi-location-customer-experience.json) | scheduled |
 | Thursday, February 25, 2027 at 9:00 AM | People | [Interview jewelry sales associates with realistic customer scenarios](../content/blog/jewelry-sales-associate-interviews.json) | scheduled |
 | Tuesday, March 2, 2027 at 9:00 AM | Analytics | [Connect jewelry marketing reviews to store visits and sales context](../content/blog/jewelry-marketing-store-traffic.json) | scheduled |
-| Thursday, March 4, 2027 at 9:00 AM | POS | [Switching jewelry POS: prepare the records and workflows that matter](../content/blog/switching-jewelry-pos-checklist.json) | scheduled |
+| Thursday, March 4, 2027 at 9:00 AM | POS | [Using Hold/Resume to keep a jewelry sale organized](../content/blog/hold-resume-jewelry-pos.json) | scheduled |
 | Tuesday, March 9, 2027 at 9:00 AM | Analytics | [A daily jewelry-store dashboard should lead to a short action list](../content/blog/daily-jewelry-store-dashboard.json) | scheduled |
 | Thursday, March 11, 2027 at 9:00 AM | Connected retail | [How Linkd, JewelLink, CountRetail, and JewelHire fit together](../content/blog/connected-jewelry-retail-systems.json) | scheduled |
+| Tuesday, March 16, 2027 at 9:00 AM | CRM | [Bridal wishlists that keep the next appointment personal](../content/blog/bridal-wishlists-connected-crm.json) | scheduled |

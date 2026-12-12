@@ -216,13 +216,14 @@ export default function SeoLandingPage({ page }: SeoLandingPageProps) {
           <h1>{page.title}</h1>
           <p>{page.description}</p>
           <div className="hero-actions">
-            <Link className="button button-primary" href="#early-access">
-              Book a Demo
+            <Link className="button button-primary" href="/guided-demo">
+              Try the interactive demo
             </Link>
-            <Link className="button button-secondary" href="#product-screens">
-              View Product Screens
+            <Link className="button button-secondary" href="/pricing">
+              See pricing
             </Link>
           </div>
+          <p>Try the demo with sample data. No signup or credit card required.</p>
           <div className="landing-proof" aria-label={`${page.eyebrow} highlights`}>
             {page.proof.map((item) => (
               <span key={item}>{item}</span>
@@ -347,6 +348,7 @@ export default function SeoLandingPage({ page }: SeoLandingPageProps) {
         <div className="section-copy">
           <p className="eyebrow">Quick answers</p>
           <h2>What jewelers ask before changing systems.</h2>
+          <p><Link href="/switching">Review the migration checklist for your store</Link></p>
         </div>
         <div className="faq-grid compact-faq-grid">
           {page.faq.map((item) => (

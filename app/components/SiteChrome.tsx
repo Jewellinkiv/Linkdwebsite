@@ -63,15 +63,15 @@ export function SiteFooter({ demoHref = "/schedule-demo" }: { demoHref?: string 
           <Link href="/cfo">Linkd CFO</Link>
           <FeatureLink href="/#feature-jewelry-pos">Payments</FeatureLink>
           <FeatureLink href="/#feature-jewelry-pos">Receivables</FeatureLink>
-          <FeatureLink href="/#feature-repairs">Services</FeatureLink>
+          <FeatureLink href="/repairs">Repairs and services</FeatureLink>
           <FeatureLink href="/#feature-inventory">Inventory</FeatureLink>
           <FeatureLink href="/#feature-inventory">Multi-Store</FeatureLink>
         </nav>
         <nav aria-label="Explore">
           <strong>Explore</strong>
-          <FeatureLink href="/#feature-jewelry-pos">POS + ERP</FeatureLink>
+          <FeatureLink href="/jewelry-pos">Jewelry POS software</FeatureLink>
           <FeatureLink href="/#ecosystem">Integrations</FeatureLink>
-          <Link href="/#pricing">Pricing</Link>
+          <Link href="/pricing">Pricing</Link>
           <Link href="/blog">Blog & guides</Link>
           <Link href="/start">Start free trial</Link>
           <Link href="/login">Sign in</Link>

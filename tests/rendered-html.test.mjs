@@ -125,8 +125,20 @@ test("server-renders the Linkd landing page", async () => {
   assert.doesNotMatch(html, /Your site is taking shape|codex-preview/i);
 });
 
+test("buyer pages render at their canonical URLs and the public demo offers ungated access", async () => {
+  for (const slug of ["jewelry-pos", "repairs", "switching"]) {
+    const response = await render(`/${slug}`);
+    assert.equal(response.status, 200, slug);
+    const html = await response.text();
+    assert.ok(html.includes(`rel="canonical" href="https://linkd.com/${slug}"`), slug);
+    assert.match(html, /href="\/guided-demo"/);
+  }
+  const tour = await (await render("/suite-demo")).text();
+  assert.doesNotMatch(tour, /one short form|enter once/i);
+});
+
 test("previous product URLs open the matching homepage feature", async () => {
-  for (const slug of ["jewelry-pos", "inventory", "repairs", "payments", "accounting", "multi-store", "security", "integrations", "ecosystem"]) {
+  for (const slug of ["inventory", "payments", "accounting", "multi-store", "security", "integrations", "ecosystem"]) {
     const response = await render(`/${slug}`);
     assert.equal(response.status, 307, slug);
     const aliases = { payments: "feature-jewelry-pos", accounting: "feature-jewelry-pos", "multi-store": "feature-inventory", security: "feature-jewelry-pos", integrations: "ecosystem", ecosystem: "ecosystem" };
@@ -1073,7 +1085,7 @@ test("keeps deployable metadata branded and search-current", async () => {
   assert.match(llms, /JewelHire: hiring, assessment, and onboarding software/i);
   assert.match(llms, /Linkd is a separate POS and ERP product/i);
   assert.match(llms, /https:\/\/linkd\.com\/#feature-jewelry-pos/);
-  assert.match(llms, /https:\/\/linkd\.com\/#feature-repairs/);
+  assert.match(llms, /https:\/\/linkd\.com\/repairs/);
   assert.match(llms, /https:\/\/linkd\.com\/#feature-jewelry-pos/);
   assert.match(llms, /https:\/\/linkd\.com\/#feature-inventory/);
   assert.match(llms, /https:\/\/linkd\.com\/#ecosystem/);
@@ -1083,7 +1095,7 @@ test("keeps deployable metadata branded and search-current", async () => {
   );
   assert.match(sitemap, /<loc>https:\/\/linkd\.com\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/linkd\.com\/pricing<\/loc>/);
-  assert.doesNotMatch(sitemap, /<loc>https:\/\/linkd\.com\/(inventory|payments|repairs|accounting|multi-store|security|integrations|ecosystem)<\/loc>/);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/linkd\.com\/(inventory|payments|accounting|multi-store|security|integrations|ecosystem)<\/loc>/);
   assert.match(sitemap, /linkd-pos-cart-demo-v2\.webp/);
   assert.match(sitemap, /Linkd jewelry POS register hero banner/);
   assert.match(sitemap, /linkd-pos-cart-demo-card-v2\.webp/);
