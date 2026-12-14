@@ -9,7 +9,7 @@ const reply = (status, message) => new Response(message, { status, headers: { 'c
 const januaryDemoFormId = '1859760935074361';
 const januaryDemoOffer = 'Book a demo for January 2027 and we will waive our $750 data migration fee when you move to Linkd.';
 
-async function boundedBody(request) {
+export async function boundedBody(request) {
   const reader = request.body?.getReader();
   let raw = '', size = 0;
   const decoder = new TextDecoder();
@@ -25,11 +25,36 @@ async function boundedBody(request) {
   return raw + decoder.decode();
 }
 
-async function signed(raw, signature, secret) {
+export async function signed(raw, signature, secret) {
   if (!/^sha256=[a-f0-9]{64}$/.test(signature || '')) return false;
   const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
   const bytes = Uint8Array.from(signature.slice(7).match(/../g), hex => parseInt(hex, 16));
   return crypto.subtle.verify('HMAC', key, bytes, encoder.encode(raw));
+}
+
+export async function deliverMetaLead(event, env, dependencies = {}) {
+  const send = dependencies.fetch || fetch;
+  const deliver = dependencies.deliver || deliverIntake;
+  const url = new URL(`https://graph.facebook.com/v27.0/${event.leadgen_id}`);
+  url.searchParams.set('fields', 'id,created_time,form_id,ad_id,field_data');
+  let result;
+  try {
+    result = await send(url.href, { headers: { authorization: `Bearer ${env.META_LEADS_PAGE_TOKEN}` }, redirect: 'manual', signal: AbortSignal.timeout(15000) });
+  } catch {
+    throw Object.assign(new Error('Meta request failed'), { stage: 'meta_fetch' });
+  }
+  if (!result.ok) {
+    let code;
+    try { const data = await result.json(); if (Number.isInteger(data?.error?.code)) code = data.error.code; } catch {}
+    throw Object.assign(new Error('Meta retrieval failed'), { stage: 'meta_retrieval', status: result.status, code });
+  }
+  let payload;
+  try { payload = normalizeMetaLead(await result.json(), event, env.META_LEADS_FORM_NAME); }
+  catch { throw Object.assign(new Error('Meta lead validation failed'), { stage: 'meta_validation' }); }
+  try {
+    const delivery = await deliver(env, 'linkd', payload);
+    if (!delivery?.enabled) throw new Error('disabled');
+  } catch { throw Object.assign(new Error('Intake delivery failed'), { stage: 'intake_delivery' }); }
 }
 
 export function normalizeMetaLead(lead, event, formName) {
@@ -109,26 +134,15 @@ export async function metaLeadRequest(request, env, dependencies = {}) {
     }
   }
   if (events.length > 20) return reply(400, 'Too many leads');
-  const send = dependencies.fetch || fetch;
-  const deliver = dependencies.deliver || deliverIntake;
   try {
     // Bounded concurrency; no acknowledgement until every accepted lead is persisted.
     for (let start = 0; start < events.length; start += 4) {
-      await Promise.all(events.slice(start, start + 4).map(async event => {
-        const url = new URL(`https://graph.facebook.com/v27.0/${event.leadgen_id}`);
-        url.searchParams.set('fields', 'id,created_time,form_id,ad_id,field_data');
-        // Workers supports manual/follow. Reject redirects without forwarding credentials.
-        const result = await send(url.href, { headers: { authorization: `Bearer ${env.META_LEADS_PAGE_TOKEN}` }, redirect: 'manual', signal: AbortSignal.timeout(8000) });
-        if (!result.ok) throw new Error('Lead retrieval failed');
-        const payload = normalizeMetaLead(await result.json(), event, env.META_LEADS_FORM_NAME);
-        const delivery = await deliver(env, 'linkd', payload);
-        if (!delivery?.enabled) throw new Error('Lead delivery disabled');
-      }));
+      await Promise.all(events.slice(start, start + 4).map(event => deliverMetaLead(event, env, dependencies)));
     }
     return reply(200, 'EVENT_RECEIVED');
-  } catch {
+  } catch (error) {
     // Deliberately omit names, contact details, API responses, and credentials from logs.
-    console.error('Meta lead intake could not confirm delivery; provider retry required');
+    console.error('Meta lead intake could not confirm delivery; provider retry required', { stage: error.stage, status: error.status, code: error.code });
     return reply(503, 'Lead delivery not confirmed');
   }
 }
