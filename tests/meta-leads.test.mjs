@@ -89,6 +89,16 @@ test('Boost Post uppercase contact keys and PHONE preserve contact and company d
   const phoneOnly = normalizeMetaLead({...lead,field_data:[{name:'PHONE',values:['555-0100']}]},event);
   assert.equal(phoneOnly.phone,'555-0100');
 });
+test('reviewed boost form labels its numeric role and POS questions without relabeling other forms', () => {
+  const field_data = [...lead.field_data,{name:'0',values:['Manager']},{name:'1',values:['Synthetic POS']}];
+  const formId = '1841682293751699';
+  const normalized = normalizeMetaLead({...lead,form_id:formId,field_data},{...event,form_id:formId});
+  assert.equal(normalized.fields['answer:jewelry_store_role'],'Manager');
+  assert.equal(normalized.fields['answer:current_pos'],'Synthetic POS');
+  assert.equal(normalized.fields['answer:0'],undefined);
+  const original = normalizeMetaLead({...lead,field_data},event);
+  assert.equal(original.fields['answer:0'],'Manager');
+});
 test('requires full configuration before receiving events', async () => {
   assert.equal((await metaLeadRequest(request(),{...env,META_LEADS_PAGE_TOKEN:''})).status,503);
   assert.equal((await metaLeadRequest(request(),{...env,SALES_FORCE_ENABLED:'false'})).status,503);
