@@ -61,7 +61,11 @@ export function normalizeMetaLead(lead, event, formName) {
   if (!lead || lead.id !== event.leadgen_id || lead.form_id !== event.form_id || !Array.isArray(lead.field_data) || lead.field_data.length > 40) throw new Error('Invalid lead response');
   const answers = Object.create(null);
   for (const item of lead.field_data) {
-    if (typeof item?.name !== 'string' || !Array.isArray(item.values)) throw new Error('Invalid lead answer');
+    if (typeof item?.name !== 'string') throw new Error('Invalid lead answer');
+    // Meta may omit values for unanswered optional questions. The contact
+    // requirement below still rejects records with no usable email or phone.
+    if (item.values == null) continue;
+    if (!Array.isArray(item.values)) throw new Error('Invalid lead answer');
     answers[clean(item.name, 90)] = clean(item.values.filter(v => typeof v === 'string').join('; '), 4000);
   }
   const email = clean(answers.email, 254).toLowerCase();

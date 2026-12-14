@@ -62,6 +62,15 @@ test('rejects mismatched returned form/lead and missing contact data', () => {
   assert.throws(()=>normalizeMetaLead({...lead,id:'111111111'},event));
   assert.throws(()=>normalizeMetaLead({...lead,field_data:[]},event));
 });
+test('unanswered optional Meta fields do not discard a contactable lead', () => {
+  for (const unanswered of [{name:'optional_question'}, {name:'optional_question', values:null}, {name:'optional_question',values:[]}]) {
+    const normalized = normalizeMetaLead({...lead,field_data:[...lead.field_data,unanswered]},event);
+    assert.equal(normalized.email,'qa@example.com');
+    assert.equal(normalized.submissionId,'meta:987654321');
+  }
+  assert.throws(()=>normalizeMetaLead({...lead,field_data:[{name:'email',values:null}]},event));
+  assert.throws(()=>normalizeMetaLead({...lead,field_data:[...lead.field_data,{name:'optional_question',values:{invalid:true}}]},event));
+});
 test('requires full configuration before receiving events', async () => {
   assert.equal((await metaLeadRequest(request(),{...env,META_LEADS_PAGE_TOKEN:''})).status,503);
   assert.equal((await metaLeadRequest(request(),{...env,SALES_FORCE_ENABLED:'false'})).status,503);
