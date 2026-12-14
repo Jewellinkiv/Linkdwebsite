@@ -67,6 +67,7 @@ export async function deliverMetaLead(event, env, dependencies = {}) {
 export function normalizeMetaLead(lead, event, formName) {
   if (!lead || lead.id !== event.leadgen_id || lead.form_id !== event.form_id || !Array.isArray(lead.field_data) || lead.field_data.length > 40) throw new Error('Invalid lead response');
   const answers = Object.create(null);
+  const boostQuestions = event.form_id === '1841682293751699' ? {'0':'jewelry_store_role','1':'current_pos'} : {};
   for (const item of lead.field_data) {
     if (typeof item?.name !== 'string') throw new Error('Invalid lead answer');
     // Meta may omit values for unanswered optional questions. The contact
@@ -75,7 +76,7 @@ export function normalizeMetaLead(lead, event, formName) {
     if (!Array.isArray(item.values)) throw new Error('Invalid lead answer');
     const originalName = clean(item.name, 90);
     const lowerName = originalName.toLowerCase();
-    const name = lowerName === 'phone' ? 'phone_number' : contactNames.has(lowerName) ? lowerName : originalName;
+    const name = boostQuestions[originalName] || (lowerName === 'phone' ? 'phone_number' : contactNames.has(lowerName) ? lowerName : originalName);
     answers[name] = clean(item.values.filter(v => typeof v === 'string').join('; '), 4000);
   }
   const email = clean(answers.email, 254).toLowerCase();
