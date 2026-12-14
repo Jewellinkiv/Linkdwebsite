@@ -11,6 +11,7 @@ const januaryDemoForms = new Map([
   ['1841682293751699', 'Linkd | January 2027 Demo | Reel Boost | $750 Migration Waived'],
 ]);
 const januaryDemoOffer = 'Book a demo for January 2027 and we will waive our $750 data migration fee when you move to Linkd.';
+const contactNames = new Set(['full_name', 'first_name', 'last_name', 'email', 'phone_number', 'company_name']);
 
 export async function boundedBody(request) {
   const reader = request.body?.getReader();
@@ -53,7 +54,10 @@ export async function deliverMetaLead(event, env, dependencies = {}) {
   }
   let payload;
   try { payload = normalizeMetaLead(await result.json(), event, env.META_LEADS_FORM_NAME); }
-  catch { throw Object.assign(new Error('Meta lead validation failed'), { stage: 'meta_validation' }); }
+  catch (error) {
+    const knownReasons = new Set(['Invalid lead response', 'Invalid lead answer', 'Lead has no contact information', 'Invalid lead timestamp']);
+    throw Object.assign(new Error('Meta lead validation failed'), { stage: 'meta_validation', reason: knownReasons.has(error.message) ? error.message : undefined });
+  }
   try {
     const delivery = await deliver(env, 'linkd', payload);
     if (!delivery?.enabled) throw new Error('disabled');
@@ -69,7 +73,10 @@ export function normalizeMetaLead(lead, event, formName) {
     // requirement below still rejects records with no usable email or phone.
     if (item.values == null) continue;
     if (!Array.isArray(item.values)) throw new Error('Invalid lead answer');
-    answers[clean(item.name, 90)] = clean(item.values.filter(v => typeof v === 'string').join('; '), 4000);
+    const originalName = clean(item.name, 90);
+    const lowerName = originalName.toLowerCase();
+    const name = lowerName === 'phone' ? 'phone_number' : contactNames.has(lowerName) ? lowerName : originalName;
+    answers[name] = clean(item.values.filter(v => typeof v === 'string').join('; '), 4000);
   }
   const email = clean(answers.email, 254).toLowerCase();
   const phone = clean(answers.phone_number, 80);
@@ -90,9 +97,8 @@ export function normalizeMetaLead(lead, event, formName) {
   }
   const adId = id(lead.ad_id) ? lead.ad_id : id(event.ad_id) ? event.ad_id : '';
   if (adId) fields.metaAdId = adId;
-  const contactFields = new Set(['full_name', 'first_name', 'last_name', 'email', 'phone_number', 'company_name']);
   for (const [name, value] of Object.entries(answers)) {
-    if (!contactFields.has(name) && Object.keys(fields).length < 40) fields[`answer:${name}`] = value;
+    if (!contactNames.has(name) && Object.keys(fields).length < 40) fields[`answer:${name}`] = value;
   }
   return {
     submissionId: `meta:${event.leadgen_id}`,
@@ -149,7 +155,7 @@ export async function metaLeadRequest(request, env, dependencies = {}) {
     return reply(200, 'EVENT_RECEIVED');
   } catch (error) {
     // Deliberately omit names, contact details, API responses, and credentials from logs.
-    console.error('Meta lead intake could not confirm delivery; provider retry required', { stage: error.stage, status: error.status, code: error.code });
+    console.error('Meta lead intake could not confirm delivery; provider retry required', { stage: error.stage, status: error.status, code: error.code, reason: error.reason });
     return reply(503, 'Lead delivery not confirmed');
   }
 }
