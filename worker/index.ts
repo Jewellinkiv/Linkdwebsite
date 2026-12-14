@@ -3,6 +3,7 @@ import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } fr
 import handler from "vinext/server/app-router-entry";
 import { measurementRequest, documentDimensions, recordMeasurement } from "../integrations/site-measurement.mjs";
 import { metaLeadRequest } from "../integrations/meta-leads.mjs";
+import { recoverMetaLeads } from "../integrations/meta-lead-recovery.mjs";
 
 interface Env {
   ASSETS: {
@@ -33,6 +34,7 @@ const worker = {
     const url = new URL(request.url);
     if (url.pathname === "/api/site-measurement") return measurementRequest(request, env);
     if (url.pathname === "/api/meta/leads") return metaLeadRequest(request, env);
+    if (url.pathname === "/api/meta/leads/recover") return recoverMetaLeads(request, env);
 
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];

@@ -14,6 +14,14 @@ Disabled until explicitly configured. Store the following with `wrangler pages s
 
 Existing `SALES_FORCE_ENABLED=true` and `SALES_FORCE_SIGNING_KEY` are required. No client-side token or browser pixel is involved.
 
+## Recovering an existing Meta submission
+
+Operations can POST `{ "formId": "<allowed-form-id>", "leadIds": ["<original-meta-lead-id>"] }` to `/api/meta/leads/recover`. Sign the exact JSON body with the existing Linkd Sales Force intake key using HMAC-SHA256 over `meta-lead-recovery/v1:<unix-seconds>:<body>`. Set `X-Linkd-Recovery-Timestamp` and `X-Linkd-Recovery-Signature: sha256=<hex>`. Requests expire after five minutes, accept at most 20 IDs, and cannot select an unapproved form.
+
+Recovery fetches the original record from Meta with the existing server Page credential, validates its form and ID, then uses the same intake and `meta:<lead-id>` deduplication key as normal webhooks. Responses contain only IDs, delivery results, failure stages, and numeric provider codes. They never contain contact information, provider error messages, or tokens. Repeating recovery is safe; it is an operational replay, not evidence that Meta emitted a new webhook. Confirm the destination owner and offer details in Command Center after replay.
+
+Webhook failures now log the sanitized failure stage and numeric provider status/code so retrieval, normalization, and downstream failures can be distinguished without logging personal information.
+
 Subscribe the selected app's Page `leadgen` webhook to this endpoint, then subscribe that app to the JewelLink Page. Preserve existing messaging subscriptions. Do not replace a shared app's messaging callback without implementing event forwarding in that application; use a dedicated app for this callback if necessary.
 
 The handler validates the raw-body signature and exact Page/form, retrieves only that lead from Graph API v27.0, and forwards it to the authenticated Linkd sales intake. `meta:<lead-id>` is the idempotency key. Qualification answers, form/Page/ad IDs and `utm_medium=lead_form` are preserved. Errors return 503 so Meta can retry; acknowledgement only follows confirmed intake receipt. The existing sales worker remains responsible for Command Center delivery and retries.
