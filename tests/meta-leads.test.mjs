@@ -71,6 +71,24 @@ test('unanswered optional Meta fields do not discard a contactable lead', () => 
   assert.throws(()=>normalizeMetaLead({...lead,field_data:[{name:'email',values:null}]},event));
   assert.throws(()=>normalizeMetaLead({...lead,field_data:[...lead.field_data,{name:'optional_question',values:{invalid:true}}]},event));
 });
+test('Boost Post uppercase contact keys and PHONE preserve contact and company details', () => {
+  const boost = {...lead, field_data: [
+    {name:'FULL_NAME',values:['Internal QA']},
+    {name:'EMAIL',values:['QA@example.com']},
+    {name:'PHONE',values:['555-0100']},
+    {name:'COMPANY_NAME',values:['Synthetic Jewelry']},
+    {name:'Current POS',values:['Synthetic POS']},
+  ]};
+  const normalized = normalizeMetaLead(boost,event);
+  assert.equal(normalized.name,'Internal QA');
+  assert.equal(normalized.email,'qa@example.com');
+  assert.equal(normalized.phone,'555-0100');
+  assert.equal(normalized.company,'Synthetic Jewelry');
+  assert.equal(normalized.fields['answer:Current POS'],'Synthetic POS');
+  assert.equal(normalized.fields['answer:EMAIL'],undefined);
+  const phoneOnly = normalizeMetaLead({...lead,field_data:[{name:'PHONE',values:['555-0100']}]},event);
+  assert.equal(phoneOnly.phone,'555-0100');
+});
 test('requires full configuration before receiving events', async () => {
   assert.equal((await metaLeadRequest(request(),{...env,META_LEADS_PAGE_TOKEN:''})).status,503);
   assert.equal((await metaLeadRequest(request(),{...env,SALES_FORCE_ENABLED:'false'})).status,503);
