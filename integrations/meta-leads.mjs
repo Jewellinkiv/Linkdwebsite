@@ -6,7 +6,10 @@ const clean = (value, max) => typeof value === 'string' ? value.trim().slice(0, 
 const reply = (status, message) => new Response(message, { status, headers: { 'cache-control': 'no-store', 'content-type': 'text/plain' } });
 
 // Match the reviewed, published form exactly; older inquiries must not inherit this offer.
-const januaryDemoFormId = '1859760935074361';
+const januaryDemoForms = new Map([
+  ['1859760935074361', 'Linkd | January 2027 Demo | $750 Migration Waived'],
+  ['1841682293751699', 'Linkd | January 2027 Demo | Reel Boost | $750 Migration Waived'],
+]);
 const januaryDemoOffer = 'Book a demo for January 2027 and we will waive our $750 data migration fee when you move to Linkd.';
 
 export async function boundedBody(request) {
@@ -79,7 +82,7 @@ export function normalizeMetaLead(lead, event, formName) {
     metaFormId: event.form_id,
     metaPageId: event.page_id,
   };
-  const januaryDemo = event.form_id === januaryDemoFormId;
+  const januaryDemo = januaryDemoForms.has(event.form_id);
   if (januaryDemo) {
     fields.offer = januaryDemoOffer;
     fields.requestedDemoMonth = 'January 2027';
@@ -93,7 +96,7 @@ export function normalizeMetaLead(lead, event, formName) {
   }
   return {
     submissionId: `meta:${event.leadgen_id}`,
-    form: januaryDemo ? 'Linkd | January 2027 Demo | $750 Migration Waived' : clean(formName, 150) || 'Facebook lead form',
+    form: januaryDemo ? januaryDemoForms.get(event.form_id) : clean(formName, 150) || 'Facebook lead form',
     name: clean(answers.full_name || [answers.first_name, answers.last_name].filter(Boolean).join(' '), 150) || 'Meta inquiry',
     email, phone,
     company: clean(answers.company_name, 180),

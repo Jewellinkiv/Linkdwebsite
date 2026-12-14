@@ -86,8 +86,11 @@ test('organic preview leads do not receive invented ad identifiers', () => {
   assert.equal(organic.tracking.utm_content,undefined);
 });
 
-test('January form carries the migration offer and booking request through signed intake', async () => {
-  const formId = '1859760935074361';
+for (const [formId, formName] of [
+  ['1859760935074361', 'Linkd | January 2027 Demo | $750 Migration Waived'],
+  ['1841682293751699', 'Linkd | January 2027 Demo | Reel Boost | $750 Migration Waived'],
+]) {
+test(`January form ${formId} carries the migration offer and booking request through signed intake`, async () => {
   const januaryEvent = {...event, form_id:formId};
   const januaryLead = {...lead, form_id:formId, field_data:[...lead.field_data, {name:'current_pos', values:['Synthetic POS']} ]};
   const intakes = [];
@@ -100,7 +103,7 @@ test('January form carries the migration offer and booking request through signe
     assert.equal((await metaLeadRequest(request(payload(januaryEvent)), config, dependencies)).status,200);
   }
   assert.equal(intakes[0].submissionId,intakes[1].submissionId);
-  assert.equal(intakes[0].form,'Linkd | January 2027 Demo | $750 Migration Waived');
+  assert.equal(intakes[0].form,formName);
   assert.equal(intakes[0].fields.requestedDemoMonth,'January 2027');
   assert.equal(intakes[0].fields.bookingStatus,'Requested - Dillan to confirm date and time');
   assert.match(intakes[0].message,/\$750 data migration fee/);
@@ -111,10 +114,13 @@ test('January form carries the migration offer and booking request through signe
   assert.equal(original.fields.offer,undefined);
   assert.equal(original.tracking.utm_campaign,'linkd_instant_forms_dec2026');
 });
+}
 
 test('January offer metadata does not bypass the form allowlist', async () => {
   let fetched = false;
-  const result = await metaLeadRequest(request(payload({...event,form_id:'1859760935074361'})),env,{fetch:async()=>{fetched=true;}});
-  assert.equal(result.status,200);
+  for (const formId of ['1859760935074361', '1841682293751699']) {
+    const result = await metaLeadRequest(request(payload({...event,form_id:formId})),env,{fetch:async()=>{fetched=true;}});
+    assert.equal(result.status,200);
+  }
   assert.equal(fetched,false);
 });
