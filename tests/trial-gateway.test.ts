@@ -24,7 +24,7 @@ const signup = {
   email: "owner@example.invalid",
   password: "synthetic-test-password",
   locations: 2,
-  acceptTrialTerms: true,
+  acceptRetailerTerms: true, retailerTermsVersion: "2026-12-17-r3", acceptTrialTerms: true,
 };
 const account = {
   name: "Demo Owner",
@@ -432,7 +432,7 @@ test("signout confirms revocation before clearing browser credentials", async ()
 });
 
 test("signup forwards only validated optional business details", () => {
-  const input = { name: "Owner", storeName: "Synthetic Jeweler", email: "owner@example.test", password: "Local-Test-Password!", locations: 2, acceptTrialTerms: true };
+  const input = { name: "Owner", storeName: "Synthetic Jeweler", email: "owner@example.test", password: "Local-Test-Password!", locations: 2, acceptRetailerTerms: true, retailerTermsVersion: "2026-12-17-r3", acceptTrialTerms: true };
   const bridal = validateTrialBody("signup", { ...input, onboarding: { specialty: "bridal", annualRevenue: "1m-2m", price: 1 } });
   assert.ok("onboarding" in bridal);
   assert.deepEqual(bridal.onboarding, { specialty: "bridal", annualRevenue: "1m-2m" });
@@ -478,4 +478,10 @@ test("account display uses the enrolled trial length, including legacy enrollmen
   assert.equal(publicAccount({...account, trialDays:3}).trialDays,3);
   assert.equal(publicAccount(account).trialDays,3);
   assert.throws(()=>publicAccount({...account, trialDays:30}));
+});
+
+test("business terms require fresh consent independent of billing", () => {
+  for (const patch of [{acceptRetailerTerms: false}, {retailerTermsVersion: "stale"}, {acceptRetailerTerms: undefined}]) {
+    assert.throws(() => validateTrialBody("signup", {...signup, ...patch}), /retailer data terms/);
+  }
 });

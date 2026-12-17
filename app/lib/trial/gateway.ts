@@ -1,4 +1,4 @@
-import { LINKD_PLAN, monthlyTotal, planAt } from "./plan.ts";
+import { RETAILER_TERMS_VERSION, LINKD_PLAN, monthlyTotal, planAt } from "./plan.ts";
 import { deliverIntake, normalizeIntake } from "../../../integrations/sales-force.mjs";
 
 import { sendMetaEvent } from "../../../integrations/meta-conversions.mjs";
@@ -135,6 +135,8 @@ export function validateTrialBody(action: TrialAction, value: unknown, now = Dat
         400,
         "Enter your name and store name, and acknowledge the trial terms.",
       );
+    if (body.acceptRetailerTerms !== true || body.retailerTermsVersion !== RETAILER_TERMS_VERSION)
+      throw new TrialError(400, "Refresh and accept the current retailer data terms.");
     const locations = body.locations;
     if (typeof locations !== "number")
       throw new TrialError(400, "Choose your number of locations.");
@@ -164,6 +166,8 @@ export function validateTrialBody(action: TrialAction, value: unknown, now = Dat
       monthlyLocationCents: plan.monthlyLocationCents,
       currency: LINKD_PLAN.currency,
       acceptTrialTerms: true,
+      acceptRetailerTerms: true,
+      retailerTermsVersion: RETAILER_TERMS_VERSION,
     };
   }
   if (action === "signin") {
