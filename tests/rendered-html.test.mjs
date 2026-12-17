@@ -1156,7 +1156,7 @@ test("unconfigured local trial signup never claims an account was created", asyn
   const response = await request("/api/trial/signup", {
     method: "POST",
     headers: { origin: "http://localhost", "content-type": "application/json", "idempotency-key": "00000000-0000-4000-8000-000000000000" },
-    body: JSON.stringify({ name: "Demo Owner", storeName: "Synthetic Jewelers", email: "owner@example.invalid", password: "synthetic-test-password", locations: 2, acceptTrialTerms: true }),
+    body: JSON.stringify({ name: "Demo Owner", storeName: "Synthetic Jewelers", email: "owner@example.invalid", password: "synthetic-test-password", locations: 2, acceptRetailerTerms: true, retailerTermsVersion: "2026-12-17-r3", acceptTrialTerms: true }),
   });
   assert.equal(response.status, 503);
   assert.equal(response.headers.get("set-cookie"), null);
@@ -1180,7 +1180,7 @@ test("legal center exposes every document and signup links to the published term
     assert.match(html, new RegExp(`href="#${id}"`));
   }
   assert.match(html, /Linkd is a service of JewelLink LLC/);
-  assert.match(html, /December 10, 2026/);
+  assert.match(html, /December 17, 2026/);
   for (const id of ["verify-your-numbers", "retailer-tax-responsibility", "retailer-accounting-responsibility", "retailer-hold-harmless", "indemnity-and-liability", "cfo-hold-harmless", "cfo-forecast-limitations"]) {
     assert.match(html, new RegExp(`id="${id}"`));
   }

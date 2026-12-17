@@ -3,6 +3,7 @@ import { getAttribution } from "../../../integrations/attribution.mjs";
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useOffer, BetaRateNote } from "../BetaOffer";
+import { RETAILER_TERMS_VERSION } from "../../lib/trial/plan";
 import { monthlyTotal, money } from "../../lib/trial/plan";
 import { sendJanuaryRequest } from "../../lib/januaryRequest";
 import { signupAndCheckout, SignupCheckoutError } from "../../lib/trial/signupCheckout";
@@ -61,6 +62,7 @@ export default function TrialForm({ mode = "signup", initialLocations = 1, initi
         name: values.get("name"), storeName: values.get("storeName"),
         email: values.get("email"), password: values.get("password"), locations,
         onboarding: { specialty, ...(revenue ? { annualRevenue: revenue } : {}) },
+        retailerTermsVersion: RETAILER_TERMS_VERSION, acceptRetailerTerms: values.get("acceptRetailerTerms") === "on",
         acceptTrialTerms: values.get("acceptTrialTerms") === "on", website: values.get("website"),
       } : { email: values.get("email"), password: values.get("password"), verificationCode: values.get("verificationCode") || undefined };
       if (signup) {
@@ -141,6 +143,7 @@ export default function TrialForm({ mode = "signup", initialLocations = 1, initi
       {!signup && <label>Authenticator code <span className="trial-optional">If two-step verification is enabled</span><input name="verificationCode" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} placeholder="6-digit code" /></label>}
       {signup && <>
         <label className="trial-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+        <label className="trial-check"><input type="checkbox" name="acceptRetailerTerms" required /><span>I can bind this business. I accept the <Link href="https://legal.linkd.com/#retailer-transfers" target="_blank" rel="noopener noreferrer">retailer data terms</Link>, including future updates under their notice procedure, release, indemnity and liability limits. I confirm authority for each source, format and transfer method.</span></label>
         <label className="trial-check"><input type="checkbox" name="acceptTrialTerms" required /><span>I agree to the <Link href="https://legal.linkd.com/#terms" target="_blank" rel="noopener noreferrer">Linkd Terms</Link>, including the <Link href="https://legal.linkd.com/#pos-responsibilities" target="_blank" rel="noopener noreferrer">POS accuracy, tax, accounting, and hold-harmless responsibilities</Link> and applicable <Link href="https://legal.linkd.com/#cfo-responsibilities" target="_blank" rel="noopener noreferrer">CFO financial-intelligence terms</Link>, and acknowledge the <Link href="https://legal.linkd.com/#privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>. I agree to add a card before accessing Linkd. After 7 free days, my card will be charged {money(monthlyTotal(locations, offer.monthlyLocationCents))}/month for {locations} {locations === 1 ? "location" : "locations"} ({money(offer.monthlyLocationCents)}/month each), renewing monthly until I cancel. I can cancel in Manage billing before the trial ends to avoid a charge.</span></label>
       </>}
     </fieldset>

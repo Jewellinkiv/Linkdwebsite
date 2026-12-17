@@ -18,7 +18,7 @@ export type LegalDocument = {
   sections: LegalSection[];
 };
 
-export const legalVersion = "December 10, 2026 (revision 2)";
+export const legalVersion = "December 17, 2026 (revision 3)";
 export const legalOrigin = "https://legal.linkd.com";
 
 export const legalDocuments: LegalDocument[] = [
@@ -119,6 +119,64 @@ export const legalDocuments: LegalDocument[] = [
         paragraphs: [
           "The parties will first try to resolve disputes through good-faith business discussions. Unless a signed agreement provides otherwise, Arkansas law governs without its conflict-of-laws rules, and disputes will be brought in state or federal courts located in or serving Pulaski County, Arkansas, subject to mandatory applicable law. These terms do not require arbitration or waive non-waivable rights.",
           "Neither party may assign this agreement without the other's consent, except in a merger, reorganization, or sale of substantially all relevant assets if the successor assumes the obligations. Failure to enforce a provision is not a waiver. If a provision is unenforceable, the remaining provisions remain effective. Material changes will be communicated with an effective date; any assent required by law or your agreement will be obtained. Contact us using the details below for legal notices.",
+        ],
+      },
+      {
+        id: "retailer-transfers",
+        title: "Business data transfers and risk allocation",
+        paragraphs: [
+          "These provisions apply to business customers only. “Retailer” means the business ordering or using Linkd. The signer represents that they may bind that business for the covered accounts and locations. “Providers” means Jewelry Sales Academy LLC, JewelLink LLC and Linkd LLC. Naming a Provider for protection does not change the contracting party in the applicable order, make another Provider a guarantor or authorize an unrelated transfer.",
+          "For Linkd, this includes sales, deposits, customer balances, inventory and tax records. Reconcile opening balances and mapped transactions before going live. The existing POS and CFO responsibilities and bundled fee rules remain in force.",
+        ],
+      },
+      {
+        title: "Rights in records and approved methods",
+        paragraphs: [
+          "As between Retailer and the Providers, Retailer owns the business data it supplies. Customers, employees, applicants and licensors keep their own rights. Retailer warrants it owns the data or has every right needed to share third-party material and authorize the processing described here.",
+          "Retailer takes 100% responsibility for establishing ownership and securing all necessary permissions. Retailer independently chooses to obtain the data itself or through authorized agents. It warrants that it obtained the data lawfully, gave all required notices and obtained every required consent, license and approval from affected individuals, vendors and other rights holders.",
+          "With each transfer, Retailer warrants that the data format and transfer method are approved. Retailer has obtained permission from each relevant vendor and rights holder to access, extract, copy, convert, export and transmit the data to each relevant Provider in the specific format and by the method used. This applies to reports, files, backups, database exports, middleware, APIs and automated feeds.",
+          "Retailer complies with all applicable point-of-sale (POS), software, subscription, database, vendor and API agreements. Rights to business records do not grant rights to proprietary software, schemas, keys or tools. Never provide restricted materials, passwords or full payment card details through ordinary imports.",
+          "Retailer confirms that no Provider has induced it to breach an agreement or evade access controls. Retailer will not request or permit circumvention. Technical access alone does not establish permission. Compatibility does not imply vendor affiliation, endorsement or certification.",
+          "Retailer will document each source, authorized location, receiving service, format and delivery method. It must renew its authorization before materially changing that scope. An independent vendor’s required permission must be obtained separately.",
+        ],
+      },
+      {
+        title: "Confidentiality and processing",
+        paragraphs: [
+          "Retailer authorizes processing of transferred records on its documented instructions to populate its selected accounts and to deliver, secure and support its services. This authority permits only necessary disclosures to participating Providers and authorized processors. No transfer by itself permits sale or unrelated marketing. Other authorized processing remains subject to the applicable service terms, privacy commitments and data processing addendum.",
+          "Each party will protect nonpublic business and personal information using reasonable safeguards and restrict access to authorized people who need it and are subject to confidentiality duties. Legally required disclosure is permitted, with prior notice when lawful. Processors must follow applicable security, confidentiality and incident notification duties.",
+          "On termination or lawful request, the responsible Provider will return or delete personal records under the applicable data processing addendum and any agreed retention schedule. Where neither specifies timing, it will do so within a reasonable period. Legally required copies and isolated backups may be retained only as permitted, under continuing safeguards until the hold ends or the backup rotates out.",
+        ],
+      },
+      {
+        title: "Permission disputes and source errors",
+        paragraphs: [
+          "The Providers may reasonably rely on Retailer’s assurances without independently auditing each license, subject to law and known restrictions. Retailer must retain evidence, provide it on reasonable request and immediately stop affected transfers and notify the affected Provider through its support contact if authority changes or is disputed. A Provider may immediately pause access, imports or integrations on reasonable grounds without liability for a lawful pause, subject to express duties.",
+          "Retailer maintains backups, checks imports against its records before use and resolves vendor fees, access issues and source errors directly with its vendors. Import assistance does not certify rights or accuracy.",
+        ],
+      },
+      {
+        title: "Release and defense of transfer claims",
+        paragraphs: [
+          "“Protected Parties” means the three Providers and their respective affiliates, owners, members, managers, directors, officers, employees, contractors, agents, service providers, successors and permitted assigns. Each may enforce these protections for its own benefit.",
+          "Retailer releases and holds the Protected Parties harmless from its own claims to the extent caused by missing permissions, unauthorized formats or methods, unlawful transfers, vendor disputes, source outages, delays, errors, omissions or discrepancies in source records or exports.",
+          "Retailer will defend, indemnify and hold harmless the Protected Parties against third-party claims alleging a lack of data rights or permissions, a prohibited transfer, a licensing violation or a breach of these promises by Retailer, its users or its agents. This covers cease-and-desist demands, subpoenas, investigations, regulatory proceedings and litigation, including reasonable response costs, defense expenses, attorneys’ fees, judgments, approved settlements and lawfully reimbursable penalties.",
+          "The affected party will give prompt notice and reasonable cooperation at Retailer’s expense. Delay reduces duties only to the extent of material prejudice. Retailer controls the defense with reasonably acceptable counsel. No settlement may bind a Protected Party without its written consent. If Retailer fails to defend after notice, the party may defend itself and recover reasonable covered costs. These protections exclude losses to the extent caused by the protected party’s own negligence, breach, fraud or willful misconduct.",
+        ],
+      },
+      {
+        title: "Business liability limits and venue",
+        paragraphs: [
+          "To the extent permitted by law, the Protected Parties exclude indirect, special, incidental, punitive and consequential damages and lost profits. Their combined liability for the affected service is capped at fees Retailer paid for that service in the 12 months before the first event giving rise to the claim. No duplicate caps apply. This cap does not limit Retailer’s payment or indemnity duties. No exclusion or cap covers fraud, gross negligence, willful misconduct or nonwaivable liability.",
+          "Arkansas law governs. State or federal courts in or serving Pulaski County, Arkansas have exclusive venue, subject to mandatory law and controlling signed terms. Ownership, authority warranties, confidentiality, release, indemnity, limits and dispute provisions survive termination for prior acts and transfers.",
+          "These limits apply across legal theories, locations and claimants. Fees exclude taxes, funds processed for customers and amounts paid to third parties. An inseparable bundle counts once. The same loss cannot be recovered twice.",
+        ],
+      },
+      {
+        title: "Priority and future changes",
+        paragraphs: [
+          "Retailer accepts the current Linkd master terms, incorporated policies and addenda and all future updates as described here. Material changes require reasonable notice identifying the change and effective date. Continued use after notice and that date confirms acceptance unless separate consent is required by law or agreement. In that case the change takes effect only upon that consent. Publication alone does not retroactively change signed terms.",
+          "Mandatory law governs first. The applicable data processing addendum controls personal data conflicts. A separately negotiated signed agreement controls its subject, followed by the signed Retailer Data Authorization for transfers, this business section for its subject, and the remaining service terms. Separately accepted pricing and billing terms continue to apply. Unrelated protections remain in force.",
         ],
       },
     ],

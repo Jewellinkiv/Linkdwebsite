@@ -29,5 +29,5 @@ test('CFO responsibilities and protected section links are published', () => {
   assert.match(html, /THE NAME CFO DOES NOT APPOINT LINKD AS YOUR CHIEF FINANCIAL OFFICER/);
   assert.match(html, /including POS and CFO/);
   assert.match(html, /Mandatory consumer rights, where applicable, are not waived/);
-  assert.match(html, /December 10, 2026 \(revision 2\)/);
+  assert.match(html, /December 17, 2026 \(revision 3\)/);
 });

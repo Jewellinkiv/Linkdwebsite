@@ -13,3 +13,5 @@ export function monthlyTotal(locations: number, cents: number = planAt().monthly
 export function money(cents: number) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(cents / 100);
 }
+
+export const RETAILER_TERMS_VERSION = "2026-12-17-r3";
