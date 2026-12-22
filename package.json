@@ -25,7 +25,7 @@
     "deploy:legal": "npm run build:legal && cd dist/legal && wrangler pages deploy . --project-name linkd-legal --branch main"
   },
   "dependencies": {
-    "next": "16.2.6",
+    "next": "16.5.3",
     "react": "19.2.6",
     "react-dom": "19.2.6"
   },
@@ -39,13 +39,13 @@
     "@vitejs/plugin-rsc": "0.5.26",
     "esbuild": "0.27.3",
     "eslint": "9.39.4",
-    "eslint-config-next": "16.2.6",
+    "eslint-config-next": "16.5.3",
     "react-server-dom-webpack": "19.2.6",
     "sharp": "^0.34.5",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
     "vinext": "0.0.50",
-    "vite": "8.0.13",
+    "vite": "8.4.5",
     "wrangler": "4.169.0"
   },
   "type": "module"
