@@ -74,6 +74,7 @@ export function SiteFooter({ demoHref = "/schedule-demo" }: { demoHref?: string 
           <FeatureLink href="/integrations">Integrations</FeatureLink>
           <Link href="/pricing">Pricing</Link>
           <Link href="/blog">Blog & guides</Link>
+          <a href="https://www.jewellink.com/subscribe/linkd">Linkd newsletter</a>
           <a href="/shows">2027 trade shows</a>
           <Link href="/start">Start free trial</Link>
           <Link href="/login">Sign in</Link>
