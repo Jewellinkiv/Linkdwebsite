@@ -136,14 +136,14 @@ test("public Pages artifacts contain no future article bodies and sitemap is rou
 
 
 test("holiday article keeps the Journal photo, source credit, checklist and discovery links",async()=>{
- assert.equal(holiday.length,1);assert.equal(new Set(allArticles.map(a=>a.slug)).size,allArticles.length);
+ assert.equal(holiday.length,2);assert.equal(new Set(allArticles.map(a=>a.slug)).size,allArticles.length);
  for(const a of holiday){
   assert.equal(a.status,'published');assert.ok(a.journalPhoto);assert.ok(a.body.split(/\s+/).length>=600);
   assert.doesNotMatch(a.body,/Sissy|Log Cabin|AAMINA|ISRAEL ROMERO|Lorem ipsum/i);
   assert.match(a.sourceCredit,/William Jones IV/);assert.ok(a.body.includes(a.sourceCredit));
   assert.ok((await stat(new URL(`../public${a.image}`,import.meta.url))).size>1000);
   await atTime(a.publishAt,async()=>{
-   const {response,text}=await request('/blog/'+a.slug);assert.equal(response.status,200);assert.ok(text.includes(a.image));assert.ok(text.includes(a.imageAlt));assert.ok(text.includes('Check every holiday promise'));assert.ok(text.includes('request-journal'));
+   const {response,text}=await request('/blog/'+a.slug);assert.equal(response.status,200);assert.ok(text.includes(a.image));assert.ok(text.includes(a.imageAlt));assert.ok(text.includes(a.slug==='jewelry-checkout-customer-follow-up'?'Check every holiday promise':'Run a five-minute handoff'));assert.ok(text.includes('request-journal'));
    for(const path of ['/sitemap.xml','/blog/feed.xml'])assert.ok((await request(path)).text.includes(a.slug));
   });
  }
